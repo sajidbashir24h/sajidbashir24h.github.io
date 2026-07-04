@@ -56,5 +56,6 @@ Commercial case studies are intentionally anonymized. Client identities, proprie
 
 ---
 
-**Available for selected AI, data, cloud, automation, and software engineering engagements.**  
+**Available for selected AI, data, cloud, automation, and software engineering engagements.**
+
 [Discuss a project](https://sajidbashir24h.github.io/contact/)
