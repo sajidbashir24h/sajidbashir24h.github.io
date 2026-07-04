@@ -1,0 +1,25 @@
+{
+  "categories": [
+    {"slug": "agentic-ai-ecosystems", "label": "Agentic AI Ecosystems", "description": "AI agents, retrieval, orchestration, evaluation, and human oversight."},
+    {"slug": "decision-intelligence", "label": "Decision Intelligence", "description": "Analytics, machine learning, and data products designed to improve decisions."},
+    {"slug": "enterprise-saas-architecture", "label": "Enterprise SaaS Architecture", "description": "Secure, maintainable platforms and modernization paths for operational software."},
+    {"slug": "intelligent-infrastructure", "label": "Intelligent Infrastructure", "description": "Data platforms, performance, reliability, and cloud foundations for intelligent products."},
+    {"slug": "technical-vault", "label": "Technical Vault", "description": "Generalized engineering work with a deliberately narrow disclosure boundary."}
+  ],
+  "projects": [
+    {
+      "id": "postgresql-scaling-learning-platform",
+      "title": "Scaling PostgreSQL Workloads for a Multi-Tenant Learning Platform",
+      "date": "2026-06-29",
+      "category": "intelligent-infrastructure",
+      "summary": "A reproducible PostgreSQL investigation that moved analytical work closer to the data, reduced transfer overhead, and stabilized read latency.",
+      "status": "published",
+      "featured": true,
+      "technologies": ["PostgreSQL 15", "PL/pgSQL", "Python", "Docker", "Laravel", "Jupyter"],
+      "capabilities": ["Query Optimization", "Database Benchmarking", "Bulk Ingestion", "Analytics", "Data Modeling"],
+      "industries": ["Education", "SaaS"],
+      "detail_url": "/architectures/intelligent-infrastructure/postgresql-scaling-learning-platform/",
+      "related_insights": ["/insights/articles/evidence-before-automation/"]
+    }
+  ]
+}

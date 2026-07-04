@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $catalog := dict "projects" (slice) }}{{ $root := site.GetPage "/architectures" }}{{ with $root.Resources.GetMatch "architectures.json" }}{{ $catalog = transform.Unmarshal . }}{{ end }}
+{{ $matches := where $catalog.projects "id" .Params.project_id }}{{ $project := dict }}{{ with $matches }}{{ $project = index . 0 }}{{ end }}
+<article class="architecture-case">
+  <header class="case-hero shell"><div><p class="eyebrow">{{ index .Params.categories 0 }} · Anonymized case study</p><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p><div class="tag-row">{{ range .Params.technologies }}<span>{{ . }}</span>{{ end }}</div></div><aside class="case-facts"><div><span>Focus</span><strong>{{ .Params.focus }}</strong></div><div><span>Evidence</span><strong>{{ .Params.evidence }}</strong></div><div><span>Disclosure</span><strong>NDA-safe</strong></div></aside></header>
+  <div class="case-layout shell"><div class="prose case-content">{{ .Content }}{{ with $project.related_insights }}<section class="case-related"><p class="eyebrow">Related insights</p><h2>Continue the technical exploration.</h2>{{ range . }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong><span>{{ .Description }}</span><em>Read insight →</em></a>{{ end }}{{ end }}</section>{{ end }}</div><aside class="case-sidebar"><strong>In this case study</strong><nav>{{ .TableOfContents }}</nav><a class="button button-small" href="/contact/">Discuss a similar problem</a><a class="text-link" href="/architectures/">Browse all architectures</a></aside></div>
+</article>
+{{ end }}

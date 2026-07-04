@@ -1,0 +1,16 @@
+<figure class="architecture-flow" aria-labelledby="architecture-flow-caption">
+  <svg viewBox="0 0 920 360" role="img" aria-labelledby="architecture-flow-title architecture-flow-desc">
+    <title id="architecture-flow-title">Database-centric learning platform architecture</title>
+    <desc id="architecture-flow-desc">Web and mobile clients communicate with application APIs. The APIs send compact parameters to PostgreSQL, which performs aggregation, validation, analytical views, and sequence logic before returning small result sets.</desc>
+    <defs><linearGradient id="flow-accent" x1="0" x2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient><marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#67e8f9"/></marker></defs>
+    <g class="flow-lines" marker-end="url(#flow-arrow)"><path d="M180 100H285"/><path d="M405 100H500"/><path d="M620 100H720"/><path d="M560 145v45"/><path d="M560 255v38"/><path d="M345 145v145"/></g>
+    <g class="flow-box"><rect x="30" y="55" width="150" height="90" rx="16"/><text x="105" y="92">WEB + MOBILE</text><text class="flow-sub" x="105" y="116">client interfaces</text></g>
+    <g class="flow-box"><rect x="285" y="55" width="120" height="90" rx="16"/><text x="345" y="92">APIs</text><text class="flow-sub" x="345" y="116">orchestration</text></g>
+    <g class="flow-box flow-core"><rect x="500" y="55" width="120" height="90" rx="16"/><text x="560" y="92">POSTGRESQL</text><text class="flow-sub" x="560" y="116">data gravity</text></g>
+    <g class="flow-box"><rect x="720" y="55" width="170" height="90" rx="16"/><text x="805" y="92">SMALL RESULTS</text><text class="flow-sub" x="805" y="116">stable API contract</text></g>
+    <g class="flow-box"><rect x="455" y="190" width="210" height="65" rx="14"/><text x="560" y="218">SET-BASED COMPUTE</text><text class="flow-sub" x="560" y="239">views · validation · recursion</text></g>
+    <g class="flow-box"><rect x="255" y="290" width="180" height="50" rx="13"/><text x="345" y="321">BENCHMARK HARNESS</text></g>
+    <g class="flow-box"><rect x="475" y="293" width="170" height="47" rx="13"/><text x="560" y="322">MEASURED EVIDENCE</text></g>
+  </svg>
+  <figcaption id="architecture-flow-caption">Application services retain authentication and orchestration; data-intensive operations execute close to PostgreSQL and return purpose-shaped results.</figcaption>
+</figure>

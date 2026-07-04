@@ -1,0 +1,91 @@
+{{ define "main" }}
+{{ $external := slice }}
+{{ with .Resources.GetMatch "insights.json" }}{{ $external = transform.Unmarshal . }}{{ end }}
+{{ $localPages := where .RegularPagesRecursive "Params.source" "local" }}
+{{ $categories := slice }}
+{{ range $external }}{{ $categories = $categories | append .category }}{{ end }}
+{{ $categories = sort (uniq $categories) }}
+{{ $items := slice }}
+{{ $position := 0 }}
+{{ range $localPages }}{{ $position = add $position 1 }}{{ $items = $items | append (dict "@type" "ListItem" "position" $position "name" .Title "url" .Permalink) }}{{ end }}
+{{ range $external }}{{ $position = add $position 1 }}{{ $items = $items | append (dict "@type" "ListItem" "position" $position "name" .title "url" .read_more_url) }}{{ end }}
+{{ $itemList := dict "@type" "ItemList" "name" "AI, data, cloud, and software engineering insights" "numberOfItems" (len $items) "itemListElement" $items }}
+{{ $collection := dict "@context" "https://schema.org" "@type" "CollectionPage" "name" .Params.seo_title "headline" .Params.seo_title "description" .Description "url" .Permalink "about" (slice "Artificial Intelligence" "Data Engineering" "Cloud Computing" "Machine Learning" "Software Architecture") "author" (dict "@type" "Person" "name" site.Params.author "url" (site.BaseURL | string)) "mainEntity" $itemList }}
+<script type="application/ld+json">{{ $collection | jsonify | safeJS }}</script>
+<section class="page-shell shell insights-page">
+  <header class="insights-hero">
+    <div>
+      <p class="eyebrow">Research · Engineering · Field Notes</p>
+      <h1>Ideas tested against systems, data, and evidence.</h1>
+      <p class="lede">{{ .Description }}</p>
+      <div class="insights-actions">
+        <a class="button" href="#latest-writing">Explore writing</a>
+        <a class="button button-ghost" href="{{ site.Params.hashnode }}" target="_blank" rel="me noopener noreferrer">Follow on Hashnode ↗</a>
+      </div>
+    </div>
+    <div class="insights-signal" aria-hidden="true">
+      <div class="insights-signal-grid">{{ range seq 20 }}<i></i>{{ end }}</div>
+      <span class="signal-node signal-node-question">question</span>
+      <span class="signal-node signal-node-evidence">evidence</span>
+      <span class="signal-node signal-node-system">system</span>
+      <b></b>
+      <small>observe → test → explain</small>
+    </div>
+  </header>
+
+  <section class="insights-proof" aria-label="Publishing overview">
+    <article><strong>{{ add (len $localPages) (len $external) }}</strong><span>Published technical insights</span></article>
+    <article><strong>{{ len $categories }}</strong><span>Specialist knowledge domains</span></article>
+    <article><strong>7+</strong><span>Years of engineering perspective</span></article>
+  </section>
+
+  <section class="insights-topics" aria-labelledby="insight-topics-title">
+    <div class="section-head"><div><p class="eyebrow">Knowledge domains</p><h2 id="insight-topics-title">Explore the systems behind intelligent products.</h2></div><p>Technical perspectives for engineering leaders, product teams, researchers, and practitioners making consequential technology decisions.</p></div>
+    <div class="insights-topic-grid">
+      <article><span>01</span><h3>Applied AI & Agentic Systems</h3><p>Agents, RAG, LLM integration, evaluation, tool use, human oversight, and the path from promising prototype to dependable operation.</p></article>
+      <article><span>02</span><h3>Data Engineering & Databases</h3><p>SQL and NoSQL architecture, PostgreSQL performance, distributed data, ETL pipelines, analytics, and evidence-led decision systems.</p></article>
+      <article><span>03</span><h3>Cloud & Software Architecture</h3><p>AWS foundations, scalable applications, deployment patterns, APIs, reliability, and practical architecture for evolving products.</p></article>
+      <article><span>04</span><h3>Machine Learning & Visualization</h3><p>Model foundations, predictive methods, perception, accessible visualization, and communicating data with clarity and integrity.</p></article>
+    </div>
+  </section>
+
+  {{ with $localPages }}
+  <section class="insights-local-section">
+    <div class="section-head"><div><p class="eyebrow">Featured perspective</p><h2>Engineering judgment before automation.</h2></div><p>Why evidence, decision boundaries, visible uncertainty, and accountable review matter in production AI systems.</p></div>
+    <div class="insights-local-grid">
+      {{ range . }}<article class="insight-card insight-card-local"><p class="eyebrow"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time> · Engineering perspective</p><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><div class="tag-row">{{ range first 4 .Params.tags }}<span>{{ . }}</span>{{ end }}</div><a class="text-link" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">Read insight →</a></article>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  <section class="insights-feed" id="latest-writing">
+    <div class="section-head"><div><p class="eyebrow">Research & technical writing</p><h2>Deep dives for builders of intelligent systems.</h2></div><p>Workshops, architectural guides, research analysis, and practical explanations across AI, data, machine learning, databases, and AWS.</p></div>
+    <div class="insights-filter" data-insights-filter data-page-size="{{ .Params.page_size | default 9 }}">
+      <label class="search-box"><span>Search insights</span><input type="search" placeholder="Try AWS, PostgreSQL, machine learning, visualization..." data-insights-search></label>
+      <label class="search-box service-select-box"><span>Category</span><select data-insights-select><option value="all">All categories</option>{{ range $categories }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select></label>
+      <span class="result-count" aria-live="polite"><span data-insights-count>{{ len $external }}</span> articles</span>
+    </div>
+    <div class="insights-grid">
+      {{ range $external }}
+      <article class="insight-card insight-card-external" data-insight-card data-publication="{{ .category }}" data-search="{{ lower (printf "%s %s %s %s" .title .summary .category (delimit .tags " ")) }}">
+        <div class="insight-card-meta"><span class="insight-source">{{ .source }}</span><time datetime="{{ .date }}">{{ time.Format "02 Jan 2006" .date }}</time></div>
+        <p class="insight-publication">{{ .category }}</p>
+        <h3><a href="{{ .read_more_url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h3>
+        <p>{{ .summary }}</p>
+        <div class="tag-row">{{ range first 4 .tags }}<span>{{ . }}</span>{{ end }}</div>
+        <a class="text-link" href="{{ .read_more_url }}" target="_blank" rel="noopener noreferrer" aria-label="Read {{ .title }} on {{ .source }}">Read article ↗</a>
+      </article>
+      {{ else }}
+      <article class="insight-card"><h3>New perspectives are in development.</h3><p>Explore the featured engineering perspective above, or follow Hashnode for the latest technical writing.</p></article>
+      {{ end }}
+    </div>
+    <p class="empty-state" data-insights-empty hidden>No matching articles found. Try a broader topic or publication.</p>
+    <nav class="insights-pagination" data-insights-pagination aria-label="Insights pagination">
+      <button type="button" data-insights-prev>← Previous</button>
+      <span>Page <strong data-insights-page>1</strong> of <strong data-insights-pages>1</strong></span>
+      <button type="button" data-insights-next>Next →</button>
+    </nav>
+    <div class="insights-source-note"><strong>Keep exploring.</strong><span>Follow <a href="{{ site.Params.hashnode }}" target="_blank" rel="me noopener noreferrer">Hashnode</a> for the complete technical archive, or connect on <a href="{{ site.Params.linkedin }}" target="_blank" rel="me noopener noreferrer">LinkedIn</a> for new articles, research notes, and professional updates.</span></div>
+  </section>
+</section>
+{{ end }}

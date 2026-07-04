@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="shell nav-wrap">
+    <a class="brand" href="/" aria-label="Muhammad Sajid Bashir home"><span>MSB</span><strong>Muhammad Sajid Bashir</strong></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      {{ range site.Menus.main }}{{ $active := or (and (eq .URL "/") $.IsHome) ($.IsMenuCurrent "main" .) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) }}<a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    </nav>
+    <a class="button button-small nav-cta" href="/contact/">Discuss a project</a>
+  </div>
+</header>

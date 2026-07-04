@@ -1,0 +1,416 @@
+categories:
+  - id: ai-agents
+    name: "AI Agents & Assistants"
+    summary: "Goal-driven agents, copilots, tool use, multi-agent workflows, human approval, memory, and evaluation."
+  - id: rag
+    name: "RAG & Knowledge Systems"
+    summary: "Grounded assistants, enterprise search, document intelligence, vector retrieval, citations, and knowledge operations."
+  - id: llm-integration
+    name: "LLM & Generative AI Integration"
+    summary: "Custom LLM features, model APIs, structured generation, multimodal AI, guardrails, and cost-aware integration."
+  - id: conversational-ai
+    name: "Voice AI & Conversational Interfaces"
+    summary: "Voice agents, chat interfaces, agentic calling, support automation, qualification, routing, and human handoff."
+  - id: automation
+    name: "Workflow & Business Automation"
+    summary: "Agentic workflows, approvals, task routing, integrations, notifications, reporting, and observable operations."
+  - id: data
+    name: "Data Engineering & Business Intelligence"
+    summary: "ETL/ELT pipelines, SQL and NoSQL, search, data quality, dashboards, database performance, and decision-ready metrics."
+  - id: applied-ml
+    name: "Predictive Analytics & Applied ML"
+    summary: "Forecasting, lead scoring, recommendations, classification, anomaly detection, experimentation, and model evaluation."
+  - id: cloud
+    name: "Cloud, DevOps & AI Infrastructure"
+    summary: "AWS architecture, containers, CI/CD, observability, secure deployment, model infrastructure, backups, and scaling."
+  - id: software
+    name: "Custom Software, SaaS & API Engineering"
+    summary: "Production web applications, multi-tenant SaaS, APIs, portals, mobile extensions, modernization, and integrations."
+  - id: business-informatics
+    name: "Business Informatics, CRM & ERP"
+    summary: "Business process modeling, CRM, ERP, finance, HR, inventory, POS, compliance, and operational information systems."
+  - id: commerce-growth
+    name: "Ecommerce, Growth & Marketing Automation"
+    summary: "Commerce platforms, marketplaces, lead generation, CRM journeys, campaign automation, attribution, and conversion analytics."
+  - id: digital-platforms
+    name: "LMS, Portals & Digital Experience Platforms"
+    summary: "Education, booking, community, publishing, membership, content, and mobile-first platforms with accessible UX."
+
+items:
+  - title: "Agentic workflow architecture"
+    category: "AI Agents & Assistants"
+    category_id: "ai-agents"
+    icon: "agent"
+    summary: "Design multi-step AI workflows where models retrieve context, call tools, request human approval, and return structured outputs."
+    outcomes: ["Workflow map", "Tool boundaries", "Evaluation checklist", "Human review gates"]
+    technologies: ["LangGraph", "MCP", "OpenAI", "Python", "APIs"]
+    evidence: "Relevant experience: AI chatbots, ReAct/MCP patterns, and workflow automation."
+    featured: true
+
+  - title: "RAG chatbots and knowledge assistants"
+    category: "RAG & Knowledge Systems"
+    category_id: "rag"
+    icon: "chat"
+    summary: "Build private knowledge assistants for FAQs, documents, LMS content, support teams, and internal operations."
+    outcomes: ["Document ingestion", "Retrieval pipeline", "Prompt controls", "Source-aware answers"]
+    technologies: ["LLMs", "Vector search", "Laravel/Python", "REST APIs"]
+    evidence: "Relevant experience: knowledge assistants, content SaaS, education platforms, and support automation."
+    featured: true
+
+  - title: "AI voice and conversational automation"
+    category: "Voice AI & Conversational Interfaces"
+    category_id: "conversational-ai"
+    icon: "voice"
+    summary: "Create inbound/outbound conversational flows for calls, qualification, reminders, support triage, and human handoff."
+    outcomes: ["Conversation flow", "Knowledge base", "Fallback rules", "Usage reporting"]
+    technologies: ["OpenAI Realtime", "ElevenLabs", "Twilio", "Node.js", "LangChain"]
+    evidence: "Relevant experience: AI voice workflows, telephony integrations, and conversational automation."
+
+  - title: "AI content generation SaaS"
+    category: "LLM & Generative AI Integration"
+    category_id: "llm-integration"
+    icon: "spark"
+    summary: "Develop AI writing, media, prompt-library, template, and campaign-generation features with usage controls."
+    outcomes: ["Prompt library", "Generation workflow", "Credit/usage logic", "Admin controls"]
+    technologies: ["LLMs", "Laravel", "Vue", "Queues", "APIs"]
+    evidence: "Relevant experience: AI SaaS products, generation workflows, prompt libraries, and usage controls."
+
+  - title: "Workflow automation and approval systems"
+    category: "Workflow & Business Automation"
+    category_id: "automation"
+    icon: "workflow"
+    summary: "Replace manual handoffs with observable workflows for approvals, escalations, task routing, alerts, and audit trails."
+    outcomes: ["Process model", "Automation rules", "Role permissions", "Operational dashboard"]
+    technologies: ["Laravel", "Vue", "SQL", "Queues", "Notifications"]
+    evidence: "Relevant experience: task platforms, CRM workflows, banking operations, and audit-friendly processes."
+    featured: true
+
+  - title: "Reporting and dashboard automation"
+    category: "Workflow & Business Automation"
+    category_id: "automation"
+    icon: "chart"
+    summary: "Turn recurring reports into reliable dashboards and scheduled summaries with clean data definitions."
+    outcomes: ["KPI model", "Scheduled reports", "Dashboard UI", "Data validation"]
+    technologies: ["SQL", "Python", "Laravel", "ETL", "Charts"]
+    evidence: "Relevant experience: analytics dashboards, operational reports, database-backed reporting, and KPI views."
+
+  - title: "Task, SLA, and operations platforms"
+    category: "Workflow & Business Automation"
+    category_id: "automation"
+    icon: "tasks"
+    summary: "Build task boards, SLA-like rules, team assignment, escalation, and status-monitoring systems for operations teams."
+    outcomes: ["Task lifecycle", "Escalation rules", "Team dashboards", "Audit trail"]
+    technologies: ["Laravel", "MySQL", "Vue", "RBAC"]
+    evidence: "Relevant experience: operations platforms, productivity SaaS, project workflows, and team dashboards."
+
+  - title: "AWS storage and deployment foundations"
+    category: "Cloud, DevOps & AI Infrastructure"
+    category_id: "cloud"
+    icon: "cloud"
+    summary: "Set up practical AWS-backed delivery patterns for file storage, media delivery, backups, deployment, and environment separation."
+    outcomes: ["S3 storage flow", "Deployment checklist", "Backup plan", "Environment config"]
+    technologies: ["AWS S3", "Oracle Cloud", "Linux", "CI/CD", "Docker", "GitHub Actions"]
+    evidence: "Relevant experience: AWS S3, Linux environments, Git workflows, Docker, and CI/CD foundations."
+    featured: true
+
+  - title: "Cloud-ready SaaS modernization"
+    category: "Cloud, DevOps & AI Infrastructure"
+    category_id: "cloud"
+    icon: "deploy"
+    summary: "Prepare legacy Laravel/PHP platforms for cleaner deployments, environment management, observability, and safer releases."
+    outcomes: ["Architecture review", "Release process", "Monitoring points", "Migration roadmap"]
+    technologies: ["Laravel", "Docker", "Linux", "MySQL", "PostgreSQL", "AWS"]
+    evidence: "Relevant experience: SaaS releases, deployment readiness, environment management, and product modernization."
+
+  - title: "LMS and education platform development"
+    category: "LMS, Portals & Digital Experience Platforms"
+    category_id: "digital-platforms"
+    icon: "education"
+    summary: "Build or modernize learning platforms with courses, enrollments, assessments, certificates, payments, and admin dashboards."
+    outcomes: ["Course architecture", "Student/admin roles", "Assessment flow", "Reporting"]
+    technologies: ["Laravel", "Vue", "MySQL/MariaDB", "PostgreSQL", "REST APIs"]
+    evidence: "Relevant experience: LMS platforms, assessments, gamified learning, course marketplaces, and EdTech systems."
+    featured: true
+
+  - title: "Assessment, quiz, and certification systems"
+    category: "LMS, Portals & Digital Experience Platforms"
+    category_id: "digital-platforms"
+    icon: "assessment"
+    summary: "Create exam engines, quiz flows, scoring, certificates, teacher dashboards, and progress tracking."
+    outcomes: ["Question bank", "Assessment flow", "Scoring logic", "Certificates"]
+    technologies: ["Laravel", "SQL", "Vue", "Reporting"]
+    evidence: "Relevant experience: LMS assessments, school systems, teacher-student workflows, and certification logic."
+
+  - title: "AI-assisted learning and student analytics"
+    category: "Predictive Analytics & Applied ML"
+    category_id: "applied-ml"
+    icon: "learning"
+    summary: "Add adaptive learning, content assistance, student progress analytics, and teacher-facing insights to education products."
+    outcomes: ["Learning signals", "Analytics dashboards", "AI assistance scope", "Privacy-safe reporting"]
+    technologies: ["Python", "SQL", "LLMs", "Laravel", "Dashboards"]
+    evidence: "Relevant experience: AI-assisted learning, LMS analytics, progress tracking, and education dashboards."
+
+  - title: "Ecommerce and marketplace platforms"
+    category: "Ecommerce, Growth & Marketing Automation"
+    category_id: "commerce-growth"
+    icon: "cart"
+    summary: "Develop stores, product catalogs, vendor flows, affiliate systems, checkout logic, and business dashboards."
+    outcomes: ["Catalog model", "Checkout/payment flow", "Vendor/admin panels", "Order analytics"]
+    technologies: ["Laravel", "Bagisto", "Vue", "Payment APIs", "MySQL"]
+    evidence: "Relevant experience: ecommerce stores, marketplaces, affiliate flows, payments, and product customization."
+    featured: true
+
+  - title: "Affiliate and publishing marketplaces"
+    category: "Ecommerce, Growth & Marketing Automation"
+    category_id: "commerce-growth"
+    icon: "affiliate"
+    summary: "Build affiliate catalogs, creator/author marketplaces, content storefronts, commissions, and conversion dashboards."
+    outcomes: ["Affiliate flow", "Commission logic", "Creator dashboard", "Tracking reports"]
+    technologies: ["Laravel", "APIs", "MySQL", "Analytics"]
+    evidence: "Relevant experience: affiliate catalogs, publishing workflows, creator platforms, and commission logic."
+
+  - title: "Database performance and PostgreSQL optimization"
+    category: "Data Engineering & Business Intelligence"
+    category_id: "data"
+    icon: "database"
+    summary: "Improve slow reporting, analytics, ingestion, and read-path performance with reproducible benchmarks and query-level analysis."
+    outcomes: ["Benchmark report", "Query optimization", "Indexes/views", "Performance handover"]
+    technologies: ["PostgreSQL", "PL/pgSQL", "SQL", "Python", "Docker"]
+    evidence: "Relevant experience: PostgreSQL benchmarking, query optimization, LMS analytics, and performance case studies."
+    featured: true
+
+  - title: "ETL pipelines and decision datasets"
+    category: "Data Engineering & Business Intelligence"
+    category_id: "data"
+    icon: "pipeline"
+    summary: "Create data pipelines that clean, join, validate, and expose operational data for dashboards, APIs, and analysis."
+    outcomes: ["Pipeline design", "Data checks", "Analytical tables", "Documentation"]
+    technologies: ["Python", "pandas/NumPy", "SQL", "OpenRefine", "Jupyter", "APIs"]
+    evidence: "Relevant experience: Python pipelines, SQL modeling, Jupyter analysis, reporting, and data quality checks."
+
+  - title: "Business intelligence and visualization"
+    category: "Data Engineering & Business Intelligence"
+    category_id: "data"
+    icon: "analytics"
+    summary: "Design dashboards, visual analytics, reporting layers, and KPI views for operational and executive decisions."
+    outcomes: ["Metric definitions", "Dashboard UX", "Reporting API", "Data governance notes"]
+    technologies: ["SQL", "Python/R", "Matplotlib", "Plotly", "Dashboards", "APIs"]
+    evidence: "Relevant experience: business analytics, dashboard UX, reporting APIs, and performance investigations."
+
+  - title: "Secure SaaS and enterprise web applications"
+    category: "Custom Software, SaaS & API Engineering"
+    category_id: "software"
+    icon: "saas"
+    summary: "Build secure platforms, modules, dashboards, admin panels, and APIs for enterprise, startup, and public-sector contexts."
+    outcomes: ["Application module", "REST API", "RBAC", "Admin dashboard"]
+    technologies: ["Laravel", "Vue", "Python", "REST APIs", "SQL", "Tailwind"]
+    evidence: "Relevant experience: secure web apps, APIs, admin dashboards, RBAC, and enterprise delivery."
+    featured: true
+
+  - title: "API portals and integration environments"
+    category: "Custom Software, SaaS & API Engineering"
+    category_id: "software"
+    icon: "api"
+    summary: "Create API portals, integration sandboxes, webhooks, partner access, documentation, and developer-facing tools."
+    outcomes: ["API design", "Auth model", "Developer docs", "Integration dashboard"]
+    technologies: ["REST APIs", "Laravel", "OAuth/JWT", "SQL", "Swagger"]
+    evidence: "Relevant experience: API portals, integration environments, developer tools, and SaaS platforms."
+
+  - title: "CRM customization and customer operations"
+    category: "Business Informatics, CRM & ERP"
+    category_id: "business-informatics"
+    icon: "crm"
+    summary: "Adapt CRM systems for leads, contacts, pipelines, permissions, reporting, and business-specific workflows."
+    outcomes: ["CRM modules", "Pipeline workflow", "Role permissions", "Reports"]
+    technologies: ["SuiteCRM", "YetiForce", "PHP", "SQL", "Laravel"]
+    evidence: "Relevant experience: CRM customization, pipeline workflows, permissions, and customer operations."
+    featured: true
+
+  - title: "ERP, accounting, inventory, and stock systems"
+    category: "Business Informatics, CRM & ERP"
+    category_id: "business-informatics"
+    icon: "erp"
+    summary: "Customize ERP, accounting, inventory, stock, and finance operations with approvals, validation, and dashboards."
+    outcomes: ["Module customization", "Data model", "Approval flow", "Operational reporting"]
+    technologies: ["PHP", "Laravel", "SQL", "webERP", "Accounting systems"]
+    evidence: "Relevant experience: ERP modules, accounting flows, inventory, stock control, and operational reporting."
+
+  - title: "HR, workforce, and sales commission platforms"
+    category: "Business Informatics, CRM & ERP"
+    category_id: "business-informatics"
+    icon: "people"
+    summary: "Build workforce management, HR modules, commission calculations, team dashboards, and admin workflows."
+    outcomes: ["Role model", "Calculation logic", "Team reporting", "Admin workflows"]
+    technologies: ["Laravel", "SQL", "Dashboards", "RBAC"]
+    evidence: "Relevant experience: HR workflows, workforce systems, commission logic, and business dashboards."
+
+  - title: "Banking operations and audit-friendly workflows"
+    category: "Business Informatics, CRM & ERP"
+    category_id: "business-informatics"
+    icon: "bank"
+    summary: "Develop banking-adjacent modules with role controls, audit logs, task governance, and compliance-friendly reporting."
+    outcomes: ["Audit trail", "Role matrix", "Workflow rules", "Operational reports"]
+    technologies: ["Laravel", "SQL", "RBAC", "Audit logging"]
+    evidence: "Relevant experience: banking modules, controlled workflows, role permissions, and audit trails."
+
+  - title: "Crypto, trading, and financial API tools"
+    category: "Data Engineering & Business Intelligence"
+    category_id: "data"
+    icon: "finance"
+    summary: "Create API-driven financial tools for market data, aggregation, dashboards, and controlled decision-support workflows."
+    outcomes: ["API integration", "Market data model", "Dashboard", "Risk notes"]
+    technologies: ["APIs", "PHP/Laravel", "SQL", "Charts"]
+    evidence: "Relevant experience: financial APIs, market-data aggregation, trading dashboards, and risk-aware workflows."
+
+  - title: "Travel booking and agency platforms"
+    category: "LMS, Portals & Digital Experience Platforms"
+    category_id: "digital-platforms"
+    icon: "booking"
+    summary: "Build booking flows, travel packages, agency dashboards, inventory, pricing, and customer communication workflows."
+    outcomes: ["Booking engine", "Package model", "Admin dashboard", "Notifications"]
+    technologies: ["Laravel", "APIs", "MySQL", "Payments"]
+    evidence: "Relevant experience: travel booking flows, agency dashboards, package models, and customer notifications."
+    featured: true
+
+  - title: "Mobility, safety, and scheduling systems"
+    category: "Custom Software, SaaS & API Engineering"
+    category_id: "software"
+    icon: "route"
+    summary: "Create route, scheduling, transport safety, trip management, and operations monitoring systems."
+    outcomes: ["Route workflow", "Scheduling logic", "Tracking model", "Safety reporting"]
+    technologies: ["Laravel", "Maps/APIs", "SQL", "Notifications"]
+    evidence: "Relevant experience: transportation workflows, route scheduling, safety systems, and operations monitoring."
+
+  - title: "Social community and membership platforms"
+    category: "LMS, Portals & Digital Experience Platforms"
+    category_id: "digital-platforms"
+    icon: "community"
+    summary: "Build social feeds, groups, profiles, rewards, memberships, moderation, notifications, and community dashboards."
+    outcomes: ["Community model", "Moderation flow", "Rewards/membership", "Engagement analytics"]
+    technologies: ["Laravel", "Vue", "MySQL", "Notifications"]
+    evidence: "Relevant experience: social platforms, membership workflows, rewards, moderation, and engagement dashboards."
+    featured: true
+
+  - title: "Publishing, CMS, and content platforms"
+    category: "LMS, Portals & Digital Experience Platforms"
+    category_id: "digital-platforms"
+    icon: "content"
+    summary: "Develop publishing portals, CMS customizations, author workflows, media pages, and content operations."
+    outcomes: ["Content model", "Editorial workflow", "CMS modules", "SEO structure"]
+    technologies: ["Laravel", "CMS", "React/Vue", "SEO"]
+    evidence: "Relevant experience: publishing portals, CMS customization, editorial workflows, and SEO-ready content systems."
+
+  - title: "Media streaming and campaign systems"
+    category: "Ecommerce, Growth & Marketing Automation"
+    category_id: "commerce-growth"
+    icon: "media"
+    summary: "Create media streaming, merchandise, video-generation workflow, campaign pages, and marketing utility systems."
+    outcomes: ["Media workflow", "Campaign builder", "Usage controls", "Reporting"]
+    technologies: ["Laravel", "Video APIs", "Storage/CDN", "Dashboards"]
+    evidence: "Relevant experience: media workflows, AI video customization, marketing utilities, and campaign reporting."
+
+  - title: "Flutter and mobile app delivery"
+    category: "Custom Software, SaaS & API Engineering"
+    category_id: "software"
+    icon: "mobile"
+    summary: "Build or customize mobile app experiences, especially Flutter apps connected to business platforms and APIs."
+    outcomes: ["Mobile UI", "API integration", "Release checklist", "Feature customization"]
+    technologies: ["Flutter", "REST APIs", "Firebase/Cloud", "Laravel APIs"]
+    evidence: "Relevant experience: Flutter apps, mobile banking interfaces, API-backed mobile features, and product extensions."
+
+  - title: "POS, restaurant, and retail systems"
+    category: "Business Informatics, CRM & ERP"
+    category_id: "business-informatics"
+    icon: "pos"
+    summary: "Customize POS, restaurant ordering, stock, kitchen, sales, payment, and reporting workflows."
+    outcomes: ["POS flow", "Inventory link", "Sales reports", "Role permissions"]
+    technologies: ["Laravel/PHP", "SQL", "POS systems", "Dashboards"]
+    evidence: "Relevant experience: restaurant POS, retail workflows, inventory links, sales reports, and role-based access."
+    featured: true
+
+  - title: "Product customization and legacy modernization"
+    category: "Custom Software, SaaS & API Engineering"
+    category_id: "software"
+    icon: "tools"
+    summary: "Adapt existing PHP/Laravel products, CodeIgniter systems, CMS tools, and niche apps into client-ready workflows."
+    outcomes: ["Customization plan", "Module changes", "Bug fixes", "Handover notes"]
+    technologies: ["Laravel", "PHP", "CodeIgniter", "SQL", "JavaScript"]
+    evidence: "Relevant experience: Laravel/PHP customization, legacy modernization, CMS extensions, and SaaS variants."
+
+  - title: "Enterprise search and document intelligence"
+    category: "RAG & Knowledge Systems"
+    category_id: "rag"
+    icon: "search"
+    summary: "Turn policies, manuals, learning content, tickets, and operational documents into permission-aware search and answer experiences."
+    outcomes: ["Ingestion pipeline", "Hybrid retrieval", "Citations", "Access controls"]
+    technologies: ["Python", "Vector databases", "Embeddings", "Reranking", "APIs"]
+    evidence: "Built on experience spanning knowledge assistants, LMS content, support workflows, search, and data pipelines."
+    featured: true
+
+  - title: "RAG quality, evaluation, and governance"
+    category: "RAG & Knowledge Systems"
+    category_id: "rag"
+    icon: "shield"
+    summary: "Improve retrieval relevance and answer reliability with test sets, traceable sources, feedback loops, and measurable quality checks."
+    outcomes: ["Evaluation dataset", "Retrieval metrics", "Answer checks", "Monitoring plan"]
+    technologies: ["RAG evaluation", "LLM observability", "Python", "SQL", "Human review"]
+    evidence: "Extends practical analytics, testing, reporting, and controlled AI workflow experience."
+
+  - title: "Custom LLM and multimodal AI integration"
+    category: "LLM & Generative AI Integration"
+    category_id: "llm-integration"
+    icon: "spark"
+    summary: "Embed language, vision, audio, and structured-output models into existing products without rebuilding the whole platform."
+    outcomes: ["Model selection", "Integration API", "Guardrails", "Cost controls"]
+    technologies: ["OpenAI", "Anthropic", "Gemini", "Computer Vision", "Deep Learning", "Python"]
+    evidence: "Relevant experience includes generative AI SaaS, media workflows, APIs, and product customization."
+    featured: true
+
+  - title: "AI integration strategy and production hardening"
+    category: "LLM & Generative AI Integration"
+    category_id: "llm-integration"
+    icon: "tools"
+    summary: "Move AI features from proof of concept to dependable production use through architecture, fallback, privacy, latency, and spend controls."
+    outcomes: ["AI readiness review", "Architecture", "Risk controls", "Delivery roadmap"]
+    technologies: ["LLM gateways", "Caching", "Queues", "Observability", "Security"]
+    evidence: "Grounded in SaaS modernization, deployment, integration, and operational platform delivery."
+
+  - title: "Agentic call, lead qualification, and support systems"
+    category: "Voice AI & Conversational Interfaces"
+    category_id: "conversational-ai"
+    icon: "voice"
+    summary: "Design inbound and outbound AI calling for lead qualification, appointment handling, reminders, support triage, and safe escalation."
+    outcomes: ["Call journeys", "CRM integration", "Human handoff", "Quality dashboard"]
+    technologies: ["Twilio", "Voice APIs", "Realtime LLMs", "CRM", "Webhooks"]
+    evidence: "Combines telephony, CRM, task automation, notifications, and conversational AI experience."
+    featured: true
+
+  - title: "Forecasting, scoring, and recommendation systems"
+    category: "Predictive Analytics & Applied ML"
+    category_id: "applied-ml"
+    icon: "chart"
+    summary: "Build decision-support models for forecasts, lead or risk scoring, recommendations, segmentation, and operational prioritization."
+    outcomes: ["Feature design", "Baseline model", "Evaluation", "Decision workflow"]
+    technologies: ["Python", "pandas/NumPy", "scikit-learn", "SQL", "Jupyter"]
+    evidence: "Relevant experience spans analytics, operational data, financial tools, LMS reporting, and decision dashboards."
+    featured: true
+
+  - title: "AI lead generation and marketing automation"
+    category: "Ecommerce, Growth & Marketing Automation"
+    category_id: "commerce-growth"
+    icon: "target"
+    summary: "Connect lead capture, enrichment, qualification, personalized outreach, CRM follow-up, and campaign reporting into one measurable flow."
+    outcomes: ["Lead workflow", "Scoring rules", "Campaign automation", "Attribution dashboard"]
+    technologies: ["CRM APIs", "Email/SMS", "LLMs", "Webhooks", "Analytics"]
+    evidence: "Combines CRM, affiliate, commission, content, messaging, ecommerce, and reporting platform experience."
+    featured: true
+
+  - title: "NoSQL, caching, and search data platforms"
+    category: "Data Engineering & Business Intelligence"
+    category_id: "data"
+    icon: "database"
+    summary: "Design practical polyglot data layers using relational databases alongside document stores, distributed caching, queues, and full-text search."
+    outcomes: ["Data-store selection", "Cache strategy", "Search indexing", "Scaling and recovery plan"]
+    technologies: ["Redis", "Elasticsearch", "MongoDB", "MySQL/MariaDB", "PostgreSQL", "Oracle"]
+    evidence: "Relevant experience includes Redis-backed caching and queues, Elasticsearch search and analytics, and multi-database platform architecture."
+    featured: true

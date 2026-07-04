@@ -1,0 +1,251 @@
+[
+  {
+    "title": "Agentic Applications With Amazon Bedrock: A Practical Workshop for Structured AI Systems",
+    "date": "2026-05-05",
+    "tags": [
+      "AWS",
+      "generative ai",
+      "Machine Learning",
+      "Python",
+      "Tutorial",
+      "agentic AI"
+    ],
+    "source": "Hashnode",
+    "showHomePage": true,
+    "category": "Cloud & AWS",
+    "summary": "A practical workshop on moving beyond simple prompting to structured agentic applications with Amazon Bedrock, including orchestration, tool use, and dependable system design.",
+    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/agentic-applications-amazon-bedrock-workshop"
+  },
+  {
+    "title": "Building With Amazon Bedrock: A Foundational Workshop for Developers and Learners",
+    "date": "2026-05-05",
+    "tags": [
+      "AWS",
+      "generative ai",
+      "Machine Learning",
+      "Python",
+      "Tutorial",
+      "Amazon Bedrock"
+    ],
+    "source": "Hashnode",
+    "showHomePage": true,
+    "category": "Cloud & AWS",
+    "summary": "A foundational guide to building generative AI applications with Amazon Bedrock without managing model infrastructure, designed for developers and technical learners.",
+    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/building-with-amazon-bedrock-foundational-workshop"
+  },
+  {
+    "title": "Building a Scalable AWS Web Application: A Step-by-Step Architecture Runbook",
+    "date": "2026-04-25",
+    "tags": [
+      "AWS",
+      "Cloud",
+      "cloud architecture",
+      "Devops",
+      "infrastructure",
+      "Tutorial"
+    ],
+    "source": "Hashnode",
+    "showHomePage": true,
+    "category": "Cloud & AWS",
+    "summary": "A step-by-step AWS architecture runbook for moving from manual cloud setup to a documented, repeatable, and scalable web application deployment.",
+    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/aws-scalable-web-app-runbook"
+  },
+  {
+    "title": "Data Gravity in Laravel: Scaling an LMS with PostgreSQL Advanced Patterns",
+    "date": "2026-03-28",
+    "tags": [
+      "PostgreSQL",
+      "Laravel",
+      "Postgresql-performance",
+      "SQL",
+      "backend",
+      "Performance Tuning"
+    ],
+    "source": "Hashnode",
+    "category": "Advanced Databases",
+    "summary": "An engineering analysis of scaling a Laravel LMS with advanced PostgreSQL patterns, addressing data growth, backend performance, and the transition from prototype to production.",
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/data-gravity-in-laravel-scaling-an-lms-with-postgresql-advanced-patterns"
+  },
+  {
+    "title": "Investigating the Academic Impact of AI Tools: Insights from a Survey-Based Study at TU Wien",
+    "date": "2025-09-18",
+    "tags": [
+      "#AI #ArtificialIntelligence #Education…"
+    ],
+    "source": "Hashnode",
+    "category": "Data Science",
+    "summary": "Introduction As the academic landscape evolves, Artificial Intelligence (AI) tools have increasingly become embedded in students' learning routines. From writing assistants like Grammarly to generative models like…",
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/investigating-the-academic-impact-of-ai-tools-insights-from-a-survey-based-study-at-tu-wien"
+  },
+  {
+    "title": "Color Theory and Perception in Visualization: Designing with Light, Meaning, and Accessibility",
+    "date": "2025-07-31",
+    "tags": [
+      "information-design",
+      "data visualization",
+      "colortheory",
+      "ux design",
+      "Accessibility"
+    ],
+    "source": "Hashnode",
+    "category": "Data Science",
+    "summary": "Summary In the final article of the Cognitive Design for Visualization series, we explore the science of how people perceive color and how color should be used in data visualizations. We explain the physiology of color…",
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/color-theory-and-perception-in-visualization-designing-with-light-meaning-and-accessibility"
+  },
+  {
+    "title": "Visual Channels and Encoding Accuracy: Designing with the Brain's Perception in Mind",
+    "date": "2025-07-24",
+    "tags": [
+      "chart-design",
+      "data visualization",
+      "Cognitive Science",
+      "ux design",
+      "perception"
+    ],
+    "source": "Hashnode",
+    "category": "Data Science",
+    "summary": "Summary In this fourth article of the Cognitive Design for Visualization series, we explore how different visual encoding channels—such as position, length, angle, area, and color—affect the accuracy and…",
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-channels-and-encoding-accuracy-designing-with-the-brains-perception-in-mind"
+  },
+  {
+    "title": "Visual Grouping and the Gestalt Principles of Perception",
+    "date": "2025-07-17",
+    "tags": [
+      "gestalt-principles",
+      "data visualization",
+      "ux design",
+      "Cognitive Science",
+      "Data Visualization, Data Storytelling, Student…"
+    ],
+    "source": "Hashnode",
+    "category": "Data Science",
+    "summary": "Summary In this third article of the Cognitive Design for Visualization series, we explore how the human brain organizes visual stimuli into meaningful structures using Gestalt principles. You will learn how proximity,…",
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-grouping-and-the-gestalt-principles-of-perception"
+  },
+  {
+    "title": "Visual Attention and the Limits of the Eye: Designing for Focus in Data Visualization",
+    "date": "2025-07-10",
+    "tags": [
+      "data visualization",
+      "ux design",
+      "Cognitive Science",
+      "attention-mechanism",
+      "Data Visualization, Data Storytelling, Student…"
+    ],
+    "source": "Hashnode",
+    "category": "Data Science",
+    "summary": "Summary This second article in the Cognitive Design for Visualization series explores how human attention operates in visual environments. You will learn about the physiology of eye movements, the science of visual…",
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-attention-and-the-limits-of-the-eye-designing-for-focus-in-data-visualization"
+  },
+  {
+    "title": "How Our Brain Sees Data: The Science of Visual Perception",
+    "date": "2025-07-03",
+    "tags": [
+      "human-perception",
+      "data visualization",
+      "Cognitive Science",
+      "ux design",
+      "Data Visualization, Data Storytelling, Student…",
+      "visualization"
+    ],
+    "source": "Hashnode",
+    "category": "Data Science",
+    "summary": "Summary This article introduces the foundational concepts of how the human brain processes visual information and how those processes directly influence the design and interpretation of data visualizations. You will…",
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/how-our-brain-sees-data-the-science-of-visual-perception"
+  },
+  {
+    "title": "Distributed Query Processing – Making Queries Work Across Systems",
+    "date": "2025-06-20",
+    "tags": [
+      "Distributed Database",
+      "query-optimization",
+      "data-engineering",
+      "Backend Development",
+      "System Design"
+    ],
+    "source": "Hashnode",
+    "category": "Advanced Databases",
+    "summary": "This is Part 4 of the \"Distributed DBs: A Clear Guide\" series. In this article, we take a comprehensive look at how distributed databases process queries. We’ll walk through every stage of the process, explain…",
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/distributed-query-processing-making-queries-work-across-systems"
+  },
+  {
+    "title": "Distributed Transaction Management – Keeping Data Consistent Across the System",
+    "date": "2025-06-17",
+    "tags": [
+      "distributed system",
+      "Distributed Database",
+      "transactions",
+      "Databases",
+      "data-consistency",
+      "System Design"
+    ],
+    "source": "Hashnode",
+    "category": "Advanced Databases",
+    "summary": "This is Part 3 of the \"Distributed DBs: A Clear Guide\" series. In this article, we break down how distributed systems manage transactions across multiple nodes while ensuring accuracy, atomicity, and consistency — even…",
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/distributed-transaction-management-keeping-data-consistent-across-the-system"
+  },
+  {
+    "title": "The Only Guide You'll Ever Need to Understand Neural Networks: Architectures, Learning Paradigms, and Real-World Use Cases",
+    "date": "2025-06-15",
+    "tags": [
+      "MLArchitecture",
+      "MLTutorials",
+      "neural networks",
+      "Machine Learning",
+      "Deep Learning",
+      "AI"
+    ],
+    "source": "Hashnode",
+    "category": "Machine Learning",
+    "summary": "Summary This article provides a structured, all-in-one introduction to neural networks, guiding you through every major type by architecture (like CNNs, RNNs, Transformers), by task (classification, generation,…",
+    "read_more_url": "https://ml-sajidbashir24h.hashnode.dev/the-only-guide-youll-ever-need-to-understand-neural-networks-architectures-learning-paradigms-and-real-world-use-cases"
+  },
+  {
+    "title": "Fragmentation, Allocation, and Replication – Making Distributed Data Work",
+    "date": "2025-06-14",
+    "tags": [
+      "Distributed Database",
+      "database design",
+      "data-engineering",
+      "Backend Development",
+      "System Architecture",
+      "fragmentation"
+    ],
+    "source": "Hashnode",
+    "category": "Advanced Databases",
+    "summary": "This is Part 2 of the \"Distributed DBs: A Clear Guide\" series. In this article, we’ll explore the core techniques that make distributed databases flexible, scalable, and efficient: Fragmentation, Allocation, and…",
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/fragmentation-allocation-and-replication-making-distributed-data-work"
+  },
+  {
+    "title": "A Practical Guide to Essential Python Libraries for Modern Applications",
+    "date": "2025-06-14",
+    "tags": [
+      "Machine Learning",
+      "Data Science",
+      "Python",
+      "python beginner",
+      "devtools",
+      "data visualization"
+    ],
+    "source": "Hashnode",
+    "category": "Machine Learning",
+    "summary": "In this article, we explore the most widely used Python libraries across fields like data analysis, machine learning, natural language processing, automation, web development, and GUI applications. Each library is…",
+    "read_more_url": "https://ml-sajidbashir24h.hashnode.dev/a-practical-guide-to-essential-python-libraries-for-modern-applications"
+  },
+  {
+    "title": "Understanding Distributed Database Concepts – A Beginner-Friendly Guide",
+    "date": "2025-06-11",
+    "tags": [
+      "Distributed Database",
+      "Databases",
+      "data-engineering",
+      "Backend Development",
+      "System Design",
+      "DBMS"
+    ],
+    "source": "Hashnode",
+    "category": "Advanced Databases",
+    "summary": "This is the first article in a four-part series designed to make Distributed Database Systems easy to understand for everyone, even if you're new to the world of databases. In this part, we’ll cover what distributed…",
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/understanding-distributed-database-concepts-a-beginner-friendly-guide"
+  }
+]

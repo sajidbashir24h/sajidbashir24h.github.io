@@ -1,0 +1,69 @@
+baseURL = "https://sajidbashir24h.github.io/"
+title = "Muhammad Sajid Bashir | AI, Data & Cloud Engineer"
+languageCode = "en-us"
+defaultContentLanguage = "en"
+timeZone = "Europe/Vienna"
+enableRobotsTXT = true
+enableGitInfo = false
+summaryLength = 28
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+pagerSize = 12
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+technology = "technologies"
+industry = "industries"
+capability = "capabilities"
+
+[outputs]
+home = ["HTML"]
+section = ["HTML"]
+
+[markup]
+  [markup.goldmark.renderer]
+  unsafe = true
+  [markup.highlight]
+  style = "github-dark"
+  lineNos = true
+  noClasses = false
+
+[params]
+description = "Applied AI/ML engineer and full-stack consultant in Vienna building reliable data pipelines, intelligent applications, and secure enterprise software."
+author = "Muhammad Sajid Bashir"
+location = "Vienna, Austria"
+email = "sajidbashir24h@gmail.com"
+linkedin = "https://www.linkedin.com/in/sajidbashir24h/"
+github = "https://github.com/sajidbashir24h"
+upwork = "https://www.upwork.com/freelancers/~01769d57151ac3c101"
+kaggle = "https://www.kaggle.com/sajidbashir24h"
+gravatar = "https://gravatar.com/sajidbashir24h"
+hashnode = "https://hashnode.com/@sajidbashir24h"
+profileImage = "/images/sajid-profile.jpg"
+
+[[menus.main]]
+name = "Home"
+url = "/"
+weight = 10
+[[menus.main]]
+name = "Services"
+url = "/services/"
+weight = 20
+[[menus.main]]
+name = "Architectures"
+url = "/architectures/"
+weight = 30
+[[menus.main]]
+name = "Insights"
+url = "/insights/"
+weight = 40
+[[menus.main]]
+name = "About"
+url = "/about/"
+weight = 50
+[[menus.main]]
+name = "Contact"
+url = "/contact/"
+weight = 60

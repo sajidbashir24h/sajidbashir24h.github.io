@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="page-shell shell">
+  <header class="page-intro narrow"><p class="eyebrow">{{ .Params.eyebrow | default "Explore" }}</p><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}</header>
+  {{ with .Content }}<div class="prose section-content">{{ . }}</div>{{ end }}
+  <div class="card-grid">{{ range .Pages }}<article class="card"><p class="eyebrow">{{ .Section }}</p><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p><a class="text-link" href="{{ .RelPermalink }}">Read more →</a></article>{{ end }}</div>
+</section>
+{{ end }}

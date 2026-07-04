@@ -1,0 +1,247 @@
+{{ define "main" }}
+{{ $catalog := site.Data.services }}
+<section class="page-shell shell services-page">
+  <header class="page-intro narrow">
+    <p class="eyebrow">{{ .Params.eyebrow | default "Services" }}</p>
+    <h1>{{ .Params.heading | default .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="services-hero-panel">
+    <div>
+      <p class="eyebrow">Capability architecture</p>
+      <h2>{{ len $catalog.categories }} connected capabilities. One delivery partner.</h2>
+      <p>From grounded AI agents and predictive data products to cloud infrastructure and business platforms—designed around the outcome and integrated with the systems you already use.</p>
+    </div>
+    <div class="service-orbit" data-service-orbit aria-label="Interactive service category visual">
+      {{ range $index, $category := $catalog.categories }}
+      <button type="button" class="orbit-node orbit-node-{{ $category.id }}" data-orbit-category="{{ $category.id }}" data-tooltip="{{ $category.name }}" title="{{ $category.name }}" style="--i: {{ $index }}; --total: {{ len $catalog.categories }};" aria-label="{{ $category.name }}">
+        <span class="orbit-icon" aria-hidden="true">
+          {{ if eq $category.id "ai-agents" }}
+          <svg viewBox="0 0 48 48"><path d="M24 6v7"/><path d="M15 16h18a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7v-8a7 7 0 0 1 7-7Z"/><path d="M17 28h.01M31 28h.01"/><path d="M24 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+          {{ else if eq $category.id "rag" }}
+          <svg viewBox="0 0 48 48"><path d="M9 10h22a5 5 0 0 1 5 5v23H14a5 5 0 0 1-5-5Z"/><path d="M14 38a5 5 0 0 1 0-10h22M17 17h12M17 22h8"/><circle cx="35" cy="12" r="6"/><path d="m39 16 4 4"/></svg>
+          {{ else if eq $category.id "llm-integration" }}
+          <svg viewBox="0 0 48 48"><path d="m24 6 3 11 11 3-11 3-3 11-3-11-11-3 11-3 3-11Z"/><path d="m38 29 1.5 5.5L45 36l-5.5 1.5L38 43l-1.5-5.5L31 36l5.5-1.5L38 29Z"/></svg>
+          {{ else if eq $category.id "conversational-ai" }}
+          <svg viewBox="0 0 48 48"><path d="M13 9h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H23l-9 7v-7h-1a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6Z"/><path d="M15 23h3l3-7 5 13 3-8 3 5h3"/></svg>
+          {{ else if eq $category.id "automation" }}
+          <svg viewBox="0 0 48 48"><path d="M11 15h10v10H11zM27 23h10v10H27z"/><path d="M21 20h5a6 6 0 0 1 6 6M27 28h-5a6 6 0 0 1-6-6"/><path d="M38 8v8h-8M10 40v-8h8"/></svg>
+          {{ else if eq $category.id "cloud" }}
+          <svg viewBox="0 0 48 48"><path d="M17 36h18a9 9 0 0 0 1-17 13 13 0 0 0-25-2A10 10 0 0 0 17 36Z"/><path d="M24 22v12M18 28l6-6 6 6"/></svg>
+          {{ else if eq $category.id "digital-platforms" }}
+          <svg viewBox="0 0 48 48"><path d="M6 16 24 8l18 8-18 8-18-8Z"/><path d="M13 20v10c4 5 18 5 22 0V20"/><path d="M40 17v14"/></svg>
+          {{ else if eq $category.id "commerce-growth" }}
+          <svg viewBox="0 0 48 48"><path d="M9 10h5l4 22h18l4-15H17"/><path d="M20 39a2 2 0 1 0 0 .1M34 39a2 2 0 1 0 0 .1"/><path d="M26 16v-4a5 5 0 0 1 10 0v4"/></svg>
+          {{ else if eq $category.id "data" }}
+          <svg viewBox="0 0 48 48"><ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v12c0 3 6 6 14 6s14-3 14-6V12"/><path d="M10 24v12c0 3 6 6 14 6s14-3 14-6V24"/></svg>
+          {{ else if eq $category.id "software" }}
+          <svg viewBox="0 0 48 48"><path d="M8 12h32v24H8z"/><path d="M8 19h32"/><path d="M15 28h6M27 28h6M15 33h13"/></svg>
+          {{ else if eq $category.id "business-informatics" }}
+          <svg viewBox="0 0 48 48"><path d="M10 40V12h12v28M22 40V8h16v32"/><path d="M14 18h4M14 24h4M27 15h6M27 22h6"/><path d="M6 40h36"/></svg>
+          {{ else if eq $category.id "fintech" }}
+          <svg viewBox="0 0 48 48"><path d="M7 18 24 8l17 10H7Z"/><path d="M10 21v15M18 21v15M30 21v15M38 21v15M6 40h36"/></svg>
+          {{ else if eq $category.id "booking" }}
+          <svg viewBox="0 0 48 48"><path d="M12 40c8-14 16-22 24-28"/><path d="M11 16h26l-4 10H15l-4-10Z"/><path d="M17 34h18"/></svg>
+          {{ else if eq $category.id "community" }}
+          <svg viewBox="0 0 48 48"><path d="M17 22a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM31 24a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M7 39c1-8 6-12 12-12s11 4 12 12"/></svg>
+          {{ else }}
+          <svg viewBox="0 0 48 48"><path d="M18 8h12l2 8 8 2v12l-8 2-2 8H18l-2-8-8-2V18l8-2 2-8Z"/><path d="M24 17a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/></svg>
+          {{ end }}
+        </span>
+      </button>
+      {{ end }}
+      <div class="orbit-core">
+        <img src="{{ site.Params.profileImage }}" alt="Muhammad Sajid Bashir" width="140" height="140">
+        <span class="orbit-core-caption">AI · Data · Solutions</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="service-category-grid" aria-label="Service categories">
+    {{ range $index, $category := $catalog.categories }}
+    <article class="service-category-card" data-category-card="{{ .id }}">
+      <div class="service-family-top">
+        <span class="service-family-icon" aria-hidden="true">
+          {{ if eq .id "ai-agents" }}<svg viewBox="0 0 48 48"><path d="M24 6v7M15 16h18a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7v-8a7 7 0 0 1 7-7Z"/><path d="M17 28h.01M31 28h.01"/></svg>
+          {{ else if eq .id "rag" }}<svg viewBox="0 0 48 48"><path d="M9 10h23a5 5 0 0 1 5 5v23H14a5 5 0 0 1 0-10h23M17 17h11M17 22h7"/><circle cx="36" cy="12" r="6"/><path d="m40 16 4 4"/></svg>
+          {{ else if eq .id "llm-integration" }}<svg viewBox="0 0 48 48"><path d="m24 6 3 11 11 3-11 3-3 11-3-11-11-3 11-3 3-11ZM38 30l1.5 5.5L45 37l-5.5 1.5L38 44l-1.5-5.5L31 37l5.5-1.5L38 30Z"/></svg>
+          {{ else if eq .id "conversational-ai" }}<svg viewBox="0 0 48 48"><path d="M13 9h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H23l-9 7v-7h-1a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6Z"/><path d="M15 23h3l3-7 5 13 3-8 3 5h3"/></svg>
+          {{ else if eq .id "automation" }}<svg viewBox="0 0 48 48"><path d="M9 12h12v12H9zM27 24h12v12H27zM21 18h6a6 6 0 0 1 6 6M27 30h-6a6 6 0 0 1-6-6"/></svg>
+          {{ else if eq .id "data" }}<svg viewBox="0 0 48 48"><ellipse cx="24" cy="11" rx="14" ry="6"/><path d="M10 11v13c0 3 6 6 14 6s14-3 14-6V11M10 24v12c0 3 6 6 14 6s14-3 14-6V24"/></svg>
+          {{ else if eq .id "applied-ml" }}<svg viewBox="0 0 48 48"><path d="M8 39h32M11 34l8-9 7 5 11-17"/><circle cx="11" cy="34" r="2"/><circle cx="19" cy="25" r="2"/><circle cx="26" cy="30" r="2"/><circle cx="37" cy="13" r="2"/></svg>
+          {{ else if eq .id "cloud" }}<svg viewBox="0 0 48 48"><path d="M16 36h19a9 9 0 0 0 1-17 13 13 0 0 0-25-2A10 10 0 0 0 16 36Z"/><path d="M24 22v12M18 28l6-6 6 6"/></svg>
+          {{ else if eq .id "software" }}<svg viewBox="0 0 48 48"><path d="M8 10h32v28H8zM8 18h32M15 28l5-5M15 28l5 5M27 33h7"/></svg>
+          {{ else if eq .id "business-informatics" }}<svg viewBox="0 0 48 48"><path d="M9 40V14h12v26M21 40V8h18v32M14 21h3M14 27h3M27 16h6M27 23h6M6 40h36"/></svg>
+          {{ else if eq .id "commerce-growth" }}<svg viewBox="0 0 48 48"><path d="M8 10h5l4 22h19l4-15H16M20 39h.01M34 39h.01"/><path d="M25 22h9M30 17v10"/></svg>
+          {{ else }}<svg viewBox="0 0 48 48"><path d="M6 16 24 8l18 8-18 8-18-8ZM13 20v11c4 5 18 5 22 0V20M40 17v15"/></svg>{{ end }}
+        </span>
+        <span class="service-family-number">{{ printf "%02d" (add $index 1) }}</span>
+      </div>
+      <h2>{{ .name }}</h2>
+      <p>{{ .summary }}</p>
+      {{ if eq .id "ai-agents" }}
+      <div class="service-micro-demo demo-agent-chat" aria-hidden="true">
+        <span class="demo-chat demo-chat-user">Summarize new leads</span>
+        <span class="demo-tool"><i></i><i></i><i></i><em>CRM queried</em></span>
+        <span class="demo-chat demo-chat-agent">12 qualified · 3 priority</span>
+      </div>
+      {{ else if eq .id "rag" }}
+      <div class="service-micro-demo demo-rag" aria-hidden="true">
+        <div class="demo-docs"><span>PDF</span><span>DOC</span><span>KB</span></div>
+        <div class="demo-flow-line"><i></i></div>
+        <div class="demo-index"><b></b><b></b><b></b></div>
+        <div class="demo-answer">Answer <small>· 3 sources</small></div>
+      </div>
+      {{ else if eq .id "llm-integration" }}
+      <div class="service-micro-demo demo-llm" aria-hidden="true">
+        <span class="demo-prompt">prompt()</span>
+        <span class="demo-model-core">LLM</span>
+        <div class="demo-outputs"><span>{ }</span><span>TXT</span><span>◫</span></div>
+      </div>
+      {{ else if eq .id "conversational-ai" }}
+      <div class="service-micro-demo demo-voice" aria-hidden="true">
+        <span class="demo-speaker">Caller</span>
+        <div class="demo-wave">{{ range seq 12 }}<i></i>{{ end }}</div>
+        <span class="demo-speaker demo-speaker-ai">AI</span>
+        <small>listening · responding · routing</small>
+      </div>
+      {{ else if eq .id "automation" }}
+      <div class="service-micro-demo demo-automation" aria-hidden="true">
+        <span>Trigger</span><i></i><span>Validate</span><i></i><span>Approve</span><i></i><span>Done ✓</span>
+        <b></b>
+      </div>
+      {{ else if eq .id "data" }}
+      <div class="service-micro-demo demo-data" aria-hidden="true">
+        <div class="demo-sources"><span>API</span><span>SQL</span><span>CSV</span></div>
+        <div class="demo-pipe"><i></i><em>ETL</em></div>
+        <div class="demo-bars">{{ range seq 5 }}<b></b>{{ end }}</div>
+      </div>
+      {{ else if eq .id "applied-ml" }}
+      <div class="service-micro-demo demo-ml" aria-hidden="true">
+        <div class="demo-plot">{{ range seq 8 }}<i></i>{{ end }}<b></b></div>
+        <span>forecast</span><strong>+18.4%</strong>
+      </div>
+      {{ else if eq .id "cloud" }}
+      <div class="service-micro-demo demo-cloud" aria-hidden="true">
+        <span>commit</span><i>→</i><span>build</span><i>→</i><span>test</span><i>→</i><span>deploy</span>
+        <div class="demo-cloud-status"><b></b> production healthy</div>
+      </div>
+      {{ else if eq .id "software" }}
+      <div class="service-micro-demo demo-api" aria-hidden="true">
+        <span class="demo-client">Client</span><i>GET /api</i><span class="demo-server">Service</span><i>200 JSON</i><span class="demo-db">DB</span>
+      </div>
+      {{ else if eq .id "business-informatics" }}
+      <div class="service-micro-demo demo-business" aria-hidden="true">
+        <div><span>Lead</span><span>Customer</span><span>Order</span><span>Invoice</span></div>
+        <b><i></i></b><small>business process synchronized</small>
+      </div>
+      {{ else if eq .id "commerce-growth" }}
+      <div class="service-micro-demo demo-growth" aria-hidden="true">
+        <div class="demo-funnel"><span>1,240 visitors</span><span>186 leads</span><span>42 sales</span></div>
+        <strong>3.4% <small>conversion</small></strong>
+      </div>
+      {{ else if eq .id "digital-platforms" }}
+      <div class="service-micro-demo demo-learning" aria-hidden="true">
+        <span>Lesson</span><i></i><span>Quiz</span><i></i><span>Score</span><i></i><span>Certificate</span>
+        <b><em></em></b>
+      </div>
+      {{ end }}
+      <button class="service-family-action" type="button" data-category-action="{{ .id }}" aria-label="Explore {{ .name }} services">View services <span>→</span></button>
+    </article>
+    {{ end }}
+  </section>
+
+  <section class="service-catalog" id="service-catalog" aria-label="Searchable service catalog">
+    <div class="filter-panel service-filter" data-service-filter>
+      <label class="search-box">
+        <span>Search services</span>
+        <input type="search" placeholder="Try AWS, chatbot, LMS, ecommerce, automation, CRM, POS..." data-service-search>
+      </label>
+      <label class="search-box service-select-box">
+        <span>Service family</span>
+        <select data-service-select aria-label="Filter services by service family">
+          <option value="all">All service families</option>
+          {{ range $catalog.categories }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}
+        </select>
+      </label>
+      <span class="result-count"><span data-service-count>{{ len $catalog.items }}</span> services</span>
+    </div>
+
+    <div class="service-grid-expanded">
+      {{ range $catalog.items }}
+      <article class="service-card-pro{{ if .featured }} is-featured{{ end }}" data-service-card data-category="{{ .category_id }}" data-search="{{ lower (printf "%s %s %s %s %s" .title .category .summary (delimit .technologies " ") (delimit .outcomes " ")) }}">
+        <div class="service-card-top">
+          <span class="service-icon service-icon-{{ .category_id }}" aria-hidden="true">
+            {{ if eq .category_id "ai-agents" }}
+            <svg viewBox="0 0 48 48"><path d="M24 6v7"/><path d="M15 16h18a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7v-8a7 7 0 0 1 7-7Z"/><path d="M17 28h.01M31 28h.01"/><path d="M18 38l-3 5h18l-3-5"/><path d="M24 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+            {{ else if eq .category_id "rag" }}
+            <svg viewBox="0 0 48 48"><path d="M9 10h22a5 5 0 0 1 5 5v23H14a5 5 0 0 1-5-5Z"/><path d="M14 38a5 5 0 0 1 0-10h22M17 17h12M17 22h8"/><circle cx="35" cy="12" r="6"/><path d="m39 16 4 4"/></svg>
+            {{ else if eq .category_id "llm-integration" }}
+            <svg viewBox="0 0 48 48"><path d="m24 6 3 11 11 3-11 3-3 11-3-11-11-3 11-3 3-11Z"/><path d="m38 29 1.5 5.5L45 36l-5.5 1.5L38 43l-1.5-5.5L31 36l5.5-1.5L38 29Z"/></svg>
+            {{ else if eq .category_id "conversational-ai" }}
+            <svg viewBox="0 0 48 48"><path d="M13 9h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H23l-9 7v-7h-1a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6Z"/><path d="M15 23h3l3-7 5 13 3-8 3 5h3"/></svg>
+            {{ else if eq .category_id "automation" }}
+            <svg viewBox="0 0 48 48"><path d="M11 15h10v10H11zM27 23h10v10H27z"/><path d="M21 20h5a6 6 0 0 1 6 6M27 28h-5a6 6 0 0 1-6-6"/><path d="M38 8v8h-8M10 40v-8h8"/><path d="M35 13a16 16 0 0 0-22 2M13 35a16 16 0 0 0 22-2"/></svg>
+            {{ else if eq .category_id "cloud" }}
+            <svg viewBox="0 0 48 48"><path d="M17 36h18a9 9 0 0 0 1-17 13 13 0 0 0-25-2A10 10 0 0 0 17 36Z"/><path d="M24 22v12M18 28l6-6 6 6"/></svg>
+            {{ else if eq .category_id "digital-platforms" }}
+            <svg viewBox="0 0 48 48"><path d="M6 16 24 8l18 8-18 8-18-8Z"/><path d="M13 20v10c4 5 18 5 22 0V20"/><path d="M40 17v14"/></svg>
+            {{ else if eq .category_id "commerce-growth" }}
+            <svg viewBox="0 0 48 48"><path d="M9 10h5l4 22h18l4-15H17"/><path d="M20 39a2 2 0 1 0 0 .1M34 39a2 2 0 1 0 0 .1"/><path d="M26 16v-4a5 5 0 0 1 10 0v4"/></svg>
+            {{ else if eq .category_id "data" }}
+            <svg viewBox="0 0 48 48"><ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v12c0 3 6 6 14 6s14-3 14-6V12"/><path d="M10 24v12c0 3 6 6 14 6s14-3 14-6V24"/><path d="M30 20l-6 6-4-4-6 7"/></svg>
+            {{ else if eq .category_id "software" }}
+            <svg viewBox="0 0 48 48"><path d="M8 12h32v24H8z"/><path d="M8 19h32"/><path d="M15 28h6M27 28h6M15 33h13"/><path d="M14 15h.01M19 15h.01"/></svg>
+            {{ else if eq .category_id "business-informatics" }}
+            <svg viewBox="0 0 48 48"><path d="M10 40V12h12v28M22 40V8h16v32"/><path d="M14 18h4M14 24h4M14 30h4M27 15h6M27 22h6M27 29h6"/><path d="M6 40h36"/></svg>
+            {{ else if eq .category_id "fintech" }}
+            <svg viewBox="0 0 48 48"><path d="M7 18 24 8l17 10H7Z"/><path d="M10 21v15M18 21v15M30 21v15M38 21v15M6 40h36"/><path d="M24 16h.01"/></svg>
+            {{ else if eq .category_id "booking" }}
+            <svg viewBox="0 0 48 48"><path d="M12 40c8-14 16-22 24-28"/><path d="M11 16h26l-4 10H15l-4-10Z"/><path d="M17 34h18"/><path d="M34 10l4 2-2 4"/></svg>
+            {{ else if eq .category_id "community" }}
+            <svg viewBox="0 0 48 48"><path d="M17 22a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM31 24a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M7 39c1-8 6-12 12-12s11 4 12 12"/><path d="M27 31c2-2 5-3 8-2 4 1 6 4 7 10"/></svg>
+            {{ else }}
+            <svg viewBox="0 0 48 48"><path d="M18 8h12l2 8 8 2v12l-8 2-2 8H18l-2-8-8-2V18l8-2 2-8Z"/><path d="M24 17a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/></svg>
+            {{ end }}
+          </span>
+          <span class="project-category">{{ .category }}</span>
+        </div>
+        <h2>{{ .title }}</h2>
+        <p>{{ .summary }}</p>
+        <div class="mini-list">
+          <strong>Useful outputs</strong>
+          <ul>{{ range first 4 .outcomes }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+        <div class="tag-row">{{ range first 5 .technologies }}<span>{{ . }}</span>{{ end }}</div>
+        <p class="evidence-note">{{ .evidence }}</p>
+      </article>
+      {{ end }}
+    </div>
+    <p class="empty-state" data-service-empty hidden>No matching service found. Try a broader term like AI, cloud, LMS, ecommerce, SQL, CRM, POS, or automation.</p>
+  </section>
+
+  <aside class="service-code-callout" aria-label="A simple approach to useful technology">
+    <div class="code-window-bar"><span></span><span></span><span></span><small>delivery.js</small></div>
+    <pre><code><span class="code-keyword">const</span> <span class="code-variable">outcome</span> = <span class="code-string">"measurable value"</span>;
+
+<span class="code-keyword">if</span> (<span class="code-variable">technology</span>.<span class="code-function">solves</span>(<span class="code-variable">problem</span>)) {
+  <span class="code-function">design</span>(); <span class="code-function">build</span>(); <span class="code-function">measure</span>(<span class="code-variable">outcome</span>);
+} <span class="code-keyword">else</span> {
+  <span class="code-function">simplify</span>();
+}</code></pre>
+    <p>Useful systems beat fashionable complexity.</p>
+  </aside>
+
+  <div class="prose section-content">
+    {{ .Content }}
+  </div>
+</section>
+{{ $services := slice }}
+{{ $providerURL := site.BaseURL | string }}
+{{ range $catalog.items }}
+  {{ $services = $services | append (dict "@type" "Service" "name" .title "serviceType" .category "description" .summary "provider" (dict "@type" "Person" "name" site.Params.author "url" $providerURL) "areaServed" "International" "keywords" .technologies) }}
+{{ end }}
+{{ $jsonld := dict "@context" "https://schema.org" "@type" "ItemList" "name" "Professional engineering services by Muhammad Sajid Bashir" "description" .Description "itemListElement" $services }}
+<script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
+{{ end }}

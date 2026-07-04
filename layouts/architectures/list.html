@@ -1,0 +1,87 @@
+{{ define "main" }}
+{{ $catalog := dict "categories" (slice) "projects" (slice) }}
+{{ with .Resources.GetMatch "architectures.json" }}{{ $catalog = transform.Unmarshal . }}{{ end }}
+{{ $projects := where $catalog.projects "status" "published" }}
+{{ $technologies := slice }}
+{{ range $projects }}{{ range .technologies }}{{ $technologies = $technologies | append . }}{{ end }}{{ end }}
+{{ $technologies = sort (uniq $technologies) }}
+{{ $items := slice }}
+{{ range $index, $project := $projects }}{{ $items = $items | append (dict "@type" "ListItem" "position" (add $index 1) "name" $project.title "url" ($project.detail_url | absURL)) }}{{ end }}
+{{ $list := dict "@type" "ItemList" "name" "Engineering architecture case studies" "numberOfItems" (len $items) "itemListElement" $items }}
+{{ $schema := dict "@context" "https://schema.org" "@type" "CollectionPage" "name" .Params.seo_title "headline" .Params.seo_title "description" .Description "url" .Permalink "author" (dict "@type" "Person" "name" site.Params.author "url" (site.BaseURL | string)) "mainEntity" $list }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+
+<section class="page-shell shell architecture-page">
+  <header class="architecture-hero">
+    <div>
+      <p class="eyebrow">Systems · Decisions · Evidence</p>
+      <h1>Architectures built around real constraints.</h1>
+      <p class="lede">{{ .Description }}</p>
+      <div class="architecture-actions"><a class="button" href="#architecture-catalog">Explore case studies</a><a class="button button-ghost" href="/contact/">Discuss an architecture</a></div>
+    </div>
+    <div class="architecture-blueprint" aria-hidden="true">
+      <span class="blueprint-node blueprint-input">signals</span><span class="blueprint-node blueprint-core">system</span><span class="blueprint-node blueprint-output">outcomes</span>
+      <i class="blueprint-line blueprint-line-a"></i><i class="blueprint-line blueprint-line-b"></i><b>constraint → design → evidence</b>
+      <i class="blueprint-packet blueprint-packet-a"></i><i class="blueprint-packet blueprint-packet-b"></i>
+      <div class="blueprint-status"><span></span><span></span><span></span><code><em>architecture</em>.<strong>validate</strong>({ scale: <i>true</i> })</code></div>
+    </div>
+  </header>
+
+  <section class="architecture-proof" aria-label="Architecture portfolio overview">
+    <article><strong>{{ len $projects }}</strong><span>Published case studies</span></article>
+    <article><strong>{{ len $catalog.categories }}</strong><span>Architecture domains</span></article>
+    <article><strong>{{ len $technologies }}</strong><span>Technologies represented</span></article>
+  </section>
+
+  <section class="architecture-domains" aria-labelledby="architecture-domains-title">
+    <div class="section-head"><div><p class="eyebrow">Architecture domains</p><h2 id="architecture-domains-title">Explore systems by the problem they solve.</h2></div><p>From intelligent interfaces to resilient data foundations, each domain connects business constraints with practical engineering decisions.</p></div>
+    <div class="architecture-domain-grid">
+      {{ range $index, $category := $catalog.categories }}
+      <button type="button" data-architecture-domain="{{ $category.slug }}"><span>0{{ add $index 1 }}</span><svg viewBox="0 0 48 48" aria-hidden="true">{{ if eq $index 0 }}<circle cx="16" cy="17" r="6"/><circle cx="33" cy="13" r="4"/><circle cx="34" cy="33" r="6"/><path d="m21 16 8-2m-9 7 10 9M15 23v8"/>{{ else if eq $index 1 }}<path d="M8 38h32M11 34l8-10 7 5 11-17"/><circle cx="19" cy="24" r="2"/><circle cx="26" cy="29" r="2"/><circle cx="37" cy="12" r="2"/>{{ else if eq $index 2 }}<rect x="8" y="10" width="32" height="27" rx="5"/><path d="M8 18h32M17 18v19M22 25h11m-11 6h8"/>{{ else if eq $index 3 }}<ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v12c0 3 6 6 14 6s14-3 14-6V12M10 24v12c0 3 6 6 14 6s14-3 14-6V24"/>{{ else }}<path d="M12 20h24v20H12zM17 20v-6a7 7 0 0 1 14 0v6M20 29h8M24 29v5"/>{{ end }}</svg><strong>{{ $category.label }}</strong><small>{{ $category.description }}</small><em>Explore domain →</em></button>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="architecture-standard" aria-labelledby="architecture-standard-title">
+    <div class="architecture-code" aria-label="Architecture quality model">
+      <div class="architecture-code-bar"><span></span><span></span><span></span><small>system-design.ts</small></div>
+      <pre><code><i>const</i> system = <b>design</b>({
+  <em>constraints</em>: [<q>scale</q>, <q>privacy</q>, <q>cost</q>],
+  <em>evidence</em>: <strong>true</strong>,
+  <em>failureModes</em>: <b>observable</b>(),
+  <em>tradeOffs</em>: <b>documented</b>()
+});
+
+system.<b>validate</b>(); <span>// production-minded</span></code></pre>
+      <div class="architecture-code-result"><span></span> architecture ready for review</div>
+    </div>
+    <div class="architecture-standard-copy"><p class="eyebrow">Engineering standard</p><h2 id="architecture-standard-title">Depth beyond the diagram.</h2><p>Strong architecture makes assumptions inspectable. These case studies connect the visible system shape with the reasoning required to operate, measure, and evolve it.</p><ul><li><strong>Constraint-led design</strong><span>Scale, privacy, cost, latency, and ownership shape the solution.</span></li><li><strong>Evidence over theatre</strong><span>Benchmarks, reproducible patterns, and explicit uncertainty support the claims.</span></li><li><strong>Operational clarity</strong><span>Failure modes, boundaries, trade-offs, and observability remain visible.</span></li></ul></div>
+  </section>
+
+  <section class="architecture-catalog" id="architecture-catalog">
+    <div class="section-head"><div><p class="eyebrow">Case-study library</p><h2>Search the engineering portfolio.</h2></div><p>Filter by domain or technology, then open a case study for decisions, evidence, trade-offs, and implementation details.</p></div>
+    <div class="architecture-filter" data-project-filter data-page-size="{{ .Params.page_size | default 12 }}">
+      <label class="search-box architecture-search"><span>Search case studies</span><input type="search" placeholder="Try PostgreSQL, agents, AWS, analytics..." data-filter-search autocomplete="off"></label>
+      <label class="search-box"><span>Domain</span><select data-filter-category><option value="all">All domains</option>{{ range $catalog.categories }}<option value="{{ .slug }}">{{ .label }}</option>{{ end }}</select></label>
+      <label class="search-box"><span>Technology</span><select data-filter-technology><option value="all">All technologies</option>{{ range $technologies }}<option value="{{ lower . }}">{{ . }}</option>{{ end }}</select></label>
+      <label class="search-box"><span>Sort</span><select data-filter-sort><option value="newest">Newest first</option><option value="featured">Featured first</option><option value="title">A–Z</option></select></label>
+      <div class="architecture-filter-meta"><span class="result-count" aria-live="polite"><strong data-result-count>{{ len $projects }}</strong> case studies</span><button type="button" data-filter-clear>Clear filters</button></div>
+    </div>
+
+    <div class="architecture-project-grid" data-project-grid>
+      {{ range $projects }}
+      {{ $categoryLabel := .category }}{{ range where $catalog.categories "slug" .category }}{{ $categoryLabel = .label }}{{ end }}
+      <article class="architecture-project-card" data-project-card data-category="{{ .category }}" data-technologies="{{ lower (delimit .technologies "|") }}" data-featured="{{ .featured }}" data-date="{{ .date }}" data-title="{{ lower .title }}" data-search="{{ lower (printf "%s %s %s %s %s" .title .summary (delimit .technologies " ") (delimit .capabilities " ") (delimit .industries " ")) }}">
+        <div class="architecture-card-top"><span>{{ $categoryLabel }}</span>{{ if .featured }}<b>Featured</b>{{ end }}</div>
+        <p class="architecture-card-date"><time datetime="{{ .date }}">{{ time.Format "02 Jan 2006" .date }}</time> · NDA-safe case study</p>
+        <h3><a href="{{ .detail_url }}">{{ .title }}</a></h3><p>{{ .summary }}</p>
+        <div class="tag-row">{{ range first 5 .technologies }}<span>{{ . }}</span>{{ end }}</div>
+        <a class="text-link" href="{{ .detail_url }}" aria-label="Examine {{ .title }}">Examine the architecture →</a>
+      </article>
+      {{ end }}
+    </div>
+    <div class="empty-state" data-empty-state hidden><h3>No matching case studies</h3><p>Try a broader search or clear the selected filters.</p><button class="button button-small" type="button" data-empty-clear>Clear filters</button></div>
+    <nav class="architecture-pagination" data-project-pagination aria-label="Architecture case-study pagination"><button type="button" data-project-prev>← Previous</button><span>Page <strong data-project-page>1</strong> of <strong data-project-pages>1</strong></span><button type="button" data-project-next>Next →</button></nav>
+  </section>
+</section>
+{{ end }}
