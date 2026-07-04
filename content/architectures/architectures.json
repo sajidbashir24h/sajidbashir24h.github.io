@@ -20,6 +20,20 @@
       "industries": ["Education", "SaaS"],
       "detail_url": "/architectures/intelligent-infrastructure/postgresql-scaling-learning-platform/",
       "related_insights": ["/insights/articles/evidence-before-automation/"]
+    },
+    {
+      "id": "multi-model-generative-ai-saas-platform",
+      "title": "Engineering a Multi-Model Generative AI SaaS Platform",
+      "date": "2026-07-04",
+      "category": "enterprise-saas-architecture",
+      "summary": "A single-provider AI application evolved into a multi-model SaaS platform with policy routing, durable execution, usage reservations, normalized billing, and operational safeguards.",
+      "status": "published",
+      "featured": true,
+      "technologies": ["Laravel", "PHP", "PostgreSQL", "Redis", "AWS Bedrock", "OpenAI API", "Anthropic API", "Stripe", "Docker"],
+      "capabilities": ["Multi-Model AI", "Usage Metering", "SaaS Architecture", "Payment Webhooks", "Queue Design", "Observability"],
+      "industries": ["Artificial Intelligence", "SaaS", "Marketing Technology"],
+      "detail_url": "/architectures/enterprise-saas-architecture/multi-model-generative-ai-saas-platform/",
+      "related_insights": ["/insights/articles/cost-aware-multi-model-ai-saas/"]
     }
   ]
 }

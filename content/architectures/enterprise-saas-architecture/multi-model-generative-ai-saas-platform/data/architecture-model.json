@@ -1,0 +1,8 @@
+{
+  "disclosure": "Synthetic architecture model; contains no client data or proprietary configuration.",
+  "request_path": ["API boundary", "Entitlement policy", "Usage reservation", "Model router", "Provider adapter", "Normalized result", "Usage finalization"],
+  "execution_modes": ["streaming", "queued"],
+  "routing_constraints": ["capability", "entitlement", "data policy", "availability"],
+  "operational_signals": ["latency", "usage", "queue time", "failure class", "fallback reason"]
+}
+
