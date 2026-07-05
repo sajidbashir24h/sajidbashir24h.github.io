@@ -118,72 +118,121 @@
   const clearButtons = [...document.querySelectorAll('[data-filter-clear], [data-empty-clear]')];
   const domainButtons = [...document.querySelectorAll('[data-architecture-domain]')];
   const grid = document.querySelector('[data-project-grid]');
-  const cards = [...document.querySelectorAll('[data-project-card]')];
   const count = filter.querySelector('[data-result-count]');
   const empty = document.querySelector('[data-empty-state]');
-  const pagination = document.querySelector('[data-project-pagination]');
-  const previous = pagination?.querySelector('[data-project-prev]');
-  const next = pagination?.querySelector('[data-project-next]');
-  const pageLabel = pagination?.querySelector('[data-project-page]');
-  const pagesLabel = pagination?.querySelector('[data-project-pages]');
-  const pageSize = Number(filter.dataset.pageSize) || 12;
+  const loader = document.querySelector('[data-project-loader]');
+  const loadMore = loader?.querySelector('[data-project-load-more]');
+  const loadStatus = loader?.querySelector('[data-project-load-status]');
+  const pageSize = Math.max(1, Number(filter.dataset.pageSize) || 6);
+  const total = Math.max(0, Number(filter.dataset.total) || 0);
   const params = new URLSearchParams(location.search);
-  let page = Math.max(1, Number(params.get('page')) || 1);
+  let visibleLimit = pageSize;
+  let catalogPromise;
+  let projects = [];
+  let categoryLabels = {};
+  let projectPeriods = {};
   let timer;
 
   if ([...categorySelect.options].some(option => option.value === params.get('category'))) categorySelect.value = params.get('category');
   if ([...technologySelect.options].some(option => option.value === params.get('technology'))) technologySelect.value = params.get('technology');
   if (params.get('q')) search.value = params.get('q');
 
+  const escapeHTML = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+  const formatDate = value => {
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isNaN(date.valueOf()) ? value : date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  };
+  const projectChronology = project => {
+    const period = String(project.project_period || projectPeriods[project.id] || '');
+    const years = period.match(/\d{4}/g);
+    return years?.length ? Number(years[years.length - 1]) : 0;
+  };
+  const projectCard = project => {
+    const technologies = Array.isArray(project.technologies) ? project.technologies : [];
+    const capabilities = Array.isArray(project.capabilities) ? project.capabilities : [];
+    const industries = Array.isArray(project.industries) ? project.industries : [];
+    const label = categoryLabels[project.category] || project.category || 'Architecture';
+    const projectPeriod = project.project_period || projectPeriods[project.id] || 'See case study';
+    const searchable = [project.title, project.summary, ...technologies, ...capabilities, ...industries].join(' ').toLowerCase();
+    return `<article class="architecture-project-card" data-project-card data-category="${escapeHTML(project.category)}" data-technologies="${escapeHTML(technologies.join('|').toLowerCase())}" data-featured="${Boolean(project.featured)}" data-date="${escapeHTML(project.date)}" data-title="${escapeHTML(String(project.title).toLowerCase())}" data-search="${escapeHTML(searchable)}">
+      <div class="architecture-card-top"><span>Category · ${escapeHTML(label)}</span>${project.featured ? '<b>Featured</b>' : ''}</div>
+      <p class="architecture-card-date"><span>Project period: ${escapeHTML(projectPeriod)}</span> · NDA-safe case study</p>
+      <h3><a href="${escapeHTML(project.detail_url)}">${escapeHTML(project.title)}</a></h3><p>${escapeHTML(project.summary)}</p>
+      <div class="tag-row">${technologies.slice(0, 5).map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div>
+      <a class="text-link" href="${escapeHTML(project.detail_url)}" aria-label="Examine ${escapeHTML(project.title)}">Examine the architecture →</a>
+    </article>`;
+  };
+
+  const loadCatalog = () => {
+    if (catalogPromise) return catalogPromise;
+    grid?.setAttribute('aria-busy', 'true');
+    if (loadMore) loadMore.disabled = true;
+    if (loadStatus) loadStatus.textContent = 'Loading case-study index…';
+    catalogPromise = fetch(filter.dataset.catalogUrl, { headers: { Accept: 'application/json' } })
+      .then(response => { if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`); return response.json(); })
+      .then(catalog => {
+        projects = (Array.isArray(catalog.projects) ? catalog.projects : []).filter(project => project.status === 'published');
+        categoryLabels = Object.fromEntries((catalog.categories || []).map(category => [category.slug, category.label]));
+        projectPeriods = catalog.project_periods || {};
+        return projects;
+      })
+      .catch(error => {
+        catalogPromise = undefined;
+        if (loadStatus) loadStatus.textContent = 'The catalogue could not be loaded. Please try again.';
+        throw error;
+      })
+      .finally(() => { grid?.removeAttribute('aria-busy'); if (loadMore) loadMore.disabled = false; });
+    return catalogPromise;
+  };
+
   const updateUrl = () => {
     const url = new URL(location.href);
-    const values = { q: search.value.trim(), category: categorySelect.value, technology: technologySelect.value, page: page > 1 ? String(page) : '' };
+    const values = { q: search.value.trim(), category: categorySelect.value, technology: technologySelect.value };
     Object.entries(values).forEach(([key, value]) => value && value !== 'all' ? url.searchParams.set(key, value) : url.searchParams.delete(key));
     history.replaceState({}, '', url);
   };
 
-  const apply = ({ resetPage = false, scroll = false } = {}) => {
-    if (resetPage) page = 1;
+  const apply = async ({ resetLimit = false, scroll = false } = {}) => {
+    if (resetLimit) visibleLimit = pageSize;
+    try { await loadCatalog(); } catch { return; }
     const query = search.value.trim().toLowerCase();
     const category = categorySelect.value;
     const technology = technologySelect.value;
-    const matches = cards.filter(card => {
-      const categoryMatch = category === 'all' || card.dataset.category === category;
-      const technologyMatch = technology === 'all' || card.dataset.technologies.split('|').includes(technology);
-      return categoryMatch && technologyMatch && (!query || card.dataset.search.includes(query));
+    const matches = projects.filter(project => {
+      const technologies = (project.technologies || []).map(value => String(value).toLowerCase());
+      const searchable = [project.title, project.summary, ...(project.technologies || []), ...(project.capabilities || []), ...(project.industries || [])].join(' ').toLowerCase();
+      return (category === 'all' || project.category === category) && (technology === 'all' || technologies.includes(technology)) && (!query || searchable.includes(query));
     });
     matches.sort((a, b) => {
-      if (sortSelect.value === 'title') return a.dataset.title.localeCompare(b.dataset.title);
-      if (sortSelect.value === 'featured') return Number(b.dataset.featured === 'true') - Number(a.dataset.featured === 'true') || b.dataset.date.localeCompare(a.dataset.date);
-      return b.dataset.date.localeCompare(a.dataset.date);
+      if (sortSelect.value === 'title') return String(a.title).localeCompare(String(b.title));
+      if (sortSelect.value === 'featured') return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || projectChronology(b) - projectChronology(a);
+      return projectChronology(b) - projectChronology(a) || String(a.title).localeCompare(String(b.title));
     });
-    matches.forEach(card => grid.appendChild(card));
-    const pages = Math.max(1, Math.ceil(matches.length / pageSize));
-    page = Math.min(page, pages);
-    cards.forEach(card => { card.hidden = true; });
-    matches.slice((page - 1) * pageSize, page * pageSize).forEach(card => { card.hidden = false; });
+    const visible = matches.slice(0, visibleLimit);
+    grid.innerHTML = visible.map(projectCard).join('');
     count.textContent = matches.length;
     empty.hidden = matches.length !== 0;
-    pagination.hidden = matches.length <= pageSize;
-    pageLabel.textContent = page;
-    pagesLabel.textContent = pages;
-    previous.disabled = page === 1;
-    next.disabled = page === pages;
+    if (loader) loader.hidden = visible.length >= matches.length || matches.length === 0;
+    if (loadStatus) loadStatus.textContent = `Showing ${visible.length} of ${matches.length}`;
     domainButtons.forEach(button => button.classList.toggle('is-active', category !== 'all' && button.dataset.architectureDomain === category));
     updateUrl();
     if (scroll) document.querySelector('.architecture-catalog')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
 
-  const clear = () => { search.value = ''; categorySelect.value = 'all'; technologySelect.value = 'all'; sortSelect.value = 'newest'; apply({ resetPage: true }); };
-  search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply({ resetPage: true }), 120); });
-  categorySelect.addEventListener('change', () => apply({ resetPage: true }));
-  technologySelect.addEventListener('change', () => apply({ resetPage: true }));
-  sortSelect.addEventListener('change', () => apply({ resetPage: true }));
+  const clear = () => { search.value = ''; categorySelect.value = 'all'; technologySelect.value = 'all'; sortSelect.value = 'featured'; apply({ resetLimit: true }); };
+  search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply({ resetLimit: true }), 140); });
+  categorySelect.addEventListener('change', () => apply({ resetLimit: true }));
+  technologySelect.addEventListener('change', () => apply({ resetLimit: true }));
+  sortSelect.addEventListener('change', () => apply({ resetLimit: true }));
   clearButtons.forEach(button => button.addEventListener('click', clear));
-  domainButtons.forEach(button => button.addEventListener('click', () => { categorySelect.value = button.dataset.architectureDomain; apply({ resetPage: true, scroll: true }); }));
-  previous?.addEventListener('click', () => { page--; apply({ scroll: true }); });
-  next?.addEventListener('click', () => { page++; apply({ scroll: true }); });
-  apply();
+  domainButtons.forEach(button => button.addEventListener('click', () => { categorySelect.value = button.dataset.architectureDomain; apply({ resetLimit: true, scroll: true }); }));
+  loadMore?.addEventListener('click', () => { visibleLimit += pageSize; apply(); });
+
+  if (params.get('q') || params.get('category') || params.get('technology')) apply({ resetLimit: true });
+  else {
+    count.textContent = String(total);
+    if (loadStatus) loadStatus.textContent = `Showing ${grid?.children.length || 0} of ${total}`;
+  }
 })();
 
 (() => {
@@ -247,47 +296,209 @@
 
   const search = filter.querySelector('[data-insights-search]');
   const select = filter.querySelector('[data-insights-select]');
-  const cards = [...document.querySelectorAll('[data-insight-card]')];
+  const grid = document.querySelector('.insights-grid');
   const count = filter.querySelector('[data-insights-count]');
   const empty = document.querySelector('[data-insights-empty]');
-  const pagination = document.querySelector('[data-insights-pagination]');
-  const previous = pagination?.querySelector('[data-insights-prev]');
-  const next = pagination?.querySelector('[data-insights-next]');
-  const pageLabel = pagination?.querySelector('[data-insights-page]');
-  const pagesLabel = pagination?.querySelector('[data-insights-pages]');
-  const pageSize = Math.max(1, Number(filter.dataset.pageSize) || 9);
-  let page = 1;
+  const loader = document.querySelector('[data-insights-loader]');
+  const loadMore = loader?.querySelector('[data-insights-load-more]');
+  const loadStatus = loader?.querySelector('[data-insights-load-status]');
+  const pageSize = Math.max(1, Number(filter.dataset.pageSize) || 6);
+  const total = Math.max(0, Number(filter.dataset.total) || 0);
+  const params = new URLSearchParams(location.search);
+  let visibleLimit = pageSize;
+  let catalogPromise;
+  let insights = [];
+  let timer;
 
-  const apply = () => {
+  if (params.get('q')) search.value = params.get('q');
+  if ([...select.options].some(option => option.value === params.get('category'))) select.value = params.get('category');
+
+  const escapeHTML = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+  const formatDate = value => {
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isNaN(date.valueOf()) ? value : date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  };
+  const insightCard = insight => {
+    const tags = Array.isArray(insight.tags) ? insight.tags : [];
+    const external = /^https?:\/\//i.test(insight.read_more_url || '');
+    const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const arrow = external ? '↗' : '→';
+    const featured = insight.featured || insight.showHomePage;
+    return `<article class="insight-card ${external ? 'insight-card-external' : 'insight-card-local'}" data-insight-card data-publication="${escapeHTML(insight.category)}" data-featured="${Boolean(featured)}" data-date="${escapeHTML(insight.date)}">
+      <div class="insight-card-meta"><span class="insight-source">${escapeHTML(insight.source)}${featured ? ' · Featured' : ''}</span><time datetime="${escapeHTML(insight.date)}">${escapeHTML(formatDate(insight.date))}</time></div>
+      <p class="insight-publication">${escapeHTML(insight.category)}</p>
+      <h3><a href="${escapeHTML(insight.read_more_url)}"${target}>${escapeHTML(insight.title)}</a></h3>
+      <p>${escapeHTML(insight.summary)}</p>
+      <div class="tag-row">${tags.slice(0, 4).map(tag => `<span>${escapeHTML(tag)}</span>`).join('')}</div>
+      <a class="text-link" href="${escapeHTML(insight.read_more_url)}"${target} aria-label="Read ${escapeHTML(insight.title)}${external ? ` on ${escapeHTML(insight.source)}` : ''}">Read article ${arrow}</a>
+    </article>`;
+  };
+
+  const loadCatalog = () => {
+    if (catalogPromise) return catalogPromise;
+    grid?.setAttribute('aria-busy', 'true');
+    if (loadMore) loadMore.disabled = true;
+    if (loadStatus) loadStatus.textContent = 'Loading insight index…';
+    catalogPromise = fetch(filter.dataset.catalogUrl, { headers: { Accept: 'application/json' } })
+      .then(response => { if (!response.ok) throw new Error(`Insight request failed: ${response.status}`); return response.json(); })
+      .then(data => { insights = Array.isArray(data) ? data : []; return insights; })
+      .catch(error => {
+        catalogPromise = undefined;
+        if (loadStatus) loadStatus.textContent = 'The insight index could not be loaded. Please try again.';
+        throw error;
+      })
+      .finally(() => { grid?.removeAttribute('aria-busy'); if (loadMore) loadMore.disabled = false; });
+    return catalogPromise;
+  };
+
+  const apply = async ({ resetLimit = false } = {}) => {
+    if (resetLimit) visibleLimit = pageSize;
+    try { await loadCatalog(); } catch { return; }
     const query = (search?.value || '').trim().toLowerCase();
     const publication = select?.value || 'all';
-    const matches = cards.filter(card => {
-      const sourceMatch = publication === 'all' || card.dataset.publication === publication;
-      const searchMatch = !query || card.dataset.search.includes(query);
-      return sourceMatch && searchMatch;
+    const matches = insights.filter(insight => {
+      const searchable = [insight.title, insight.summary, insight.category, insight.source, ...(insight.tags || [])].join(' ').toLowerCase();
+      return (publication === 'all' || insight.category === publication) && (!query || searchable.includes(query));
     });
-    const pages = Math.max(1, Math.ceil(matches.length / pageSize));
-    page = Math.min(page, pages);
-    const visible = new Set(matches.slice((page - 1) * pageSize, page * pageSize));
-    cards.forEach(card => { card.hidden = !visible.has(card); });
+    matches.sort((a, b) => Number(Boolean(b.featured || b.showHomePage)) - Number(Boolean(a.featured || a.showHomePage)) || String(b.date).localeCompare(String(a.date)));
+    const visible = matches.slice(0, visibleLimit);
+    grid.innerHTML = visible.map(insightCard).join('');
     if (count) count.textContent = String(matches.length);
     if (empty) empty.hidden = matches.length !== 0;
-    if (pagination) pagination.hidden = matches.length <= pageSize;
-    if (pageLabel) pageLabel.textContent = String(page);
-    if (pagesLabel) pagesLabel.textContent = String(pages);
-    if (previous) previous.disabled = page <= 1;
-    if (next) next.disabled = page >= pages;
+    if (loader) loader.hidden = visible.length >= matches.length || matches.length === 0;
+    if (loadStatus) loadStatus.textContent = `Showing ${visible.length} of ${matches.length}`;
+    const url = new URL(location.href);
+    const queryValue = search.value.trim();
+    if (queryValue) url.searchParams.set('q', queryValue); else url.searchParams.delete('q');
+    if (publication !== 'all') url.searchParams.set('category', publication); else url.searchParams.delete('category');
+    history.replaceState({}, '', url);
   };
 
-  const changePage = direction => {
-    page += direction;
-    apply();
-    document.querySelector('.insights-feed')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  search?.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply({ resetLimit: true }), 140); });
+  select?.addEventListener('change', () => apply({ resetLimit: true }));
+  loadMore?.addEventListener('click', () => { visibleLimit += pageSize; apply(); });
+  if (count) count.textContent = String(total);
+  if (loadStatus) loadStatus.textContent = `Showing ${grid?.children.length || 0} of ${total}`;
+  if (params.get('q') || params.get('category')) apply({ resetLimit: true });
+})();
+
+(() => {
+  const calculator = document.querySelector('[data-ai-cost-calculator]');
+  if (!calculator) return;
+  const field = name => calculator.querySelector(`[data-cost-${name}]`);
+  const inputTokens = field('input-tokens');
+  const outputTokens = field('output-tokens');
+  const inputRate = field('input-rate');
+  const outputRate = field('output-rate');
+  const cacheShare = field('cache-share');
+  const cacheRate = field('cache-rate');
+  const requests = field('requests');
+  const successRate = field('success-rate');
+  const money = (value, digits = 4) => `$${Number(value).toLocaleString('en-US', { minimumFractionDigits: value < 1 ? digits : 0, maximumFractionDigits: value < 1 ? digits : 0 })}`;
+
+  const calculate = () => {
+    const input = Math.max(0, Number(inputTokens.value) || 0);
+    const output = Math.max(0, Number(outputTokens.value) || 0);
+    const inRate = Math.max(0, Number(inputRate.value) || 0);
+    const outRate = Math.max(0, Number(outputRate.value) || 0);
+    const cache = Math.min(1, Math.max(0, (Number(cacheShare.value) || 0) / 100));
+    const cachedMultiplier = Math.min(1, Math.max(0, (Number(cacheRate.value) || 0) / 100));
+    const volume = Math.max(0, Number(requests.value) || 0);
+    const acceptance = Math.min(1, Math.max(.01, (Number(successRate.value) || 1) / 100));
+    const uncachedCost = ((input * inRate) + (output * outRate)) / 1e6;
+    const requestCost = (((input * (1 - cache)) * inRate) + ((input * cache) * inRate * cachedMultiplier) + (output * outRate)) / 1e6;
+    const monthly = requestCost * volume;
+    const saving = uncachedCost > 0 ? (1 - requestCost / uncachedCost) * 100 : 0;
+    field('cache-label').textContent = `${Math.round(cache * 100)}%`;
+    field('cache-rate-label').textContent = `${Math.round(cachedMultiplier * 100)}%`;
+    field('success-label').textContent = `${Math.round(acceptance * 100)}%`;
+    field('request').textContent = money(requestCost);
+    field('monthly').textContent = money(monthly, 2);
+    field('success').textContent = money(requestCost / acceptance);
+    field('saving').textContent = `${saving.toFixed(1)}%`;
   };
 
-  search?.addEventListener('input', () => { page = 1; apply(); });
-  select?.addEventListener('change', () => { page = 1; apply(); });
-  previous?.addEventListener('click', () => changePage(-1));
-  next?.addEventListener('click', () => changePage(1));
-  apply();
+  calculator.querySelectorAll('input').forEach(input => input.addEventListener('input', calculate));
+  calculate();
+})();
+
+(() => {
+  const atlas = document.querySelector('[data-capability-atlas]');
+  if (!atlas) return;
+  const filters = [...atlas.querySelectorAll('[data-capability-filter]')];
+  const cards = [...atlas.querySelectorAll('[data-capability-card]')];
+  const count = atlas.querySelector('[data-capability-count]');
+
+  const apply = category => {
+    let visible = 0;
+    filters.forEach(button => button.classList.toggle('is-active', button.dataset.capabilityFilter === category));
+    cards.forEach(card => {
+      card.hidden = category !== 'all' && card.dataset.capabilityCard !== category;
+      card.classList.remove('is-expanded');
+      if (!card.hidden) visible++;
+    });
+    if (count) count.textContent = String(visible);
+  };
+
+  filters.forEach(button => button.addEventListener('click', () => apply(button.dataset.capabilityFilter)));
+  cards.forEach(card => {
+    const toggle = () => card.classList.toggle('is-expanded');
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', event => {
+      if (!['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      toggle();
+    });
+  });
+})();
+
+(() => {
+  const lab = document.querySelector('[data-product-lab]');
+  if (!lab) return;
+
+  const tabs = [...lab.querySelectorAll('[data-product-tab]')];
+  const panels = [...lab.querySelectorAll('[data-product-panel]')];
+  const device = lab.querySelector('[data-product-device]');
+  const title = lab.querySelector('[data-product-window-title]');
+  const replay = lab.querySelector('[data-product-replay]');
+
+  const select = (name, focus = false) => {
+    tabs.forEach(tab => {
+      const active = tab.dataset.productTab === name;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focus) tab.focus();
+    });
+    panels.forEach(panel => {
+      const active = panel.dataset.productPanel === name;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+    if (title) title.textContent = `${name}.workspace`;
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab.dataset.productTab));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      select(tabs[next].dataset.productTab, true);
+    });
+  });
+
+  replay?.addEventListener('click', () => {
+    const active = panels.find(panel => !panel.hidden);
+    if (!active || !device) return;
+    device.classList.remove('is-replaying');
+    void device.offsetWidth;
+    device.classList.add('is-replaying');
+    active.classList.remove('is-active');
+    void active.offsetWidth;
+    active.classList.add('is-active');
+  });
 })();

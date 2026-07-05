@@ -1,0 +1,23 @@
+<section class="ai-cost-calculator" data-ai-cost-calculator aria-labelledby="ai-cost-calculator-title">
+  <div class="cost-calculator-bar"><span></span><span></span><span></span><small>unit-economics.simulator</small><b>provider-neutral</b></div>
+  <header><div><p class="eyebrow">Interactive planning tool</p><h2 id="ai-cost-calculator-title">Estimate the cost of one accepted outcome.</h2></div><p>Enter the rates and workload assumptions relevant to your provider. Values below are an editable scenario—not current vendor pricing.</p></header>
+  <div class="cost-calculator-body">
+    <form class="cost-calculator-inputs" onsubmit="return false">
+      <label>Input tokens / request<input type="number" min="0" step="100" value="1800" data-cost-input-tokens></label>
+      <label>Output tokens / request<input type="number" min="0" step="100" value="500" data-cost-output-tokens></label>
+      <label>Input rate / 1M tokens ($)<input type="number" min="0" step="0.01" value="2" data-cost-input-rate></label>
+      <label>Output rate / 1M tokens ($)<input type="number" min="0" step="0.01" value="8" data-cost-output-rate></label>
+      <label>Cacheable input share (%)<input type="range" min="0" max="100" value="40" data-cost-cache-share><output data-cost-cache-label>40%</output></label>
+      <label>Cached-token rate (% of input)<input type="range" min="0" max="100" value="25" data-cost-cache-rate><output data-cost-cache-rate-label>25%</output></label>
+      <label>Monthly requests<input type="number" min="0" step="1000" value="100000" data-cost-requests></label>
+      <label>Accepted outcome rate (%)<input type="range" min="1" max="100" value="92" data-cost-success-rate><output data-cost-success-label>92%</output></label>
+    </form>
+    <div class="cost-calculator-results">
+      <article><span>Estimated request cost</span><strong data-cost-request>$0.0066</strong><small>model-token cost only</small></article>
+      <article><span>Monthly model cost</span><strong data-cost-monthly>$660</strong><small>before tools and infrastructure</small></article>
+      <article><span>Cost / accepted outcome</span><strong data-cost-success>$0.0072</strong><small>includes unsuccessful attempts</small></article>
+      <article><span>Estimated cache saving</span><strong data-cost-saving>18%</strong><small>versus the same uncached input</small></article>
+      <div class="cost-formula"><code>C<sub>accepted</sub> = (tokens + tools + retries + infra) ÷ accepted outcomes</code><span>Use provider-reported usage and measured acceptance—not estimates alone—in production.</span></div>
+    </div>
+  </div>
+</section>

@@ -102,8 +102,9 @@ def validate_entries(entries: list[dict[str, object]]) -> None:
             errors.append(f"item {position}: tags must be an array")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("date", ""))):
             errors.append(f"item {position}: date must use YYYY-MM-DD")
-        if not str(entry.get("read_more_url", "")).startswith("https://"):
-            errors.append(f"item {position}: read_more_url must be an HTTPS URL")
+        target = str(entry.get("read_more_url", ""))
+        if not (target.startswith("https://") or (entry.get("source") == "Local" and target.startswith("/"))):
+            errors.append(f"item {position}: read_more_url must be HTTPS, or a root-relative URL for Local entries")
     if errors:
         raise ValueError("Invalid Insights catalogue:\n- " + "\n- ".join(errors))
 
@@ -134,12 +135,13 @@ def main() -> int:
         if entry.get("source") == "Hashnode":
             prior = previous_by_url.get(str(entry.get("read_more_url", "")), {})
             entry["showHomePage"] = bool(prior.get("showHomePage", False))
+            entry["featured"] = bool(prior.get("featured", prior.get("showHomePage", False)))
 
     unique = {str(entry["read_more_url"]): entry for entry in entries}
     ordered = sorted(unique.values(), key=lambda entry: str(entry["date"]), reverse=True)
     validate_entries(ordered)
     OUTPUT.write_text(json.dumps(ordered, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(ordered)} external insights to {OUTPUT.relative_to(ROOT)}.")
+    print(f"Saved {len(ordered)} insights to {OUTPUT.relative_to(ROOT)}.")
     return 0
 
 

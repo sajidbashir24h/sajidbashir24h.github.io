@@ -1,0 +1,70 @@
+<section class="product-lab" data-product-lab aria-labelledby="product-lab-title">
+  <header class="product-lab-head">
+    <div><p class="eyebrow">Interactive product tour</p><h2 id="product-lab-title">See how the platform worked.</h2></div>
+    <p>Select a journey. Each simulation is code-built from verified module structure—not a production screenshot or client dataset.</p>
+  </header>
+  <div class="product-lab-tabs" role="tablist" aria-label="Product modules">
+    <button role="tab" aria-selected="true" aria-controls="demo-assistant" id="tab-assistant" data-product-tab="assistant">AI assistant</button>
+    <button role="tab" aria-selected="false" aria-controls="demo-studio" id="tab-studio" data-product-tab="studio" tabindex="-1">Content studio</button>
+    <button role="tab" aria-selected="false" aria-controls="demo-knowledge" id="tab-knowledge" data-product-tab="knowledge" tabindex="-1">Knowledge</button>
+    <button role="tab" aria-selected="false" aria-controls="demo-learning" id="tab-learning" data-product-tab="learning" tabindex="-1">Learning</button>
+    <button role="tab" aria-selected="false" aria-controls="demo-media" id="tab-media" data-product-tab="media" tabindex="-1">Voice & media</button>
+    <button role="tab" aria-selected="false" aria-controls="demo-operations" id="tab-operations" data-product-tab="operations" tabindex="-1">Operations</button>
+    <button role="tab" aria-selected="false" aria-controls="demo-commerce" id="tab-commerce" data-product-tab="commerce" tabindex="-1">Commerce</button>
+    <button role="tab" aria-selected="false" aria-controls="demo-api" id="tab-api" data-product-tab="api" tabindex="-1">API & admin</button>
+  </div>
+  <div class="product-device" data-product-device>
+    <div class="product-device-bar"><span></span><span></span><span></span><small data-product-window-title>assistant.workspace</small><button type="button" data-product-replay aria-label="Replay current module simulation">Replay ↻</button></div>
+
+    <section class="product-panel is-active" id="demo-assistant" role="tabpanel" aria-labelledby="tab-assistant" data-product-panel="assistant">
+      <div class="demo-sidebar"><strong>Conversations</strong><span class="is-active">Launch strategy</span><span>Course outline</span><span>Research notes</span><small>Model and behavior selected by workspace policy</small></div>
+      <div class="demo-chat">
+        <div class="demo-chat-status"><span></span> Assistant online <em>context retained</em></div>
+        <div class="demo-message is-user">Create a concise launch brief for an online data course.</div>
+        <div class="demo-message is-ai"><i></i><p><strong>Launch brief</strong><br>Position the course around one practical outcome: moving from raw datasets to a decision-ready dashboard.</p><ul><li>Audience: early-career analysts</li><li>Proof: one end-to-end capstone</li><li>Launch: preview lesson + cohort Q&amp;A</li></ul></div>
+        <div class="demo-composer"><span>Ask a follow-up…</span><b>Send ↑</b></div>
+      </div>
+    </section>
+
+    <section class="product-panel" id="demo-studio" role="tabpanel" aria-labelledby="tab-studio" data-product-panel="studio" hidden>
+      <div class="studio-templates"><strong>Choose a workflow</strong><button class="is-active">Article wizard</button><button>Product copy</button><button>Campaign email</button><button>Code assistant</button></div>
+      <div class="studio-editor"><div class="studio-fields"><label>Topic<span>Responsible AI for education</span></label><label>Tone<span>Clear and evidence-led</span></label><button>Generate draft ✦</button></div><div class="studio-output"><small>GENERATED DRAFT · SAVED TO HISTORY</small><h4>Designing AI that supports learning</h4><p>Useful education technology does more than produce answers. It helps learners inspect evidence, practice judgment, and understand where uncertainty remains.</p><i></i><i></i><i></i></div></div>
+    </section>
+
+    <section class="product-panel" id="demo-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" data-product-panel="knowledge" hidden>
+      <div class="knowledge-pipeline"><article><b>01</b><strong>Course handbook.pdf</strong><span>parsed · 42 sections</span></article><i>→</i><article><b>02</b><strong>Knowledge index</strong><span>chunked · embedded</span></article><i>→</i><article><b>03</b><strong>Grounded answer</strong><span>sources attached</span></article></div>
+      <div class="knowledge-answer"><div class="knowledge-question">What is required before the final assessment?</div><div class="knowledge-response"><span>✦</span><p>Complete all core lessons and submit the practice project. The assessment guide also recommends reviewing the feedback checklist.</p><div><b>[1] Course handbook · §4.2</b><b>[2] Assessment guide · §1.3</b></div></div></div>
+    </section>
+
+    <section class="product-panel" id="demo-learning" role="tabpanel" aria-labelledby="tab-learning" data-product-panel="learning" hidden>
+      <div class="learning-path"><div class="learning-progress"><span>Learning pathway</span><strong>Data Explorer</strong><i><b></b></i><small>68% complete · 4 modules remaining</small></div><ol><li class="is-done"><b>✓</b><span>Data foundations<small>Completed</small></span></li><li class="is-done"><b>✓</b><span>Working with SQL<small>Completed</small></span></li><li class="is-current"><b>3</b><span>Visual reasoning<small>Current module</small></span></li><li><b>4</b><span>Capstone project<small>Locked</small></span></li></ol></div>
+      <div class="quiz-card"><small>KNOWLEDGE CHECK · 2 OF 5</small><h4>Which visual encoding is most accurate for comparing values?</h4><button class="is-correct">Position on a common scale <span>✓</span></button><button>Area</button><button>Color intensity</button><div><strong>+20 points</strong><span>Progress and reward recorded</span></div></div>
+    </section>
+
+    <section class="product-panel" id="demo-media" role="tabpanel" aria-labelledby="tab-media" data-product-panel="media" hidden>
+      <div class="media-stage"><div class="media-wave"><button aria-label="Play simulated audio">▶</button>{{ range seq 34 }}<i style="--wave:{{ mod (mul . 17) 43 }}px"></i>{{ end }}<span>00:18 / 00:42</span></div><div class="media-transcript"><small>LIVE TRANSCRIPT</small><p><span>00:12</span> Turn this lesson into a short audio summary for revision.</p><p class="is-live"><span>00:18</span> The platform converts the approved script into speech and stores the generated asset…</p></div></div>
+      <div class="media-jobs"><strong>Generation queue</strong><article><span class="media-thumb media-thumb-one"></span><div><b>Lesson cover</b><small>Image · completed</small></div><em>✓</em></article><article><span class="media-thumb media-thumb-two"></span><div><b>Audio summary</b><small>Voice · processing</small></div><em class="is-loading"></em></article><article><span class="media-thumb media-thumb-three"></span><div><b>Lecture captions</b><small>Speech-to-text · queued</small></div><em>2</em></article></div>
+    </section>
+
+    <section class="product-panel" id="demo-operations" role="tabpanel" aria-labelledby="tab-operations" data-product-panel="operations" hidden>
+      <div class="ops-board"><div><strong>Planned <span>2</span></strong><article><b>Review course outline</b><small>Content team · Fri</small></article><article><b>Prepare learner email</b><small>Marketing · Mon</small></article></div><div><strong>In progress <span>2</span></strong><article class="is-accent"><b>Validate AI quiz</b><small>Learning team · Today</small><i><u></u><u></u><u></u></i></article><article><b>Update knowledge base</b><small>Support · Today</small></article></div><div><strong>Complete <span>1</span></strong><article><b>Publish module 03</b><small>Released · 10:42</small></article></div></div>
+      <div class="ops-events"><span><b>09:00</b> Team stand-up</span><span><b>11:30</b> Tutor session</span><span><b>14:00</b> Content review</span><small>Calendar, task, team, email, and SMS workflows share the same role-aware application context.</small></div>
+    </section>
+
+    <section class="product-panel" id="demo-commerce" role="tabpanel" aria-labelledby="tab-commerce" data-product-panel="commerce" hidden>
+      <div class="commerce-plan"><span>Workspace plan</span><strong>Professional</strong><small>Renews 04 Aug · active</small><div><i><b style="width:64%"></b></i><span>64,180 / 100,000 credits</span></div><button>Manage plan</button></div>
+      <div class="commerce-events"><strong>Entitlement event stream</strong><article><span>payment.confirmed</span><b>verified</b><time>10:41:02</time></article><article><span>credits.granted</span><b>applied</b><time>10:41:03</time></article><article><span>workspace.updated</span><b>active</b><time>10:41:03</time></article><small>Signed webhook → normalized event → idempotent entitlement update</small></div>
+      <div class="commerce-gateways"><span>Card</span><span>Wallet</span><span>Bank</span><span>Mobile</span><span>Regional</span></div>
+    </section>
+
+    <section class="product-panel" id="demo-api" role="tabpanel" aria-labelledby="tab-api" data-product-panel="api" hidden>
+      <div class="api-console"><div><span class="is-method">POST</span><code>/api/aiwriter/generate</code><b>200 OK</b></div><pre><code><i>{</i>
+  <span>"capability"</span>: <em>"course-outline"</em>,
+  <span>"response_mode"</span>: <em>"stream"</em>,
+  <span>"workspace"</span>: <em>"authorized-context"</em>
+<i>}</i></code></pre><div class="api-stream"><span></span><code>event: generation.delta</code><small>trace_•••8f2 · policy allowed</small></div></div>
+      <div class="admin-health"><strong>Platform health</strong><article><span>Application</span><b>Operational</b></article><article><span>Queue workers</span><b>Operational</b></article><article><span>Object storage</span><b>Operational</b></article><article><span>AI provider</span><b class="is-watch">Observed</b></article><div><i style="height:34%"></i><i style="height:54%"></i><i style="height:43%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:66%"></i></div></div>
+    </section>
+  </div>
+  <p class="product-lab-note"><strong>Privacy note:</strong> These interfaces are explanatory simulations built for this portfolio. They contain no production screenshots, customer records, prompts, analytics, or proprietary UI assets.</p>
+</section>
