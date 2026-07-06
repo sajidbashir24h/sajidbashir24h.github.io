@@ -16,6 +16,12 @@ evidence: "2026"
 visual_case: true
 ---
 
++358401984008
+ginaibagracovsaaia
+thesis coordinator
+
+Zinaida Grabovskaia
+
 > **Confidentiality notice:** Organization, products, suppliers, warehouses, stock quantities, costs, thresholds, transactions, and production forecasts are excluded. Exhibit values are synthetic.
 
 ## System objective
@@ -52,6 +58,14 @@ Hourly stock snapshots served high-frequency views. Nightly jobs recalculated re
 ## Alternatives and risks
 
 Static min/max rules are simple but ignore lead-time and demand changes. A statistical forecast improves planning when history is stable; intermittent demand needs specialized methods. Fully automatic purchase ordering reduces manual work but can amplify bad supplier or demand data. The implemented review gate protected against that automation risk.
+
+## Branch operations and exception views
+
+The live inventory customization adds branch/team scoping, daily stock summaries, category behavior settings, low-stock and overstock exception views, transfers, adjustments, periodic reconciliation, and management-wide visibility. Branch managers remained location-scoped while central roles could review authorized cross-branch summaries.
+
+Stock movement continued to be authoritative. Cached quantities and nightly summaries accelerated screens but were reconcilable from receipts, issues, transfers, and adjustments. Large or unusual movements entered an approval path; exception rules highlighted records for review rather than autonomously rewriting stock.
+
+Example thresholds, refresh intervals, anomaly multipliers, impact claims, and AI-ready recommendation language in the variant are not treated as verified production results. The source strengthens the existing movement-and-replenishment case rather than creating a duplicate inventory card.
 
 ## Data quality and verification
 

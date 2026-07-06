@@ -89,6 +89,14 @@ Role-based access was both a security requirement and a usability decision. Each
 - sensitive compensation and identity fields required stricter authorization and auditability;
 - legacy framework constraints favored incremental modernization over a disruptive rewrite.
 
+## Product customization and go-live evidence
+
+The earlier HR SaaS customization record documents a delivery path around an existing Laravel product: multi-tenant environment setup, plans and billing checks, SMTP and scheduled jobs, branding, dashboard changes, custom fields, workflow adjustments, report/template changes, deployment hardening, backups, QA/UAT support, administrator onboarding, and documentation handoff.
+
+This evidence distinguishes product implementation from ground-up feature construction. Configuration and isolated extensions were preferred to core modification so later vendor upgrades remained possible. Go-live checks covered environment separation, secure transport, scheduled work, email delivery, backup recovery, role access, billing callbacks, and report output.
+
+Named payment methods are treated as configured integration boundaries; the source does not prove transaction volume or compliance. Time-to-market, adoption, risk-reduction, and impact statements are excluded as unmeasured claims.
+
 ## Outcome and lessons
 
 The platform provided one operational model for workforce decisions instead of disconnected transactions. Its deeper value was traceability: a payroll result, leave balance, appraisal, or asset assignment could be followed back to the records and approvals that produced it.

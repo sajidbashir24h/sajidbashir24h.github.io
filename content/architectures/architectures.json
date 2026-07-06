@@ -1,11 +1,67 @@
 {
   "categories": [
-    {"slug": "agentic-ai-ecosystems", "label": "Agentic AI Ecosystems", "description": "AI agents, retrieval, orchestration, evaluation, and human oversight."},
-    {"slug": "decision-intelligence", "label": "Decision Intelligence", "description": "Analytics, machine learning, and data products designed to improve decisions."},
-    {"slug": "enterprise-saas-architecture", "label": "Enterprise SaaS Architecture", "description": "Secure, maintainable platforms and modernization paths for operational software."},
-    {"slug": "intelligent-infrastructure", "label": "Intelligent Infrastructure", "description": "Data platforms, performance, reliability, and cloud foundations for intelligent products."},
-    {"slug": "technical-vault", "label": "Technical Vault", "description": "Generalized engineering work with a deliberately narrow disclosure boundary."}
+    {
+      "slug": "agentic-ai-ecosystems",
+      "label": "Agentic AI Ecosystems",
+      "description": "AI agents, retrieval, orchestration, evaluation, and human oversight."
+    },
+    {
+      "slug": "decision-intelligence",
+      "label": "Decision Intelligence",
+      "description": "Analytics, machine learning, and data products designed to improve decisions."
+    },
+    {
+      "slug": "enterprise-saas-architecture",
+      "label": "Enterprise SaaS Architecture",
+      "description": "Secure, maintainable platforms and modernization paths for operational software."
+    },
+    {
+      "slug": "intelligent-infrastructure",
+      "label": "Intelligent Infrastructure",
+      "description": "Data platforms, performance, reliability, and cloud foundations for intelligent products."
+    },
+    {
+      "slug": "technical-vault",
+      "label": "Technical Vault",
+      "description": "Generalized engineering work with a deliberately narrow disclosure boundary."
+    }
   ],
+  "featured_projects": [
+    "tool-using-research-assistant",
+    "ai-voice-automation-platform",
+    "multi-source-decision-intelligence-platform",
+    "multi-model-generative-ai-saas-platform",
+    "secure-mobile-banking-application",
+    "api-integration-release-sandbox"
+  ],
+  "technology_aliases": {
+    "PHP 7": "PHP",
+    "PHP 7.4": "PHP",
+    "PHP 8": "PHP",
+    "PHP 8.1": "PHP",
+    "PHP 8.2": "PHP",
+    "Laravel 6": "Laravel",
+    "Laravel 7": "Laravel",
+    "Laravel 8": "Laravel",
+    "Laravel 10": "Laravel",
+    "Laravel 11": "Laravel",
+    "CodeIgniter 3": "CodeIgniter",
+    "MySQL 8": "MySQL",
+    "Vue.js 3": "Vue.js",
+    "React 18": "React",
+    "JavaScript ES6": "JavaScript",
+    "Bootstrap 4": "Bootstrap",
+    "Laravel Blade": "Blade",
+    "OpenAI API": "OpenAI APIs",
+    "OpenAI Realtime": "OpenAI APIs",
+    "Queues": "Queue Workers",
+    "Worker Queues": "Queue Workers",
+    "Background Queues": "Queue Workers",
+    "Notification Queues": "Queue Workers",
+    "Laravel Queue": "Queue Workers",
+    "Cron": "Scheduled Jobs",
+    "Cron Jobs": "Scheduled Jobs"
+  },
   "project_periods": {
     "postgresql-scaling-learning-platform": "2026",
     "multi-model-generative-ai-saas-platform": "2022-2024",
@@ -54,7 +110,23 @@
     "travel-agency-operations-platform": "2021-2022",
     "clinical-learning-credential-platform": "2023",
     "editorial-governance-cms": "2026",
-    "multilingual-guided-learning-platform": "2021-2023"
+    "multilingual-guided-learning-platform": "2021-2023",
+    "institutional-learning-commerce": "2022-2024",
+    "branded-training-saas": "2020-2021",
+    "device-retail-order-platform": "2020",
+    "reactive-corporate-experience": "2022",
+    "community-resilience-network": "2021-2024",
+    "project-affiliate-revenue-operations": "2019-2020",
+    "content-led-services-acquisition": "2019-2020",
+    "campaign-content-operations": "2026",
+    "team-owned-crm-workflows": "2026",
+    "live-sports-market-signal": "2019-2020",
+    "versioned-stem-lab-platform": "2020-2025",
+    "skills-evidence-career-pathways": "2021-2023",
+    "communication-capital-control-plane": "2024-2025",
+    "api-integration-release-sandbox": "2019-2024",
+    "school-academic-operations": "2026",
+    "multibranch-retail-pos-operations": "2026"
   },
   "projects": [
     {
@@ -65,12 +137,31 @@
       "category": "intelligent-infrastructure",
       "summary": "A reproducible PostgreSQL investigation that moved analytical work closer to the data, reduced transfer overhead, and stabilized read latency.",
       "status": "published",
-      "featured": true,
-      "technologies": ["PostgreSQL 15", "PL/pgSQL", "Python", "Docker", "Laravel", "Jupyter"],
-      "capabilities": ["Query Optimization", "Database Benchmarking", "Bulk Ingestion", "Analytics", "Data Modeling"],
-      "industries": ["Education", "SaaS"],
+      "featured": false,
+      "technologies": [
+        "PostgreSQL 15",
+        "PL/pgSQL",
+        "Python",
+        "Docker",
+        "Laravel",
+        "Jupyter"
+      ],
+      "capabilities": [
+        "Query Optimization",
+        "Database Benchmarking",
+        "Bulk Ingestion",
+        "Analytics",
+        "Data Modeling"
+      ],
+      "industries": [
+        "Education",
+        "SaaS"
+      ],
       "detail_url": "/architectures/intelligent-infrastructure/postgresql-scaling-learning-platform/",
-      "related_insights": ["/insights/articles/evidence-before-automation/"]
+      "related_insights": [
+        "/insights/articles/evidence-before-automation/"
+      ],
+      "card_title": "PostgreSQL Workloads for a Multi-Tenant Learning Platform"
     },
     {
       "id": "multi-model-generative-ai-saas-platform",
@@ -81,11 +172,36 @@
       "summary": "A focused AI generator evolved into a connected SaaS platform spanning assistants, content, documents, learning, operations, APIs, subscriptions, and administration.",
       "status": "published",
       "featured": true,
-      "technologies": ["Laravel 10", "PHP 8", "MySQL", "Redis", "OpenAI APIs", "Stable Diffusion", "ElevenLabs", "Tailwind CSS", "Stripe", "AWS SDK"],
-      "capabilities": ["AI Assistants", "Content Generation", "Learning Platforms", "Document Intelligence", "SaaS Billing", "API Engineering"],
-      "industries": ["Artificial Intelligence", "Education", "SaaS"],
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "OpenAI APIs",
+        "Stable Diffusion",
+        "ElevenLabs",
+        "Tailwind CSS",
+        "Stripe",
+        "AWS SDK"
+      ],
+      "capabilities": [
+        "AI Assistants",
+        "Content Generation",
+        "Learning Platforms",
+        "Document Intelligence",
+        "SaaS Billing",
+        "API Engineering"
+      ],
+      "industries": [
+        "Artificial Intelligence",
+        "Education",
+        "SaaS"
+      ],
       "detail_url": "/architectures/enterprise-saas-architecture/multi-model-generative-ai-saas-platform/",
-      "related_insights": ["/insights/articles/cost-aware-multi-model-ai-saas/"]
+      "related_insights": [
+        "/insights/articles/cost-aware-multi-model-ai-saas/"
+      ],
+      "card_title": "AI-Powered Learning & Creation SaaS Platform"
     },
     {
       "id": "tool-using-research-assistant",
@@ -96,11 +212,31 @@
       "summary": "A stateful research assistant that decides when to search, executes governed tools, streams progress, and returns source-aware answers.",
       "status": "published",
       "featured": true,
-      "technologies": ["Python", "LangGraph", "LangChain", "OpenAI API", "Tavily", "Streamlit"],
-      "capabilities": ["Agent Orchestration", "Tool Use", "Web Search", "Conversational AI", "Source Attribution"],
-      "industries": ["Research", "Developer Tools", "Artificial Intelligence"],
+      "technologies": [
+        "Python",
+        "LangGraph",
+        "LangChain",
+        "OpenAI APIs",
+        "Tavily",
+        "Streamlit"
+      ],
+      "capabilities": [
+        "Agent Orchestration",
+        "Tool Use",
+        "Web Search",
+        "Conversational AI",
+        "Source Attribution"
+      ],
+      "industries": [
+        "Research",
+        "Developer Tools",
+        "Artificial Intelligence"
+      ],
       "detail_url": "/architectures/agentic-ai-ecosystems/tool-using-research-assistant/",
-      "related_insights": ["/insights/articles/evidence-before-automation/"]
+      "related_insights": [
+        "/insights/articles/evidence-before-automation/"
+      ],
+      "card_title": "Tool-Using AI Research Assistant"
     },
     {
       "id": "ai-voice-automation-platform",
@@ -111,11 +247,34 @@
       "summary": "A multi-tenant platform combining real-time voice agents, campaign orchestration, inbound calls, knowledge retrieval, usage controls, and operational analytics.",
       "status": "published",
       "featured": true,
-      "technologies": ["React", "TypeScript", "Node.js", "PostgreSQL", "ElevenLabs", "OpenAI Realtime", "LangChain", "Stripe"],
-      "capabilities": ["Voice Agents", "Campaign Automation", "RAG", "Realtime AI", "Usage Billing", "Webhooks"],
-      "industries": ["Artificial Intelligence", "Telecommunications", "SaaS"],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "ElevenLabs",
+        "OpenAI APIs",
+        "LangChain",
+        "Stripe"
+      ],
+      "capabilities": [
+        "Voice Agents",
+        "Campaign Automation",
+        "RAG",
+        "Realtime AI",
+        "Usage Billing",
+        "Webhooks"
+      ],
+      "industries": [
+        "Artificial Intelligence",
+        "Telecommunications",
+        "SaaS"
+      ],
       "detail_url": "/architectures/agentic-ai-ecosystems/ai-voice-automation-platform/",
-      "related_insights": ["/insights/articles/cost-aware-multi-model-ai-saas/"]
+      "related_insights": [
+        "/insights/articles/cost-aware-multi-model-ai-saas/"
+      ],
+      "card_title": "Multi-Tenant AI Voice Automation Platform"
     },
     {
       "id": "workforce-operations-platform",
@@ -125,12 +284,32 @@
       "category": "enterprise-saas-architecture",
       "summary": "A governed workforce platform connecting employee records, attendance, leave, payroll, recruitment, performance, training, assets, and reporting.",
       "status": "published",
-      "featured": true,
-      "technologies": ["CodeIgniter", "PHP", "MySQL", "JavaScript", "REST APIs", "Cron", "PDF Reporting"],
-      "capabilities": ["HRIS", "Payroll", "Attendance", "Recruitment", "Performance Management", "Reporting"],
-      "industries": ["Human Resources", "Enterprise Software", "Business Operations"],
+      "featured": false,
+      "technologies": [
+        "CodeIgniter",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "REST APIs",
+        "Scheduled Jobs",
+        "PDF Reporting"
+      ],
+      "capabilities": [
+        "HRIS",
+        "Payroll",
+        "Attendance",
+        "Recruitment",
+        "Performance Management",
+        "Reporting"
+      ],
+      "industries": [
+        "Human Resources",
+        "Enterprise Software",
+        "Business Operations"
+      ],
       "detail_url": "/architectures/enterprise-saas-architecture/workforce-operations-platform/",
-      "related_insights": []
+      "related_insights": [],
+      "card_title": "Workforce Operations & HR Platform"
     },
     {
       "id": "multi-source-decision-intelligence-platform",
@@ -141,11 +320,35 @@
       "summary": "A governed analytics platform turning APIs, files, databases, and business systems into trusted metrics, dashboards, alerts, forecasts, and decisions.",
       "status": "published",
       "featured": true,
-      "technologies": ["Laravel", "Vue.js", "D3.js", "MySQL", "TimescaleDB", "ClickHouse", "Elasticsearch", "Redis", "AWS"],
-      "capabilities": ["Data Integration", "Dashboards", "Time-Series Analytics", "Anomaly Detection", "Automated Reporting", "Data Governance"],
-      "industries": ["Analytics", "Business Intelligence", "SaaS"],
+      "technologies": [
+        "Laravel",
+        "Vue.js",
+        "D3.js",
+        "MySQL",
+        "TimescaleDB",
+        "ClickHouse",
+        "Elasticsearch",
+        "Redis",
+        "AWS"
+      ],
+      "capabilities": [
+        "Data Integration",
+        "Dashboards",
+        "Time-Series Analytics",
+        "Anomaly Detection",
+        "Automated Reporting",
+        "Data Governance"
+      ],
+      "industries": [
+        "Analytics",
+        "Business Intelligence",
+        "SaaS"
+      ],
       "detail_url": "/architectures/decision-intelligence/multi-source-decision-intelligence-platform/",
-      "related_insights": ["/insights/articles/evidence-before-automation/"]
+      "related_insights": [
+        "/insights/articles/evidence-before-automation/"
+      ],
+      "card_title": "Multi-Source Decision Intelligence Platform"
     },
     {
       "id": "real-time-call-center-platform",
@@ -155,217 +358,1973 @@
       "category": "intelligent-infrastructure",
       "summary": "A real-time operations platform coordinating campaigns, dial queues, agents, telephony events, recordings, CRM, quality assurance, messaging, and billing.",
       "status": "published",
-      "featured": true,
-      "technologies": ["Laravel", "PHP", "Vue.js", "MySQL", "Redis", "Twilio", "Pusher", "AWS S3", "Stripe"],
-      "capabilities": ["Telephony", "Campaign Management", "Realtime Operations", "Call Recording", "CRM", "Quality Assurance"],
-      "industries": ["Telecommunications", "Sales Operations", "Customer Service"],
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "Vue.js",
+        "MySQL",
+        "Redis",
+        "Twilio",
+        "Pusher",
+        "AWS S3",
+        "Stripe"
+      ],
+      "capabilities": [
+        "Telephony",
+        "Campaign Management",
+        "Realtime Operations",
+        "Call Recording",
+        "CRM",
+        "Quality Assurance"
+      ],
+      "industries": [
+        "Telecommunications",
+        "Sales Operations",
+        "Customer Service"
+      ],
       "detail_url": "/architectures/intelligent-infrastructure/real-time-call-center-platform/",
-      "related_insights": []
+      "related_insights": [],
+      "card_title": "Real-Time Call Center Operations Platform"
     },
     {
-      "id": "banking-workflow-control-plane", "title": "Designing a Banking Workflow Control Plane", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A controlled operating layer for banking work, independent approvals, escalations, evidence, and audit history.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "MySQL", "Vue.js", "Queues", "RBAC", "Webhooks"], "capabilities": ["Workflow Automation", "Segregation of Duties", "Audit Trails", "Approvals"], "industries": ["Banking", "Financial Services"],
-      "detail_url": "/architectures/enterprise-saas-architecture/banking-workflow-control-plane/", "related_insights": ["/insights/articles/explainable-rule-engines/"]
+      "id": "banking-workflow-control-plane",
+      "title": "Designing a Banking Workflow Control Plane",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A controlled operating layer for banking work, independent approvals, escalations, evidence, and audit history.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "MySQL",
+        "Vue.js",
+        "Queue Workers",
+        "RBAC",
+        "Webhooks"
+      ],
+      "capabilities": [
+        "Workflow Automation",
+        "Segregation of Duties",
+        "Audit Trails",
+        "Approvals"
+      ],
+      "industries": [
+        "Banking",
+        "Financial Services"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/banking-workflow-control-plane/",
+      "related_insights": [
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "card_title": "Banking Workflow Control Plane"
     },
     {
-      "id": "realtime-crypto-market-aggregator", "title": "Building a Real-Time Crypto Market Data Aggregator", "date": "2026-07-05", "category": "decision-intelligence", "summary": "A streaming browser terminal that normalizes trades into OHLCV intervals, indicators, charts, and replayable market context.", "status": "published", "featured": true,
-      "technologies": ["JavaScript ES6", "WebSockets", "HTML5", "Canvas Charts"], "capabilities": ["Streaming Data", "OHLCV Aggregation", "Market Visualization", "Historical Replay"], "industries": ["Financial Markets", "Cryptocurrency"],
-      "detail_url": "/architectures/decision-intelligence/realtime-crypto-market-aggregator/", "related_insights": ["/insights/articles/event-time-systems/"]
+      "id": "realtime-crypto-market-aggregator",
+      "title": "Building a Real-Time Crypto Market Data Aggregator",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A streaming browser terminal that normalizes trades into OHLCV intervals, indicators, charts, and replayable market context.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "JavaScript",
+        "WebSockets",
+        "HTML5",
+        "Canvas Charts"
+      ],
+      "capabilities": [
+        "Streaming Data",
+        "OHLCV Aggregation",
+        "Market Visualization",
+        "Historical Replay"
+      ],
+      "industries": [
+        "Financial Markets",
+        "Cryptocurrency"
+      ],
+      "detail_url": "/architectures/decision-intelligence/realtime-crypto-market-aggregator/",
+      "related_insights": [
+        "/insights/articles/event-time-systems/"
+      ],
+      "card_title": "Real-Time Crypto Market Data Aggregator"
     },
     {
-      "id": "multichannel-commerce-platform", "title": "Evolving a Multi-Channel Commerce Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A modular commerce platform connecting configurable catalogs, regional channels, inventory, checkout, orders, and fulfillment.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "Bagisto", "Vue.js", "MySQL", "Payment APIs"], "capabilities": ["Product Information", "Multi-Channel Commerce", "Inventory", "Order Management"], "industries": ["Ecommerce", "Retail"],
-      "detail_url": "/architectures/enterprise-saas-architecture/multichannel-commerce-platform/", "related_insights": ["/insights/articles/transaction-state-machines/"]
+      "id": "multichannel-commerce-platform",
+      "title": "Evolving a Multi-Channel Commerce Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A modular commerce platform connecting configurable catalogs, regional channels, inventory, checkout, orders, and fulfillment.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "Bagisto",
+        "Vue.js",
+        "MySQL",
+        "Payment APIs"
+      ],
+      "capabilities": [
+        "Product Information",
+        "Multi-Channel Commerce",
+        "Inventory",
+        "Order Management"
+      ],
+      "industries": [
+        "Ecommerce",
+        "Retail"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/multichannel-commerce-platform/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Multi-Channel Commerce Platform"
     },
     {
-      "id": "travel-booking-orchestration", "title": "Orchestrating an End-to-End Travel Booking Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A reservation lifecycle connecting discovery, changing availability, payments, suppliers, itineraries, and booking operations.", "status": "published", "featured": true,
-      "technologies": ["CodeIgniter", "PHP", "MySQL", "Payment APIs", "Maps APIs"], "capabilities": ["Booking Engines", "Inventory", "Itineraries", "Supplier Operations"], "industries": ["Travel", "Tourism"],
-      "detail_url": "/architectures/enterprise-saas-architecture/travel-booking-orchestration/", "related_insights": ["/insights/articles/transaction-state-machines/"]
+      "id": "travel-booking-orchestration",
+      "title": "Orchestrating an End-to-End Travel Booking Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A reservation lifecycle connecting discovery, changing availability, payments, suppliers, itineraries, and booking operations.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "CodeIgniter",
+        "PHP",
+        "MySQL",
+        "Payment APIs",
+        "Maps APIs"
+      ],
+      "capabilities": [
+        "Booking Engines",
+        "Inventory",
+        "Itineraries",
+        "Supplier Operations"
+      ],
+      "industries": [
+        "Travel",
+        "Tourism"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/travel-booking-orchestration/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "End-to-End Travel Booking Platform"
     },
     {
-      "id": "gamified-learning-experience", "title": "Designing a Gamified Learning Experience Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A learning system connecting verified progress with XP, badges, levels, streaks, assessment, and educator analytics.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP", "MySQL", "JavaScript", "Queues"], "capabilities": ["Learning Management", "Gamification", "Assessments", "Achievements"], "industries": ["Education", "E-Learning"],
-      "detail_url": "/architectures/enterprise-saas-architecture/gamified-learning-experience/", "related_insights": ["/insights/articles/humane-product-intelligence/"]
+      "id": "gamified-learning-experience",
+      "title": "Designing a Gamified Learning Experience Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A learning system connecting verified progress with XP, badges, levels, streaks, assessment, and educator analytics.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Queue Workers"
+      ],
+      "capabilities": [
+        "Learning Management",
+        "Gamification",
+        "Assessments",
+        "Achievements"
+      ],
+      "industries": [
+        "Education",
+        "E-Learning"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/gamified-learning-experience/",
+      "related_insights": [
+        "/insights/articles/humane-product-intelligence/"
+      ],
+      "card_title": "Gamified Learning Experience Platform"
     },
     {
-      "id": "adaptive-learning-intelligence", "title": "Engineering an Adaptive Learning Intelligence System", "date": "2026-07-05", "category": "agentic-ai-ecosystems", "summary": "An evidence-guided intelligence loop combining learner models, recommendations, interventions, evaluation, and educator oversight.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "Python", "Machine Learning", "MySQL", "REST APIs"], "capabilities": ["Adaptive Learning", "Learner Modeling", "Recommendations", "Predictive Analytics"], "industries": ["Education", "Artificial Intelligence"],
-      "detail_url": "/architectures/agentic-ai-ecosystems/adaptive-learning-intelligence/", "related_insights": ["/insights/articles/humane-product-intelligence/"]
+      "id": "adaptive-learning-intelligence",
+      "title": "Engineering an Adaptive Learning Intelligence System",
+      "date": "2026-07-05",
+      "category": "agentic-ai-ecosystems",
+      "summary": "An evidence-guided intelligence loop combining learner models, recommendations, interventions, evaluation, and educator oversight.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "Python",
+        "Machine Learning",
+        "MySQL",
+        "REST APIs"
+      ],
+      "capabilities": [
+        "Adaptive Learning",
+        "Learner Modeling",
+        "Recommendations",
+        "Predictive Analytics"
+      ],
+      "industries": [
+        "Education",
+        "Artificial Intelligence"
+      ],
+      "detail_url": "/architectures/agentic-ai-ecosystems/adaptive-learning-intelligence/",
+      "related_insights": [
+        "/insights/articles/humane-product-intelligence/"
+      ],
+      "card_title": "Adaptive Learning Intelligence System"
     },
     {
-      "id": "community-trust-platform", "title": "Building a Community Platform with Trust by Design", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A social platform where content, relationships, distribution, privacy, and moderation operate as first-class domains.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "Vue.js", "MySQL", "REST APIs", "Queues", "Media Processing"], "capabilities": ["Social Graphs", "Content Feeds", "Moderation", "Privacy"], "industries": ["Social Media", "Online Communities"],
-      "detail_url": "/architectures/enterprise-saas-architecture/community-trust-platform/", "related_insights": ["/insights/articles/trust-architecture-human-platforms/"]
+      "id": "community-trust-platform",
+      "title": "Building a Community Platform with Trust by Design",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A social platform where content, relationships, distribution, privacy, and moderation operate as first-class domains.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "Vue.js",
+        "MySQL",
+        "REST APIs",
+        "Queue Workers",
+        "Media Processing"
+      ],
+      "capabilities": [
+        "Social Graphs",
+        "Content Feeds",
+        "Moderation",
+        "Privacy"
+      ],
+      "industries": [
+        "Social Media",
+        "Online Communities"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/community-trust-platform/",
+      "related_insights": [
+        "/insights/articles/trust-architecture-human-platforms/"
+      ],
+      "card_title": "Community Platform with Trust by Design"
     },
     {
-      "id": "commission-operations-engine", "title": "Engineering a Commission Operations Engine", "date": "2026-07-05", "category": "decision-intelligence", "summary": "An explainable calculation and payout system for qualification, rule versions, hierarchies, periods, disputes, and reporting.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP", "MySQL", "Queues", "Redis", "Vue.js"], "capabilities": ["Commission Calculation", "Rules Engines", "Payout Workflows", "Audit Reporting"], "industries": ["Sales Operations", "Financial Operations"],
-      "detail_url": "/architectures/decision-intelligence/commission-operations-engine/", "related_insights": ["/insights/articles/explainable-rule-engines/"]
+      "id": "commission-operations-engine",
+      "title": "Engineering a Commission Operations Engine",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "An explainable calculation and payout system for qualification, rule versions, hierarchies, periods, disputes, and reporting.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Queue Workers",
+        "Redis",
+        "Vue.js"
+      ],
+      "capabilities": [
+        "Commission Calculation",
+        "Rules Engines",
+        "Payout Workflows",
+        "Audit Reporting"
+      ],
+      "industries": [
+        "Sales Operations",
+        "Financial Operations"
+      ],
+      "detail_url": "/architectures/decision-intelligence/commission-operations-engine/",
+      "related_insights": [
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "card_title": "Commission Operations Engine"
     },
     {
-      "id": "api-developer-ecosystem", "title": "Creating a Self-Service API Developer Ecosystem", "date": "2026-07-05", "category": "intelligent-infrastructure", "summary": "A self-service portal for developer onboarding, scoped credentials, executable documentation, webhooks, and usage operations.", "status": "published", "featured": true,
-      "technologies": ["CodeIgniter", "PHP", "MySQL", "OpenAPI", "OAuth 2.0", "Webhooks"], "capabilities": ["API Portals", "Developer Onboarding", "Credential Management", "Interactive Documentation"], "industries": ["Developer Tools", "SaaS"],
-      "detail_url": "/architectures/intelligent-infrastructure/api-developer-ecosystem/", "related_insights": ["/insights/articles/developer-experience-infrastructure/"]
+      "id": "api-developer-ecosystem",
+      "title": "Creating a Self-Service API Developer Ecosystem",
+      "date": "2026-07-05",
+      "category": "intelligent-infrastructure",
+      "summary": "A self-service portal for developer onboarding, scoped credentials, executable documentation, webhooks, and usage operations.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "CodeIgniter",
+        "PHP",
+        "MySQL",
+        "OpenAPI",
+        "OAuth 2.0",
+        "Webhooks"
+      ],
+      "capabilities": [
+        "API Portals",
+        "Developer Onboarding",
+        "Credential Management",
+        "Interactive Documentation"
+      ],
+      "industries": [
+        "Developer Tools",
+        "SaaS"
+      ],
+      "detail_url": "/architectures/intelligent-infrastructure/api-developer-ecosystem/",
+      "related_insights": [
+        "/insights/articles/developer-experience-infrastructure/"
+      ],
+      "card_title": "Self-Service API Developer Ecosystem"
     },
     {
-      "id": "secure-assessment-platform", "title": "Building a Secure Digital Assessment Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A durable assessment lifecycle spanning publishing, timed attempts, autosave, integrity evidence, grading, and review.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP", "MySQL", "JavaScript", "Queues"], "capabilities": ["Online Assessment", "Question Banks", "Automated Grading", "Attempt Integrity"], "industries": ["Education", "Certification", "Recruitment"],
-      "detail_url": "/architectures/enterprise-saas-architecture/secure-assessment-platform/", "related_insights": ["/insights/articles/explainable-rule-engines/"]
+      "id": "secure-assessment-platform",
+      "title": "Building a Secure Digital Assessment Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A durable assessment lifecycle spanning publishing, timed attempts, autosave, integrity evidence, grading, and review.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Queue Workers"
+      ],
+      "capabilities": [
+        "Online Assessment",
+        "Question Banks",
+        "Automated Grading",
+        "Attempt Integrity"
+      ],
+      "industries": [
+        "Education",
+        "Certification",
+        "Recruitment"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/secure-assessment-platform/",
+      "related_insights": [
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "card_title": "Secure Digital Assessment Platform"
     },
     {
-      "id": "restaurant-order-operations", "title": "Connecting Restaurant Orders, Kitchen, and Delivery", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A shared order record coordinating POS, online ordering, customization, kitchen routing, delivery, inventory, and loyalty.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP", "MySQL", "Realtime Events", "Maps APIs", "Payment APIs"], "capabilities": ["Point of Sale", "Online Ordering", "Kitchen Display", "Delivery Management"], "industries": ["Restaurants", "Food Delivery"],
-      "detail_url": "/architectures/enterprise-saas-architecture/restaurant-order-operations/", "related_insights": ["/insights/articles/event-time-systems/"]
+      "id": "restaurant-order-operations",
+      "title": "Connecting Restaurant Orders, Kitchen, and Delivery",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A shared order record coordinating POS, online ordering, customization, kitchen routing, delivery, inventory, and loyalty.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Realtime Events",
+        "Maps APIs",
+        "Payment APIs"
+      ],
+      "capabilities": [
+        "Point of Sale",
+        "Online Ordering",
+        "Kitchen Display",
+        "Delivery Management"
+      ],
+      "industries": [
+        "Restaurants",
+        "Food Delivery"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/restaurant-order-operations/",
+      "related_insights": [
+        "/insights/articles/event-time-systems/"
+      ],
+      "card_title": "Restaurant Orders, Kitchen, and Delivery"
     },
     {
-      "id": "school-transit-safety", "title": "Engineering a School Transit Safety System", "date": "2026-07-05", "category": "intelligent-infrastructure", "summary": "A safety system correlating RFID identity events, GPS journeys, routes, geofences, anomalies, and parent communication.", "status": "published", "featured": true,
-      "technologies": ["PHP", "MySQL", "RFID", "GPS", "Maps APIs", "SMS"], "capabilities": ["IoT Integration", "Live Tracking", "Geofencing", "Safety Alerts"], "industries": ["Education", "Transportation", "Public Safety"],
-      "detail_url": "/architectures/intelligent-infrastructure/school-transit-safety/", "related_insights": ["/insights/articles/event-time-systems/"]
+      "id": "school-transit-safety",
+      "title": "Engineering a School Transit Safety System",
+      "date": "2026-07-05",
+      "category": "intelligent-infrastructure",
+      "summary": "A safety system correlating RFID identity events, GPS journeys, routes, geofences, anomalies, and parent communication.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "RFID",
+        "GPS",
+        "Maps APIs",
+        "SMS"
+      ],
+      "capabilities": [
+        "IoT Integration",
+        "Live Tracking",
+        "Geofencing",
+        "Safety Alerts"
+      ],
+      "industries": [
+        "Education",
+        "Transportation",
+        "Public Safety"
+      ],
+      "detail_url": "/architectures/intelligent-infrastructure/school-transit-safety/",
+      "related_insights": [
+        "/insights/articles/event-time-systems/"
+      ],
+      "card_title": "School Transit Safety System"
     },
     {
-      "id": "focus-work-management", "title": "Designing a Focused Work Management SaaS", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A work platform connecting commitments, collaboration, time, automation, notifications, and flow-oriented analytics.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP", "MySQL", "Vue.js", "Queues", "Stripe Webhooks"], "capabilities": ["Work Management", "Workflow Automation", "Time Tracking", "Productivity Analytics"], "industries": ["Productivity", "Professional Services"],
-      "detail_url": "/architectures/enterprise-saas-architecture/focus-work-management/", "related_insights": ["/insights/articles/humane-product-intelligence/"]
+      "id": "focus-work-management",
+      "title": "Designing a Focused Work Management SaaS",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A work platform connecting commitments, collaboration, time, automation, notifications, and flow-oriented analytics.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Vue.js",
+        "Queue Workers",
+        "Stripe Webhooks"
+      ],
+      "capabilities": [
+        "Work Management",
+        "Workflow Automation",
+        "Time Tracking",
+        "Productivity Analytics"
+      ],
+      "industries": [
+        "Productivity",
+        "Professional Services"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/focus-work-management/",
+      "related_insights": [
+        "/insights/articles/humane-product-intelligence/"
+      ],
+      "card_title": "Focused Work Management SaaS"
     },
     {
-      "id": "mentoring-operations-saas", "title": "Scaling Mentoring into a Multi-Tenant SaaS", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A relationship-centered platform for tenant programs, matching, goals, scheduling, video sessions, subscriptions, and progress.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP", "MySQL", "Stripe", "Zoom", "Agora", "Webhooks"], "capabilities": ["Multi-Tenant SaaS", "Mentor Matching", "Scheduling", "Video Integration"], "industries": ["Professional Development", "Coaching", "Education"],
-      "detail_url": "/architectures/enterprise-saas-architecture/mentoring-operations-saas/", "related_insights": ["/insights/articles/trust-architecture-human-platforms/"]
+      "id": "mentoring-operations-saas",
+      "title": "Scaling Mentoring into a Multi-Tenant SaaS",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A relationship-centered platform for tenant programs, matching, goals, scheduling, video sessions, subscriptions, and progress.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Stripe",
+        "Zoom",
+        "Agora",
+        "Webhooks"
+      ],
+      "capabilities": [
+        "Multi-Tenant SaaS",
+        "Mentor Matching",
+        "Scheduling",
+        "Video Integration"
+      ],
+      "industries": [
+        "Professional Development",
+        "Coaching",
+        "Education"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/mentoring-operations-saas/",
+      "related_insights": [
+        "/insights/articles/trust-architecture-human-platforms/"
+      ],
+      "card_title": "Mentoring into a Multi-Tenant SaaS"
     },
     {
-      "id": "streaming-commerce-platform", "title": "Blending Video Streaming, Community, and Commerce", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A connected media experience spanning episodes, playback continuity, discovery, audience participation, merchandise, and campaigns.", "status": "published", "featured": true,
-      "technologies": ["CodeIgniter", "PHP", "MySQL", "HTML5 Video", "JavaScript", "Mailchimp API"], "capabilities": ["Video Streaming", "Content Management", "Discovery", "Community", "Commerce"], "industries": ["Media", "Streaming", "Ecommerce"],
-      "detail_url": "/architectures/enterprise-saas-architecture/streaming-commerce-platform/", "related_insights": ["/insights/articles/humane-product-intelligence/"]
+      "id": "streaming-commerce-platform",
+      "title": "Blending Video Streaming, Community, and Commerce",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A connected media experience spanning episodes, playback continuity, discovery, audience participation, merchandise, and campaigns.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "CodeIgniter",
+        "PHP",
+        "MySQL",
+        "HTML5 Video",
+        "JavaScript",
+        "Mailchimp API"
+      ],
+      "capabilities": [
+        "Video Streaming",
+        "Content Management",
+        "Discovery",
+        "Community",
+        "Commerce"
+      ],
+      "industries": [
+        "Media",
+        "Streaming",
+        "Ecommerce"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/streaming-commerce-platform/",
+      "related_insights": [
+        "/insights/articles/humane-product-intelligence/"
+      ],
+      "card_title": "Video Streaming, Community, and Commerce"
     },
     {
-      "id": "global-learning-marketplace", "title": "Engineering a Global Multi-Vendor Learning Marketplace", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A global learning marketplace connecting instructors, regional payments, revenue share, media, assessment, credentials, and communication.", "status": "published", "featured": true,
-      "technologies": ["Laravel 10", "PHP 8.1", "MySQL", "Redis", "Pusher", "AWS S3", "CloudFront"], "capabilities": ["Learning Management", "Multi-Vendor Marketplace", "Revenue Sharing", "Video Delivery", "Credentials"], "industries": ["Education", "Marketplaces", "SaaS"],
-      "detail_url": "/architectures/enterprise-saas-architecture/global-learning-marketplace/", "related_insights": ["/insights/articles/trustworthy-marketplace-money/"]
+      "id": "global-learning-marketplace",
+      "title": "Engineering a Global Multi-Vendor Learning Marketplace",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A global learning marketplace connecting instructors, regional payments, revenue share, media, assessment, credentials, and communication.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Pusher",
+        "AWS S3",
+        "CloudFront"
+      ],
+      "capabilities": [
+        "Learning Management",
+        "Multi-Vendor Marketplace",
+        "Revenue Sharing",
+        "Video Delivery",
+        "Credentials"
+      ],
+      "industries": [
+        "Education",
+        "Marketplaces",
+        "SaaS"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/global-learning-marketplace/",
+      "related_insights": [
+        "/insights/articles/trustworthy-marketplace-money/"
+      ],
+      "card_title": "Global Multi-Vendor Learning Marketplace"
     },
     {
-      "id": "skill-mentoring-escrow-marketplace", "title": "Building a Skill Mentoring and Escrow Marketplace", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A trusted skill exchange spanning mentor matching, availability, video sessions, learning content, held funds, payouts, and disputes.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "MySQL", "Redis", "Elasticsearch", "Stripe Connect", "Zoom", "AWS S3"], "capabilities": ["Mentor Matching", "Escrow", "Scheduling", "Video Sessions", "Trust and Safety"], "industries": ["Professional Development", "Education", "Marketplaces"],
-      "detail_url": "/architectures/enterprise-saas-architecture/skill-mentoring-escrow-marketplace/", "related_insights": ["/insights/articles/trustworthy-marketplace-money/"]
+      "id": "skill-mentoring-escrow-marketplace",
+      "title": "Building a Skill Mentoring and Escrow Marketplace",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A trusted skill exchange spanning mentor matching, availability, video sessions, learning content, held funds, payouts, and disputes.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "MySQL",
+        "Redis",
+        "Elasticsearch",
+        "Stripe Connect",
+        "Zoom",
+        "AWS S3"
+      ],
+      "capabilities": [
+        "Mentor Matching",
+        "Escrow",
+        "Scheduling",
+        "Video Sessions",
+        "Trust and Safety"
+      ],
+      "industries": [
+        "Professional Development",
+        "Education",
+        "Marketplaces"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/skill-mentoring-escrow-marketplace/",
+      "related_insights": [
+        "/insights/articles/trustworthy-marketplace-money/"
+      ],
+      "card_title": "Skill Mentoring and Escrow Marketplace"
     },
     {
-      "id": "realtime-social-marketplace-network", "title": "Scaling a Real-Time Social and Marketplace Network", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A social graph platform joining ranked feeds, messaging, stories, groups, pages, events, marketplace listings, and trust operations.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "Vue.js", "MySQL", "Redis", "Pusher", "AWS", "Docker"], "capabilities": ["Social Graph", "Ranked Feeds", "Realtime Messaging", "Ephemeral Stories", "Marketplace"], "industries": ["Social Media", "Communities", "Marketplaces"],
-      "detail_url": "/architectures/enterprise-saas-architecture/realtime-social-marketplace-network/", "related_insights": ["/insights/articles/trust-architecture-human-platforms/"]
+      "id": "realtime-social-marketplace-network",
+      "title": "Scaling a Real-Time Social and Marketplace Network",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A social graph platform joining ranked feeds, messaging, stories, groups, pages, events, marketplace listings, and trust operations.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "Vue.js",
+        "MySQL",
+        "Redis",
+        "Pusher",
+        "AWS",
+        "Docker"
+      ],
+      "capabilities": [
+        "Social Graph",
+        "Ranked Feeds",
+        "Realtime Messaging",
+        "Ephemeral Stories",
+        "Marketplace"
+      ],
+      "industries": [
+        "Social Media",
+        "Communities",
+        "Marketplaces"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/realtime-social-marketplace-network/",
+      "related_insights": [
+        "/insights/articles/trust-architecture-human-platforms/"
+      ],
+      "card_title": "Real-Time Social and Marketplace Network"
     },
     {
-      "id": "author-publishing-rights-platform", "title": "Engineering an Author Publishing and Rights Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A manuscript-to-market system covering editorial versions, multi-format production, contracts, rights, royalties, sales, and author portfolios.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP 8", "MySQL", "Vue.js", "AWS S3", "Stripe", "PayPal"], "capabilities": ["Manuscript Management", "Editorial Workflow", "Format Conversion", "Rights Management", "Royalties"], "industries": ["Publishing", "Creator Economy", "Digital Media"],
-      "detail_url": "/architectures/enterprise-saas-architecture/author-publishing-rights-platform/", "related_insights": ["/insights/articles/publishing-content-supply-chains/"]
+      "id": "author-publishing-rights-platform",
+      "title": "Engineering an Author Publishing and Rights Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A manuscript-to-market system covering editorial versions, multi-format production, contracts, rights, royalties, sales, and author portfolios.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Vue.js",
+        "AWS S3",
+        "Stripe",
+        "PayPal"
+      ],
+      "capabilities": [
+        "Manuscript Management",
+        "Editorial Workflow",
+        "Format Conversion",
+        "Rights Management",
+        "Royalties"
+      ],
+      "industries": [
+        "Publishing",
+        "Creator Economy",
+        "Digital Media"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/author-publishing-rights-platform/",
+      "related_insights": [
+        "/insights/articles/publishing-content-supply-chains/"
+      ],
+      "card_title": "Author Publishing and Rights Platform"
     },
     {
-      "id": "book-affiliate-attribution-platform", "title": "Building a Book Discovery and Affiliate Attribution Platform", "date": "2026-07-05", "category": "decision-intelligence", "summary": "A book discovery ecosystem connecting provider metadata, recommendations, curated collections, validated clicks, conversions, and commission analytics.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP 7", "MySQL", "Redis", "Product Advertising API", "Vue.js"], "capabilities": ["Product Data Integration", "Recommendations", "Attribution", "Affiliate Analytics", "Search"], "industries": ["Publishing", "Affiliate Commerce", "Content Discovery"],
-      "detail_url": "/architectures/decision-intelligence/book-affiliate-attribution-platform/", "related_insights": ["/insights/articles/evidence-based-digital-attribution/"]
+      "id": "book-affiliate-attribution-platform",
+      "title": "Building a Book Discovery and Affiliate Attribution Platform",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A book discovery ecosystem connecting provider metadata, recommendations, curated collections, validated clicks, conversions, and commission analytics.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Product Advertising API",
+        "Vue.js"
+      ],
+      "capabilities": [
+        "Product Data Integration",
+        "Recommendations",
+        "Attribution",
+        "Affiliate Analytics",
+        "Search"
+      ],
+      "industries": [
+        "Publishing",
+        "Affiliate Commerce",
+        "Content Discovery"
+      ],
+      "detail_url": "/architectures/decision-intelligence/book-affiliate-attribution-platform/",
+      "related_insights": [
+        "/insights/articles/evidence-based-digital-attribution/"
+      ],
+      "card_title": "Book Discovery and Affiliate Attribution Platform"
     },
     {
-      "id": "secure-mobile-banking-application", "title": "Engineering a Secure Cross-Platform Mobile Banking Application", "date": "2026-07-05", "category": "intelligent-infrastructure", "summary": "A trusted-device Flutter application for accounts, transfers, bills, history, budgets, alerts, encrypted storage, and fraud controls.", "status": "published", "featured": true,
-      "technologies": ["Flutter", "Dart", "BLoC", "OAuth 2.0", "Encrypted SQLite", "FCM", "APNs"], "capabilities": ["Mobile Banking", "Biometric Authentication", "Device Trust", "Money Transfers", "Offline-First UX"], "industries": ["Banking", "Fintech", "Mobile Applications"],
-      "detail_url": "/architectures/intelligent-infrastructure/secure-mobile-banking-application/", "related_insights": ["/insights/articles/secure-offline-first-mobile-systems/"]
+      "id": "secure-mobile-banking-application",
+      "title": "Engineering a Secure Cross-Platform Mobile Banking Application",
+      "date": "2026-07-05",
+      "category": "intelligent-infrastructure",
+      "summary": "A trusted-device Flutter application for accounts, transfers, bills, history, budgets, alerts, encrypted storage, and fraud controls.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "BLoC",
+        "OAuth 2.0",
+        "Encrypted SQLite",
+        "FCM",
+        "APNs"
+      ],
+      "capabilities": [
+        "Mobile Banking",
+        "Biometric Authentication",
+        "Device Trust",
+        "Money Transfers",
+        "Offline-First UX"
+      ],
+      "industries": [
+        "Banking",
+        "Fintech",
+        "Mobile Applications"
+      ],
+      "detail_url": "/architectures/intelligent-infrastructure/secure-mobile-banking-application/",
+      "related_insights": [
+        "/insights/articles/secure-offline-first-mobile-systems/"
+      ],
+      "card_title": "Secure Cross-Platform Mobile Banking Application"
     },
     {
-      "id": "ai-mobile-photo-studio", "title": "Building an AI-Assisted Mobile Photo Studio", "date": "2026-07-05", "category": "agentic-ai-ecosystems", "summary": "An on-device creative pipeline for camera capture, face detection, AR overlays, filters, editing, encoding, storage, and sharing.", "status": "published", "featured": true,
-      "technologies": ["Flutter", "Dart", "Flutter BLoC", "Google ML Kit", "Firebase", "GitHub Actions"], "capabilities": ["Camera Pipelines", "Face Detection", "AR Effects", "Photo Editing", "Mobile CI/CD"], "industries": ["Mobile Applications", "Creative Tools", "Computer Vision"],
-      "detail_url": "/architectures/agentic-ai-ecosystems/ai-mobile-photo-studio/", "related_insights": ["/insights/articles/secure-offline-first-mobile-systems/"]
+      "id": "ai-mobile-photo-studio",
+      "title": "Building an AI-Assisted Mobile Photo Studio",
+      "date": "2026-07-05",
+      "category": "agentic-ai-ecosystems",
+      "summary": "An on-device creative pipeline for camera capture, face detection, AR overlays, filters, editing, encoding, storage, and sharing.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Flutter BLoC",
+        "Google ML Kit",
+        "Firebase",
+        "GitHub Actions"
+      ],
+      "capabilities": [
+        "Camera Pipelines",
+        "Face Detection",
+        "AR Effects",
+        "Photo Editing",
+        "Mobile CI/CD"
+      ],
+      "industries": [
+        "Mobile Applications",
+        "Creative Tools",
+        "Computer Vision"
+      ],
+      "detail_url": "/architectures/agentic-ai-ecosystems/ai-mobile-photo-studio/",
+      "related_insights": [
+        "/insights/articles/secure-offline-first-mobile-systems/"
+      ],
+      "card_title": "AI-Assisted Mobile Photo Studio"
     },
     {
-      "id": "multilingual-transport-booking-platform", "title": "Delivering a Multilingual Transportation Booking Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A bilingual transportation platform combining fleet, routes, schedules, availability, bookings, payments, customer service, and operations.", "status": "published", "featured": true,
-      "technologies": ["WordPress", "WooCommerce", "WooCommerce Bookings", "WPML", "ACF", "Google Maps", "Twilio"], "capabilities": ["Booking Engines", "Fleet Management", "Multilingual UX", "Payments", "Route Management"], "industries": ["Transportation", "Travel", "Booking Services"],
-      "detail_url": "/architectures/enterprise-saas-architecture/multilingual-transport-booking-platform/", "related_insights": ["/insights/articles/transaction-state-machines/"]
+      "id": "multilingual-transport-booking-platform",
+      "title": "Delivering a Multilingual Transportation Booking Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A bilingual transportation platform combining fleet, routes, schedules, availability, bookings, payments, customer service, and operations.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "WordPress",
+        "WooCommerce",
+        "WooCommerce Bookings",
+        "WPML",
+        "ACF",
+        "Google Maps",
+        "Twilio"
+      ],
+      "capabilities": [
+        "Booking Engines",
+        "Fleet Management",
+        "Multilingual UX",
+        "Payments",
+        "Route Management"
+      ],
+      "industries": [
+        "Transportation",
+        "Travel",
+        "Booking Services"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/multilingual-transport-booking-platform/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Multilingual Transportation Booking Platform"
     },
     {
-      "id": "server-authoritative-game-platform", "title": "Engineering a Server-Authoritative Game Round Platform", "date": "2026-07-05", "category": "decision-intelligence", "summary": "A controlled game-round system separating Canvas animation from server stake validation, cryptographic outcomes, ledger state, and responsible-play signals.", "status": "published", "featured": true,
-      "technologies": ["HTML5 Canvas", "JavaScript", "Laravel", "PHP", "MySQL", "Redis", "WebSockets"], "capabilities": ["Game State", "Cryptographic RNG", "Ledger Integrity", "Fraud Detection", "Responsible Play"], "industries": ["Gaming", "Interactive Entertainment", "Digital Platforms"],
-      "detail_url": "/architectures/decision-intelligence/server-authoritative-game-platform/", "related_insights": ["/insights/articles/event-time-systems/"]
+      "id": "server-authoritative-game-platform",
+      "title": "Engineering a Server-Authoritative Game Round Platform",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A controlled game-round system separating Canvas animation from server stake validation, cryptographic outcomes, ledger state, and responsible-play signals.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "HTML5 Canvas",
+        "JavaScript",
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "WebSockets"
+      ],
+      "capabilities": [
+        "Game State",
+        "Cryptographic RNG",
+        "Ledger Integrity",
+        "Fraud Detection",
+        "Responsible Play"
+      ],
+      "industries": [
+        "Gaming",
+        "Interactive Entertainment",
+        "Digital Platforms"
+      ],
+      "detail_url": "/architectures/decision-intelligence/server-authoritative-game-platform/",
+      "related_insights": [
+        "/insights/articles/event-time-systems/"
+      ],
+      "card_title": "Server-Authoritative Game Round Platform"
     },
     {
-      "id": "unified-business-operations-platform", "title": "Architecting a Unified Multi-Tenant Business Operations Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A modular enterprise operating layer connecting CRM, communications, finance, people, projects, marketing, analytics, licensing, and integrations.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP", "MySQL", "Redis", "RabbitMQ", "Elasticsearch", "Vue.js", "AWS S3"], "capabilities": ["Multi-Tenant SaaS", "CRM", "Financial Operations", "Telephony", "Marketing Automation", "Workflow Automation"], "industries": ["Enterprise Software", "Business Operations", "SaaS"],
-      "detail_url": "/architectures/enterprise-saas-architecture/unified-business-operations-platform/", "related_insights": ["/insights/articles/event-driven-modular-enterprise-platforms/"]
+      "id": "unified-business-operations-platform",
+      "title": "Architecting a Unified Multi-Tenant Business Operations Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A modular enterprise operating layer connecting CRM, communications, finance, people, projects, marketing, analytics, licensing, and integrations.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "RabbitMQ",
+        "Elasticsearch",
+        "Vue.js",
+        "AWS S3"
+      ],
+      "capabilities": [
+        "Multi-Tenant SaaS",
+        "CRM",
+        "Financial Operations",
+        "Telephony",
+        "Marketing Automation",
+        "Workflow Automation"
+      ],
+      "industries": [
+        "Enterprise Software",
+        "Business Operations",
+        "SaaS"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/unified-business-operations-platform/",
+      "related_insights": [
+        "/insights/articles/event-driven-modular-enterprise-platforms/"
+      ],
+      "card_title": "Unified Multi-Tenant Business Operations Platform"
     },
     {
-      "id": "community-reputation-discovery-platform", "title": "Building a Community Reputation and Discovery Platform", "date": "2026-07-05", "category": "decision-intelligence", "summary": "A trustworthy community discovery system combining listings, moderated reviews, reputation-weighted helpfulness, search facets, owner responses, and trending analytics.", "status": "published", "featured": true,
-      "technologies": ["CodeIgniter 3", "PHP 7", "MySQL", "Redis", "JavaScript", "jQuery", "Bootstrap", "Cron Jobs"], "capabilities": ["Ratings and Reviews", "Moderation", "Reputation Systems", "Search", "Trending Analytics", "Community Governance"], "industries": ["Online Communities", "Local Discovery", "Review Platforms"],
-      "detail_url": "/architectures/decision-intelligence/community-reputation-discovery-platform/", "related_insights": ["/insights/articles/trustworthy-ratings-reputation-systems/"]
+      "id": "community-reputation-discovery-platform",
+      "title": "Building a Community Reputation and Discovery Platform",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A trustworthy community discovery system combining listings, moderated reviews, reputation-weighted helpfulness, search facets, owner responses, and trending analytics.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "CodeIgniter",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap",
+        "Scheduled Jobs"
+      ],
+      "capabilities": [
+        "Ratings and Reviews",
+        "Moderation",
+        "Reputation Systems",
+        "Search",
+        "Trending Analytics",
+        "Community Governance"
+      ],
+      "industries": [
+        "Online Communities",
+        "Local Discovery",
+        "Review Platforms"
+      ],
+      "detail_url": "/architectures/decision-intelligence/community-reputation-discovery-platform/",
+      "related_insights": [
+        "/insights/articles/trustworthy-ratings-reputation-systems/"
+      ],
+      "card_title": "Community Reputation and Discovery Platform"
     },
     {
-      "id": "resilient-crypto-rate-api", "title": "Engineering a Resilient Cryptocurrency Rate API", "date": "2026-07-05", "category": "intelligent-infrastructure", "summary": "A compact conversion API designed around symbol validation, provider adapters, freshness, decimal precision, caching, failover, and structured errors.", "status": "published", "featured": true,
-      "technologies": ["PHP", "cURL", "JSON APIs", "HTTP Caching", "CoinGecko API", "CoinMarketCap API"], "capabilities": ["API Engineering", "Provider Failover", "Rate Caching", "Precision Handling", "Health Monitoring"], "industries": ["Fintech", "Cryptocurrency", "Developer Tools"],
-      "detail_url": "/architectures/intelligent-infrastructure/resilient-crypto-rate-api/", "related_insights": ["/insights/articles/event-time-systems/"]
+      "id": "resilient-crypto-rate-api",
+      "title": "Engineering a Resilient Cryptocurrency Rate API",
+      "date": "2026-07-05",
+      "category": "intelligent-infrastructure",
+      "summary": "A compact conversion API designed around symbol validation, provider adapters, freshness, decimal precision, caching, failover, and structured errors.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "cURL",
+        "JSON APIs",
+        "HTTP Caching",
+        "CoinGecko API",
+        "CoinMarketCap API"
+      ],
+      "capabilities": [
+        "API Engineering",
+        "Provider Failover",
+        "Rate Caching",
+        "Precision Handling",
+        "Health Monitoring"
+      ],
+      "industries": [
+        "Fintech",
+        "Cryptocurrency",
+        "Developer Tools"
+      ],
+      "detail_url": "/architectures/intelligent-infrastructure/resilient-crypto-rate-api/",
+      "related_insights": [
+        "/insights/articles/event-time-systems/"
+      ],
+      "card_title": "Resilient Cryptocurrency Rate API"
     },
     {
-      "id": "safeguarding-education-mentorship-platform", "title": "Building a Safeguarding, Education, and Mentorship Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A private reporting and support platform connecting safeguarding triage, mentorship, educational resources, escalation, and accountable follow-up.", "status": "published", "featured": true,
-      "technologies": ["PHP", "MySQL", "JavaScript", "Responsive Web", "Email", "Content Management"], "capabilities": ["Safeguarding Workflows", "Private Reporting", "Mentorship", "Education Resources", "Case Follow-Up"], "industries": ["Social Impact", "Education", "Community Support"],
-      "detail_url": "/architectures/enterprise-saas-architecture/safeguarding-education-mentorship-platform/", "related_insights": ["/insights/articles/trust-architecture-human-platforms/"]
+      "id": "safeguarding-education-mentorship-platform",
+      "title": "Building a Safeguarding, Education, and Mentorship Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A private reporting and support platform connecting safeguarding triage, mentorship, educational resources, escalation, and accountable follow-up.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Responsive Web",
+        "Email",
+        "Content Management"
+      ],
+      "capabilities": [
+        "Safeguarding Workflows",
+        "Private Reporting",
+        "Mentorship",
+        "Education Resources",
+        "Case Follow-Up"
+      ],
+      "industries": [
+        "Social Impact",
+        "Education",
+        "Community Support"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/safeguarding-education-mentorship-platform/",
+      "related_insights": [
+        "/insights/articles/trust-architecture-human-platforms/"
+      ],
+      "card_title": "Safeguarding, Education, and Mentorship Platform"
     },
     {
-      "id": "embedded-banking-operations-module", "title": "Integrating an Embedded Banking Operations Module", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A secure banking module embedding account services, transfers, payees, bill payment, products, locations, and alerts inside a business dashboard.", "status": "published", "featured": true,
-      "technologies": ["PHP", "Laravel Blade", "MySQL", "JavaScript", "JWT", "Core Banking APIs"], "capabilities": ["Embedded Banking", "SSO", "Account Services", "Payments", "Product Onboarding"], "industries": ["Banking", "Financial Services", "Business Platforms"],
-      "detail_url": "/architectures/enterprise-saas-architecture/embedded-banking-operations-module/", "related_insights": ["/insights/articles/transaction-state-machines/"]
+      "id": "embedded-banking-operations-module",
+      "title": "Integrating an Embedded Banking Operations Module",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A secure banking module embedding account services, transfers, payees, bill payment, products, locations, and alerts inside a business dashboard.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "Blade",
+        "MySQL",
+        "JavaScript",
+        "JWT",
+        "Core Banking APIs"
+      ],
+      "capabilities": [
+        "Embedded Banking",
+        "SSO",
+        "Account Services",
+        "Payments",
+        "Product Onboarding"
+      ],
+      "industries": [
+        "Banking",
+        "Financial Services",
+        "Business Platforms"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/embedded-banking-operations-module/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Embedded Banking Operations Module"
     },
     {
-      "id": "sales-routing-approval-crm", "title": "Customizing a Sales Routing and Approval CRM", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A SuiteCRM extension for capacity-aware lead routing, lifecycle stages, SLA escalation, governed deals, email automation, forecasts, and audit.", "status": "published", "featured": true,
-      "technologies": ["SuiteCRM", "PHP", "MySQL", "Logic Hooks", "SMTP", "Custom Dashboards"], "capabilities": ["Lead Routing", "Sales Pipeline", "Approval Automation", "SLA Management", "Forecasting"], "industries": ["Sales Operations", "CRM", "Professional Services"],
-      "detail_url": "/architectures/enterprise-saas-architecture/sales-routing-approval-crm/", "related_insights": ["/insights/articles/explainable-rule-engines/"]
+      "id": "sales-routing-approval-crm",
+      "title": "Customizing a Sales Routing and Approval CRM",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A SuiteCRM extension for capacity-aware lead routing, lifecycle stages, SLA escalation, governed deals, email automation, forecasts, and audit.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "SuiteCRM",
+        "PHP",
+        "MySQL",
+        "Logic Hooks",
+        "SMTP",
+        "Custom Dashboards"
+      ],
+      "capabilities": [
+        "Lead Routing",
+        "Sales Pipeline",
+        "Approval Automation",
+        "SLA Management",
+        "Forecasting"
+      ],
+      "industries": [
+        "Sales Operations",
+        "CRM",
+        "Professional Services"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/sales-routing-approval-crm/",
+      "related_insights": [
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "card_title": "Sales Routing and Approval CRM"
     },
     {
-      "id": "procurement-inventory-finance-erp", "title": "Modernizing Procurement, Inventory, Sales, and Finance in ERP", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A webERP customization connecting purchase authorization, multi-warehouse stock, reservations, fulfillment, three-way matching, GL posting, and reporting.", "status": "published", "featured": true,
-      "technologies": ["webERP", "PHP", "MySQL", "Role-Aware Web UI", "Materialized Reports"], "capabilities": ["Procurement", "Inventory", "Sales Orders", "Fulfillment", "Invoice Matching", "General Ledger"], "industries": ["ERP", "Procurement", "Distribution"],
-      "detail_url": "/architectures/enterprise-saas-architecture/procurement-inventory-finance-erp/", "related_insights": ["/insights/articles/transaction-state-machines/"]
+      "id": "procurement-inventory-finance-erp",
+      "title": "Modernizing Procurement, Inventory, Sales, and Finance in ERP",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A webERP customization connecting purchase authorization, multi-warehouse stock, reservations, fulfillment, three-way matching, GL posting, and reporting.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "webERP",
+        "PHP",
+        "MySQL",
+        "Role-Aware Web UI",
+        "Materialized Reports"
+      ],
+      "capabilities": [
+        "Procurement",
+        "Inventory",
+        "Sales Orders",
+        "Fulfillment",
+        "Invoice Matching",
+        "General Ledger"
+      ],
+      "industries": [
+        "ERP",
+        "Procurement",
+        "Distribution"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/procurement-inventory-finance-erp/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Procurement, Inventory, Sales, and Finance in ERP"
     },
     {
-      "id": "inventory-replenishment-control-platform", "title": "Designing an Inventory Replenishment Control Platform", "date": "2026-07-05", "category": "decision-intelligence", "summary": "An inventory decision system using movements, reorder points, EOQ, supplier lead time, category behavior, overstock gates, variance, and forecasting history.", "status": "published", "featured": true,
-      "technologies": ["PHP", "MySQL", "Web Dashboards", "Scheduled Jobs", "Analytical Aggregates"], "capabilities": ["Stock Control", "Replenishment", "EOQ", "Lead-Time Planning", "Variance Analysis"], "industries": ["Inventory", "Warehousing", "Procurement"],
-      "detail_url": "/architectures/decision-intelligence/inventory-replenishment-control-platform/", "related_insights": ["/insights/articles/evidence-before-automation/"]
+      "id": "inventory-replenishment-control-platform",
+      "title": "Designing an Inventory Replenishment Control Platform",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "An inventory decision system using movements, reorder points, EOQ, supplier lead time, category behavior, overstock gates, variance, and forecasting history.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "Web Dashboards",
+        "Scheduled Jobs",
+        "Analytical Aggregates"
+      ],
+      "capabilities": [
+        "Stock Control",
+        "Replenishment",
+        "EOQ",
+        "Lead-Time Planning",
+        "Variance Analysis"
+      ],
+      "industries": [
+        "Inventory",
+        "Warehousing",
+        "Procurement"
+      ],
+      "detail_url": "/architectures/decision-intelligence/inventory-replenishment-control-platform/",
+      "related_insights": [
+        "/insights/articles/evidence-before-automation/"
+      ],
+      "card_title": "Inventory Replenishment Control Platform"
     },
     {
-      "id": "branded-link-campaign-analytics", "title": "Building a Branded Link and Campaign Analytics Platform", "date": "2026-07-05", "category": "decision-intelligence", "summary": "A governed short-link platform for verified domains, campaign attribution, fast redirects, bot-aware click evidence, team access, and materialized analytics.", "status": "published", "featured": true,
-      "technologies": ["PHP", "MySQL", "In-Memory Counters", "Materialized Analytics", "DNS Verification"], "capabilities": ["URL Shortening", "Custom Domains", "Campaign Attribution", "Click Analytics", "Team Collaboration"], "industries": ["Marketing", "Analytics", "SaaS"],
-      "detail_url": "/architectures/decision-intelligence/branded-link-campaign-analytics/", "related_insights": ["/insights/articles/evidence-based-digital-attribution/"]
+      "id": "branded-link-campaign-analytics",
+      "title": "Building a Branded Link and Campaign Analytics Platform",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A governed short-link platform for verified domains, campaign attribution, fast redirects, bot-aware click evidence, team access, and materialized analytics.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "In-Memory Counters",
+        "Materialized Analytics",
+        "DNS Verification"
+      ],
+      "capabilities": [
+        "URL Shortening",
+        "Custom Domains",
+        "Campaign Attribution",
+        "Click Analytics",
+        "Team Collaboration"
+      ],
+      "industries": [
+        "Marketing",
+        "Analytics",
+        "SaaS"
+      ],
+      "detail_url": "/architectures/decision-intelligence/branded-link-campaign-analytics/",
+      "related_insights": [
+        "/insights/articles/evidence-based-digital-attribution/"
+      ],
+      "card_title": "Branded Link and Campaign Analytics Platform"
     },
     {
-      "id": "ai-video-generation-operations", "title": "Engineering AI Video Generation Operations", "date": "2026-07-05", "category": "agentic-ai-ecosystems", "summary": "A governed AI video workflow connecting prompt templates, campaign revisions, assets, render queues, usage allowances, cost events, webhooks, and CDN outputs.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "MySQL", "Redis", "AI Video APIs", "Worker Queues", "Object Storage", "CDN"], "capabilities": ["AI Video Generation", "Prompt Templates", "Render Queues", "Usage Metering", "Cost Attribution"], "industries": ["Artificial Intelligence", "Video Production", "Marketing"],
-      "detail_url": "/architectures/agentic-ai-ecosystems/ai-video-generation-operations/", "related_insights": ["/insights/articles/cost-aware-multi-model-ai-saas/"]
+      "id": "ai-video-generation-operations",
+      "title": "Engineering AI Video Generation Operations",
+      "date": "2026-07-05",
+      "category": "agentic-ai-ecosystems",
+      "summary": "A governed AI video workflow connecting prompt templates, campaign revisions, assets, render queues, usage allowances, cost events, webhooks, and CDN outputs.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "MySQL",
+        "Redis",
+        "AI Video APIs",
+        "Queue Workers",
+        "Object Storage",
+        "CDN"
+      ],
+      "capabilities": [
+        "AI Video Generation",
+        "Prompt Templates",
+        "Render Queues",
+        "Usage Metering",
+        "Cost Attribution"
+      ],
+      "industries": [
+        "Artificial Intelligence",
+        "Video Production",
+        "Marketing"
+      ],
+      "detail_url": "/architectures/agentic-ai-ecosystems/ai-video-generation-operations/",
+      "related_insights": [
+        "/insights/articles/cost-aware-multi-model-ai-saas/"
+      ],
+      "card_title": "I Video Generation Operations"
     },
     {
-      "id": "compliant-sms-campaign-orchestration", "title": "Orchestrating Compliant Multi-Gateway SMS Campaigns", "date": "2026-07-05", "category": "intelligent-infrastructure", "summary": "A consent-aware messaging control plane for segmentation, senders, delivery windows, frequency caps, gateway routing, retries, webhooks, suppression, and reporting.", "status": "published", "featured": true,
-      "technologies": ["Twilio", "AWS SNS", "Regional SMS Gateways", "Redis", "RabbitMQ", "Cron", "Webhooks"], "capabilities": ["SMS Campaigns", "Consent Enforcement", "Gateway Failover", "Delivery Tracking", "Suppression Lists"], "industries": ["Communications", "Marketing Operations", "SaaS"],
-      "detail_url": "/architectures/intelligent-infrastructure/compliant-sms-campaign-orchestration/", "related_insights": ["/insights/articles/event-time-systems/"]
+      "id": "compliant-sms-campaign-orchestration",
+      "title": "Orchestrating Compliant Multi-Gateway SMS Campaigns",
+      "date": "2026-07-05",
+      "category": "intelligent-infrastructure",
+      "summary": "A consent-aware messaging control plane for segmentation, senders, delivery windows, frequency caps, gateway routing, retries, webhooks, suppression, and reporting.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Twilio",
+        "AWS SNS",
+        "Regional SMS Gateways",
+        "Redis",
+        "RabbitMQ",
+        "Scheduled Jobs",
+        "Webhooks"
+      ],
+      "capabilities": [
+        "SMS Campaigns",
+        "Consent Enforcement",
+        "Gateway Failover",
+        "Delivery Tracking",
+        "Suppression Lists"
+      ],
+      "industries": [
+        "Communications",
+        "Marketing Operations",
+        "SaaS"
+      ],
+      "detail_url": "/architectures/intelligent-infrastructure/compliant-sms-campaign-orchestration/",
+      "related_insights": [
+        "/insights/articles/event-time-systems/"
+      ],
+      "card_title": "Compliant Multi-Gateway SMS Campaigns"
     },
     {
-      "id": "accounting-close-control-platform", "title": "Engineering an Accounting and Period-Close Control Platform", "date": "2026-07-05", "category": "decision-intelligence", "summary": "A financial control system for chart-of-accounts rules, balanced journals, approvals, reconciliation, accruals, reports, close checklists, and period locks.", "status": "published", "featured": true,
-      "technologies": ["PHP", "Laravel", "MySQL", "Rules Engine", "Notification Queues", "Parameterized Reports", "Vue.js"], "capabilities": ["General Ledger", "Approval Workflows", "Financial Close", "Reconciliation", "Financial Reporting"], "industries": ["Accounting", "Financial Operations", "ERP"],
-      "detail_url": "/architectures/decision-intelligence/accounting-close-control-platform/", "related_insights": ["/insights/articles/explainable-rule-engines/"]
+      "id": "accounting-close-control-platform",
+      "title": "Engineering an Accounting and Period-Close Control Platform",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A financial control system for chart-of-accounts rules, balanced journals, approvals, reconciliation, accruals, reports, close checklists, and period locks.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "Rules Engine",
+        "Queue Workers",
+        "Parameterized Reports",
+        "Vue.js"
+      ],
+      "capabilities": [
+        "General Ledger",
+        "Approval Workflows",
+        "Financial Close",
+        "Reconciliation",
+        "Financial Reporting"
+      ],
+      "industries": [
+        "Accounting",
+        "Financial Operations",
+        "ERP"
+      ],
+      "detail_url": "/architectures/decision-intelligence/accounting-close-control-platform/",
+      "related_insights": [
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "card_title": "Accounting and Period-Close Control Platform"
     },
     {
-      "id": "digital-identity-networking-saas", "title": "Building a Digital Identity and Networking SaaS", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A professional identity platform connecting configurable profiles, QR and NFC sharing, leads, appointments, subscriptions, commerce, custom domains, and analytics.", "status": "published", "featured": true,
-      "technologies": ["Laravel 11", "PHP 8.2", "MySQL 8", "Redis", "Vue.js", "AWS S3", "Pusher"], "capabilities": ["Digital Identity", "QR and NFC", "Lead Capture", "Appointment Booking", "Subscription Billing"], "industries": ["Professional Services", "Networking", "SaaS"],
-      "detail_url": "/architectures/enterprise-saas-architecture/digital-identity-networking-saas/", "related_insights": ["/insights/articles/event-driven-modular-enterprise-platforms/"]
+      "id": "digital-identity-networking-saas",
+      "title": "Building a Digital Identity and Networking SaaS",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A professional identity platform connecting configurable profiles, QR and NFC sharing, leads, appointments, subscriptions, commerce, custom domains, and analytics.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Vue.js",
+        "AWS S3",
+        "Pusher"
+      ],
+      "capabilities": [
+        "Digital Identity",
+        "QR and NFC",
+        "Lead Capture",
+        "Appointment Booking",
+        "Subscription Billing"
+      ],
+      "industries": [
+        "Professional Services",
+        "Networking",
+        "SaaS"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/digital-identity-networking-saas/",
+      "related_insights": [
+        "/insights/articles/event-driven-modular-enterprise-platforms/"
+      ],
+      "card_title": "Digital Identity and Networking SaaS"
     },
     {
-      "id": "travel-agency-operations-platform", "title": "Engineering a Travel Agency Operations Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "An agency workspace for versioned quotations, mixed-service itineraries, supplier confirmation, payments, customer documents, commissions, and reconciliation.", "status": "published", "featured": true,
-      "technologies": ["Laravel 8", "PHP 8", "MySQL 8", "Vue.js", "Payment APIs", "Travel Supplier APIs"], "capabilities": ["Quotation Management", "Itinerary Orchestration", "Supplier Management", "Booking Operations", "Commission Tracking"], "industries": ["Travel", "Tourism", "Agency Operations"],
-      "detail_url": "/architectures/enterprise-saas-architecture/travel-agency-operations-platform/", "related_insights": ["/insights/articles/transaction-state-machines/"]
+      "id": "travel-agency-operations-platform",
+      "title": "Engineering a Travel Agency Operations Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "An agency workspace for versioned quotations, mixed-service itineraries, supplier confirmation, payments, customer documents, commissions, and reconciliation.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Vue.js",
+        "Payment APIs",
+        "Travel Supplier APIs"
+      ],
+      "capabilities": [
+        "Quotation Management",
+        "Itinerary Orchestration",
+        "Supplier Management",
+        "Booking Operations",
+        "Commission Tracking"
+      ],
+      "industries": [
+        "Travel",
+        "Tourism",
+        "Agency Operations"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/travel-agency-operations-platform/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Travel Agency Operations Platform"
     },
     {
-      "id": "clinical-learning-credential-platform", "title": "Building a Clinical Learning and Credential Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A healthcare training platform connecting admissions, coursework, supervised clinical evidence, competencies, clearances, credentials, and career services.", "status": "published", "featured": true,
-      "technologies": ["Laravel", "PHP 8", "MySQL 8", "Vue.js", "AWS S3", "Stripe", "Pusher"], "capabilities": ["Admissions", "Learning Management", "Clinical Tracking", "Competency Assessment", "Credential Management"], "industries": ["Healthcare Education", "Professional Training", "Credentialing"],
-      "detail_url": "/architectures/enterprise-saas-architecture/clinical-learning-credential-platform/", "related_insights": ["/insights/articles/evidence-before-automation/"]
+      "id": "clinical-learning-credential-platform",
+      "title": "Building a Clinical Learning and Credential Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A healthcare training platform connecting admissions, coursework, supervised clinical evidence, competencies, clearances, credentials, and career services.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Vue.js",
+        "AWS S3",
+        "Stripe",
+        "Pusher"
+      ],
+      "capabilities": [
+        "Admissions",
+        "Learning Management",
+        "Clinical Tracking",
+        "Competency Assessment",
+        "Credential Management"
+      ],
+      "industries": [
+        "Healthcare Education",
+        "Professional Training",
+        "Credentialing"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/clinical-learning-credential-platform/",
+      "related_insights": [
+        "/insights/articles/evidence-before-automation/"
+      ],
+      "card_title": "Clinical Learning and Credential Platform"
     },
     {
-      "id": "editorial-governance-cms", "title": "Designing an Editorial Governance CMS", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A controlled publishing workflow for versioned drafts, role-aware review, category approval rules, scheduling, visibility, rollback, and audit history.", "status": "published", "featured": true,
-      "technologies": ["PHP", "MySQL", "WYSIWYG Editor", "Scheduled Jobs", "Server-Rendered HTML"], "capabilities": ["Editorial Workflow", "Approval Governance", "Content Versioning", "Scheduled Publishing", "Role-Based Access"], "industries": ["Publishing", "Content Operations", "Corporate Communications"],
-      "detail_url": "/architectures/enterprise-saas-architecture/editorial-governance-cms/", "related_insights": ["/insights/articles/publishing-content-supply-chains/"]
+      "id": "editorial-governance-cms",
+      "title": "Designing an Editorial Governance CMS",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A controlled publishing workflow for versioned drafts, role-aware review, category approval rules, scheduling, visibility, rollback, and audit history.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "WYSIWYG Editor",
+        "Scheduled Jobs",
+        "Server-Rendered HTML"
+      ],
+      "capabilities": [
+        "Editorial Workflow",
+        "Approval Governance",
+        "Content Versioning",
+        "Scheduled Publishing",
+        "Role-Based Access"
+      ],
+      "industries": [
+        "Publishing",
+        "Content Operations",
+        "Corporate Communications"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/editorial-governance-cms/",
+      "related_insights": [
+        "/insights/articles/publishing-content-supply-chains/"
+      ],
+      "card_title": "Editorial Governance CMS"
     },
     {
-      "id": "multilingual-guided-learning-platform", "title": "Creating a Multilingual Guided Learning Platform", "date": "2026-07-05", "category": "enterprise-saas-architecture", "summary": "A content-rich academy combining multilingual source material, recitation media, commentary, guided study, trusted instruction, and moderated participation.", "status": "published", "featured": true,
-      "technologies": ["HTML5", "CSS3", "SCSS", "JavaScript", "jQuery", "Bootstrap", "CDN"], "capabilities": ["Multilingual Content", "Audio Learning", "Progress Tracking", "Assessments", "Scholar Publishing", "Community Moderation"], "industries": ["Education", "Religious Education", "Digital Learning"],
-      "detail_url": "/architectures/enterprise-saas-architecture/multilingual-guided-learning-platform/", "related_insights": ["/insights/articles/publishing-content-supply-chains/"]
+      "id": "multilingual-guided-learning-platform",
+      "title": "Creating a Multilingual Guided Learning Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A content-rich academy combining multilingual source material, recitation media, commentary, guided study, trusted instruction, and moderated participation.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "SCSS",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap",
+        "CDN"
+      ],
+      "capabilities": [
+        "Multilingual Content",
+        "Audio Learning",
+        "Progress Tracking",
+        "Assessments",
+        "Scholar Publishing",
+        "Community Moderation"
+      ],
+      "industries": [
+        "Education",
+        "Religious Education",
+        "Digital Learning"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/multilingual-guided-learning-platform/",
+      "related_insights": [
+        "/insights/articles/publishing-content-supply-chains/"
+      ],
+      "card_title": "Multilingual Guided Learning Platform"
+    },
+    {
+      "id": "institutional-learning-commerce",
+      "title": "Operating a Multi-Tenant Learning and Course Commerce Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A tenant-isolated learning operation connecting courses, assessments, live instruction, payment verification, access, credentials, and instructor settlement.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Livewire",
+        "Pusher",
+        "BigBlueButton"
+      ],
+      "capabilities": [
+        "Multi-Tenancy",
+        "Course Delivery",
+        "Assessment",
+        "Payment Orchestration",
+        "Credentialing"
+      ],
+      "industries": [
+        "Education",
+        "Professional Training",
+        "Learning Commerce"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/institutional-learning-commerce/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Multi-Tenant Learning and Course Commerce Platform"
+    },
+    {
+      "id": "branded-training-saas",
+      "title": "Launching Branded Training Businesses as a SaaS",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A tenant-aware training SaaS for academy provisioning, course commerce, live classes, subscriptions, progress, and certificate issuance.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Vue.js",
+        "Pusher",
+        "Vimeo",
+        "Zoom"
+      ],
+      "capabilities": [
+        "Tenant Provisioning",
+        "Subscription Gating",
+        "Course Commerce",
+        "Live Classes",
+        "Certificates"
+      ],
+      "industries": [
+        "Online Training",
+        "Education SaaS",
+        "Creator Economy"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/branded-training-saas/",
+      "related_insights": [
+        "/insights/articles/trustworthy-marketplace-money/"
+      ],
+      "card_title": "Branded Training Businesses as a SaaS"
+    },
+    {
+      "id": "device-retail-order-platform",
+      "title": "Building a Device Retail Order and Fulfillment Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A custom retail platform connecting catalog discovery, stock reservation, checkout, payment evidence, fulfillment, returns, and moderated reviews.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap",
+        "SMTP"
+      ],
+      "capabilities": [
+        "Product Catalog",
+        "Inventory Reservation",
+        "Checkout",
+        "Order Tracking",
+        "Returns"
+      ],
+      "industries": [
+        "Retail",
+        "E-Commerce",
+        "Consumer Electronics"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/device-retail-order-platform/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Device Retail Order and Fulfillment Platform"
+    },
+    {
+      "id": "reactive-corporate-experience",
+      "title": "Composing a Reactive Corporate Web Experience",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A component-driven React site for service discovery, portfolio storytelling, editorial content, validated lead capture, and fast route navigation.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "React",
+        "Redux Toolkit",
+        "React Router 6",
+        "Sass",
+        "Webpack",
+        "React Hook Form"
+      ],
+      "capabilities": [
+        "Component Architecture",
+        "Client-Side Routing",
+        "Lead Capture",
+        "Performance Optimization"
+      ],
+      "industries": [
+        "Professional Services",
+        "Corporate Communications",
+        "Digital Agencies"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/reactive-corporate-experience/",
+      "related_insights": [
+        "/insights/articles/publishing-content-supply-chains/"
+      ],
+      "card_title": "Reactive Corporate Web Experience"
+    },
+    {
+      "id": "community-resilience-network",
+      "title": "Evolving a Community Network Around Safety and Real-Time Engagement",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A community core connecting social graphs, hybrid feeds, groups, events, real-time messaging, moderation, media processing, and creator commerce.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Pusher",
+        "Laravel Echo",
+        "AWS S3"
+      ],
+      "capabilities": [
+        "Social Graph",
+        "Feed Delivery",
+        "Real-Time Messaging",
+        "Moderation",
+        "Creator Commerce"
+      ],
+      "industries": [
+        "Online Communities",
+        "Social Platforms",
+        "Creator Economy"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/community-resilience-network/",
+      "related_insights": [
+        "/insights/articles/trust-architecture-human-platforms/"
+      ],
+      "card_title": "Community Network Around Safety and Real-Time Engagement"
+    },
+    {
+      "id": "project-affiliate-revenue-operations",
+      "title": "Connecting Project Delivery to Affiliate Revenue Operations",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A multi-tenant operations platform linking projects, approved time, invoices, subscriptions, referral attribution, wallets, payouts, and support.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Stripe",
+        "Vue.js"
+      ],
+      "capabilities": [
+        "Project Management",
+        "Timesheets",
+        "Automated Invoicing",
+        "Affiliate Attribution",
+        "Wallets"
+      ],
+      "industries": [
+        "Professional Services",
+        "Affiliate Marketing",
+        "Business Operations"
+      ],
+      "detail_url": "/architectures/decision-intelligence/project-affiliate-revenue-operations/",
+      "related_insights": [
+        "/insights/articles/evidence-based-digital-attribution/"
+      ],
+      "card_title": "Project Delivery to Affiliate Revenue Operations"
+    },
+    {
+      "id": "content-led-services-acquisition",
+      "title": "Engineering a Content-Led Services Acquisition System",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A server-rendered content platform connecting service taxonomy, editorial operations, search metadata, contextual lead capture, and follow-up state.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "HTML5",
+        "JavaScript",
+        "jQuery",
+        "SMTP",
+        "JSON-LD"
+      ],
+      "capabilities": [
+        "Content Management",
+        "Service Taxonomy",
+        "Lead Capture",
+        "SEO Metadata",
+        "Content Freshness"
+      ],
+      "industries": [
+        "Professional Services",
+        "Digital Marketing",
+        "Corporate Communications"
+      ],
+      "detail_url": "/architectures/decision-intelligence/content-led-services-acquisition/",
+      "related_insights": [
+        "/insights/articles/publishing-content-supply-chains/"
+      ],
+      "card_title": "Content-Led Services Acquisition System"
+    },
+    {
+      "id": "campaign-content-operations",
+      "title": "Coordinating Campaign Content and Lead Operations",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A CMS customization for governed service pages, reusable campaigns, configurable forms, scheduled publishing, lead queues, and operational reporting.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "Server-Rendered HTML",
+        "WYSIWYG Editor",
+        "Scheduled Jobs",
+        "SMTP"
+      ],
+      "capabilities": [
+        "Campaign Management",
+        "Content Approval",
+        "Form Configuration",
+        "Lead Queues",
+        "Scheduled Publishing"
+      ],
+      "industries": [
+        "Corporate Communications",
+        "Marketing Operations",
+        "Professional Services"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/campaign-content-operations/",
+      "related_insights": [
+        "/insights/articles/publishing-content-supply-chains/"
+      ],
+      "card_title": "Campaign Content and Lead Operations"
+    },
+    {
+      "id": "team-owned-crm-workflows",
+      "title": "Designing Team-Owned CRM Workflows",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A YetiForce customization for team-owned records, stage-generated tasks, role-aware forms, consolidated reminders, escalation, and queue reporting.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "YetiForce CRM",
+        "PHP",
+        "MySQL",
+        "YetiForce Workflows",
+        "Scheduled Jobs"
+      ],
+      "capabilities": [
+        "Team Ownership",
+        "Sales Stages",
+        "Task Automation",
+        "SLA Escalation",
+        "Queue Dashboards"
+      ],
+      "industries": [
+        "Sales Operations",
+        "Customer Support",
+        "Professional Services"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/team-owned-crm-workflows/",
+      "related_insights": [
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "card_title": "Team-Owned CRM Workflows"
+    },
+    {
+      "id": "live-sports-market-signal",
+      "title": "Delivering a Live Sports Market Signal Board",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A lightweight PHP and AJAX interface for polling event feeds, normalizing market updates, highlighting movement, and degrading safely on API failure.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PHP",
+        "JavaScript",
+        "jQuery",
+        "AJAX",
+        "Bootstrap",
+        "Sports Data APIs"
+      ],
+      "capabilities": [
+        "Live Event Feeds",
+        "Odds Normalization",
+        "Polling",
+        "Movement Highlighting",
+        "Failure Fallback"
+      ],
+      "industries": [
+        "Sports Data",
+        "Information Services",
+        "Market Intelligence"
+      ],
+      "detail_url": "/architectures/decision-intelligence/live-sports-market-signal/",
+      "related_insights": [
+        "/insights/articles/event-time-systems/"
+      ],
+      "card_title": "Live Sports Market Signal Board"
+    },
+    {
+      "id": "versioned-stem-lab-platform",
+      "title": "Evolving a Versioned STEM Lab and Learning Platform",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A multi-version STEM platform connecting course migration, interactive code and science labs, assessment evidence, progress, and credential continuity.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Vue.js",
+        "Tailwind CSS",
+        "Vite",
+        "Elasticsearch",
+        "CodeMirror",
+        "Three.js",
+        "MathJax",
+        "D3.js"
+      ],
+      "capabilities": [
+        "Version Migration",
+        "Interactive Labs",
+        "Coding Exercises",
+        "Assessment",
+        "Progress Evidence",
+        "Credential Continuity"
+      ],
+      "industries": [
+        "STEM Education",
+        "Digital Learning",
+        "Institutional Training"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/versioned-stem-lab-platform/",
+      "related_insights": [
+        "/insights/articles/evidence-before-automation/"
+      ],
+      "card_title": "Versioned STEM Lab and Learning Platform"
+    },
+    {
+      "id": "skills-evidence-career-pathways",
+      "title": "Connecting Skills Evidence to Career Pathways",
+      "date": "2026-07-05",
+      "category": "decision-intelligence",
+      "summary": "A professional learning architecture connecting skill taxonomies, prerequisite paths, projects, assessment evidence, credentials, and career matching.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Blade",
+        "JavaScript",
+        "Queue Workers",
+        "PDF Generation",
+        "Email Notifications"
+      ],
+      "capabilities": [
+        "Skills Taxonomy",
+        "Learning Paths",
+        "Project Assessment",
+        "Mastery Gating",
+        "Digital Credentials",
+        "Career Readiness"
+      ],
+      "industries": [
+        "Professional Training",
+        "Career Development",
+        "Digital Learning"
+      ],
+      "detail_url": "/architectures/decision-intelligence/skills-evidence-career-pathways/",
+      "related_insights": [
+        "/insights/articles/evidence-before-automation/"
+      ],
+      "card_title": "Skills Evidence to Career Pathways"
+    },
+    {
+      "id": "communication-capital-control-plane",
+      "title": "Coordinating Communication and Capital Controls",
+      "date": "2026-07-05",
+      "category": "enterprise-saas-architecture",
+      "summary": "A multi-tenant control plane joining governed messages, fund allocation, transaction posting, approvals, delivery evidence, and operational reporting.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Vue.js",
+        "Blade",
+        "Redis",
+        "Queue Workers",
+        "Webhooks"
+      ],
+      "capabilities": [
+        "Multi-Tenancy",
+        "Message Orchestration",
+        "Fund Tracking",
+        "Approval Workflows",
+        "Audit Trails"
+      ],
+      "industries": [
+        "Business Operations",
+        "Financial Operations",
+        "Enterprise Communications"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/communication-capital-control-plane/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Communication and Capital Controls"
+    },
+    {
+      "id": "api-integration-release-sandbox",
+      "title": "Building an Isolated API Integration and Release Sandbox",
+      "date": "2026-07-05",
+      "category": "technical-vault",
+      "summary": "An isolated pre-production environment for request diagnostics, webhook verification, failure simulation, feature flags, test data, and release evidence.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "CodeIgniter",
+        "PHP",
+        "MySQL",
+        "REST APIs",
+        "Webhooks",
+        "Feature Flags",
+        "Structured Logging"
+      ],
+      "capabilities": [
+        "API Testing",
+        "Webhook Simulation",
+        "Environment Isolation",
+        "Feature Flags",
+        "Contract Validation",
+        "Release Governance"
+      ],
+      "industries": [
+        "Platform Engineering",
+        "Financial Technology",
+        "Developer Tools"
+      ],
+      "detail_url": "/architectures/technical-vault/api-integration-release-sandbox/",
+      "related_insights": [
+        "/insights/articles/developer-experience-infrastructure/"
+      ],
+      "card_title": "Isolated API Integration and Release Sandbox"
+    },
+    {
+      "id": "school-academic-operations",
+      "title": "Coordinating School Academic and Administrative Operations",
+      "date": "2026-07-06",
+      "category": "enterprise-saas-architecture",
+      "summary": "A school operations customization connecting student lifecycle, terms, attendance, fees, role boundaries, reporting, and parent communication workflows.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "School Management Platform",
+        "Role-Aware Web UI",
+        "Scheduled Reporting",
+        "Communication Templates"
+      ],
+      "capabilities": [
+        "Student Lifecycle",
+        "Term Management",
+        "Attendance",
+        "Fee Operations",
+        "Academic Reporting",
+        "Role-Based Access"
+      ],
+      "industries": [
+        "Education",
+        "School Administration",
+        "Academic Operations"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/school-academic-operations/",
+      "related_insights": [
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "card_title": "School Academic and Administrative Operations"
+    },
+    {
+      "id": "multibranch-retail-pos-operations",
+      "title": "Operating a Multi-Branch Retail Point-of-Sale Platform",
+      "date": "2026-07-06",
+      "category": "enterprise-saas-architecture",
+      "summary": "A retail POS customization connecting fast checkout, role-controlled overrides, branch settings, stock visibility, shifts, and operational reporting.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "Retail POS Platform",
+        "Touch-Optimized Web UI",
+        "Operational Dashboards",
+        "Business Rules"
+      ],
+      "capabilities": [
+        "Checkout",
+        "Branch Operations",
+        "Shift Control",
+        "Pricing Rules",
+        "Stock Visibility",
+        "Sales Reporting"
+      ],
+      "industries": [
+        "Retail",
+        "Point of Sale",
+        "Multi-Branch Operations"
+      ],
+      "detail_url": "/architectures/enterprise-saas-architecture/multibranch-retail-pos-operations/",
+      "related_insights": [
+        "/insights/articles/transaction-state-machines/"
+      ],
+      "card_title": "Multi-Branch Retail Point-of-Sale Platform"
     }
   ]
 }

@@ -52,6 +52,14 @@ Dashboards covered stage distribution, conversion, SLA state, forecast, team act
 
 Capacity-aware routing is fairer than simple round-robin but depends on accurate workload signals. Predictive lead scoring can improve prioritization but needs evaluation and bias controls. A custom CRM offers complete control but sacrifices the ecosystem and upgrade path of SuiteCRM. Logic Hooks and isolated extensions preserved maintainability while meeting the workflow requirement.
 
+## Production-hardening pass
+
+The final SuiteCRM customization record adds case queues, stage-dependent field layouts, territory/team visibility, configurable validation rules, approval checklists, and SLA pause/resume behavior. Server-side Logic Hooks enforced required-field and dependency rules even when requests bypassed the browser. Approved records became locked except through an auditable reversal path.
+
+Case clocks started at creation, paused only in configured waiting states, and emitted warning and breach events. Approval queues were materialized for fast manager review; rule definitions were cached and invalidated on administrative change. Async notifications stayed downstream of the committed CRM transition.
+
+AI lead scoring and text suggestions were pilot/optional fields in the source, so they are not claimed as operational intelligence. Example thresholds, deal values, KPI results, and business impact are also excluded. This evidence improves the same SuiteCRM case rather than creating a duplicate customization page.
+
 ## Verification and CRM upgrade safety
 
 Routing tests fixed source, score, team, capacity and existing assignment to make decisions reproducible. Concurrency tests verified that two simultaneous leads did not select the same “next” representative incorrectly. Approval tests covered exact threshold boundaries, delegation, rejection, resubmission and attempts to bypass the UI.

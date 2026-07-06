@@ -68,6 +68,20 @@ Four gates shaped the SaaS lifecycle:
 
 Stripe and meeting-provider callbacks were signature-verified and processed asynchronously. Tenant/date/session-status indexes and tenant-local dashboard caches protected common reads; monthly KPI aggregates avoided repeated scans. Dedicated single-tenant deployments were a stronger-isolation alternative, but the scoped multi-tenant design was more economical for many programs.
 
+## Matching, session, and payout evidence
+
+The earlier 2021-2022 release documents the operational chain in more detail: profiles supplied goals, skills, availability, and organization context; matching produced reviewable candidates; accepted relationships enabled booking; Zoom/Agora adapters created expiring meeting access; session completion opened notes, action items, milestones, feedback, and any eligible payout work.
+
+Matches moved through proposed, reviewed, accepted, active, paused, completed, or rematch-required states. Sessions moved through requested, confirmed, rescheduled, cancelled, in-progress, completed, or no-show. A compatibility threshold could rank candidates, but a program manager retained override authority and the decision history. Completion plus a policy window gated payout release.
+
+The release source asserts machine-learning quality, platform scale, call reliability, satisfaction, revenue, and goal achievement without evaluation evidence. Those claims are excluded. The source is used only to strengthen the implemented adapter, lifecycle, matching, and record-visibility detail.
+
+## Tutoring workflow variant
+
+A later tutoring customization confirms the same operational core in a teaching context: separate tutor, learner, and administrator onboarding; availability and session scheduling; lesson/session status; instructor activity views; reminders; communication templates; and support coordination. This variant adds no verified stack or provider detail, so it is used only as workflow evidence.
+
+The source mentions AI-assisted support replies without a provider, evaluation, or approval design. No AI feature is claimed. Its impact and effort estimates are also excluded. Consolidating it here avoids presenting the same onboarding-to-session workflow as a second platform.
+
 ## Sensitive by default
 
 Session notes and development goals can be personal. Visibility was designed by record type and relationship rather than broad staff access. Administrative analytics favored participation and program health without automatically exposing confidential conversation content.

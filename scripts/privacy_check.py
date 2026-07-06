@@ -47,6 +47,18 @@ FORBIDDEN_TERMS = {
     "Myotherapy Georgia",
     "GHFP",
     "MK Quran Academy",
+    "InfixLMS",
+    "LMSGo",
+    "Sinco",
+    "NeverGonnaStop",
+    "PublicityStunt",
+    "SoftSolex",
+    "DS Live",
+    "SportsUpdates",
+    "Upskill 2023",
+    "DS Global School",
+    "DS POS",
+    "POS3",
 }
 
 IDENTITY_URL = re.compile(

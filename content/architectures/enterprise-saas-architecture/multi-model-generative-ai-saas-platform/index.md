@@ -191,6 +191,24 @@ The platform needed controls across more than AI responses:
 
 The public case study does not claim external certifications or test results that were not independently verified.
 
+## Modern generation workspace and streaming controls
+
+Later repository evidence clarified the evolution from Blade/jQuery template forms toward a Laravel 11, Alpine.js, Tailwind CSS, Vite, and TipTap workspace. Text, image, code, and voice requests shared entitlement and usage controls but retained provider-specific adapters. Server-Sent Events streamed long text responses into the editor; Pusher/Echo carried collaboration and completion signals; Redis backed rate limits, cache, and queued post-processing.
+
+Generation state was explicit: `requested -> authorized -> streaming -> saved -> post-processing -> ready`, with cancelled, provider-failed, and review-required exits. A request hash guarded rapid duplicate submissions. Credits were reserved before provider work and finalized from the provider/model actually used. A disconnected browser could reconnect to persisted progress rather than starting a second chargeable request.
+
+Template definitions held variables, prompt structure, supported output type, capability requirements, and version. Editors worked on generated content independently of the immutable generation record. Team roles separated workspace administration, template management, generation, review, and read-only access. Provider credentials stayed server-side and were excluded from request/response logs.
+
+The variant sources contain infrastructure sizes, costs, provider uptime, cache ratios, user counts, revenue, compliance, and performance claims without reproducible evidence; none is promoted here as an outcome. They also list several optional and planned providers. Only the documented adapter, streaming, editor, usage, and collaboration boundaries are treated as implemented architecture.
+
+## Deployment and annual-release evidence
+
+The root deployment record adds a concrete go-live sequence: install and environment configuration, server-side provider credentials, queue and scheduler activation, plan and webhook setup, branding/template adjustments, smoke checks, onboarding, and operational handoff. Promotion depended on working background workers and verified callbacks, not merely a successful page load.
+
+The later annual-release record confirms continued work on template coverage, content organization, team/workspace roles, plan and credit policy, invoices, usage reporting, integration surfaces, and administrative analytics. Release changes therefore crossed prompt, entitlement, billing, migration, queue, and dashboard boundaries and required regression coverage across all of them.
+
+Both variants contain user counts, effort estimates, throughput, monetization, performance, and business-impact statements without reproducible evidence. Those claims remain excluded. Their contribution is the release and deployment lifecycle, now consolidated into this single platform case study.
+
 ## Trade-offs and lessons
 
 - A broad product can become difficult to navigate; module boundaries must be reflected in permissions, navigation, APIs, and ownership—not only namespaces.

@@ -52,6 +52,14 @@ The service-licensing gate determined which modules an enterprise and user could
 
 Documented adapters included Twilio, SendGrid/Mailchimp, Stripe/PayPal, Zoom and payroll-provider integration, plus an API marketplace, webhook handlers and queued connectors. Adapters translated provider events into internal domain events and protected core modules from payload churn.
 
+## Legacy-generation evidence
+
+The earlier CodeIgniter 3 generation confirms how the platform's shared identity and module registry emerged. PHP 7.2, MySQL, jQuery, Bootstrap, cron-driven asynchronous work, and optional cache formed the initial runtime. Licensed-service navigation exposed only enabled modules, while account scope accompanied contacts, calls, campaigns, invoices, projects, documents, learning records, and support work.
+
+Three cross-module gates were especially important: an incoming communication could append CRM activity; a financial event could create a CRM timeline entry without granting CRM code authority over the ledger; and failed campaign recipients entered suppression before later sends. Materialized dashboard summaries and cached permissions protected the legacy interface from joining every module on each request.
+
+The legacy source's customer, revenue, service-count, satisfaction, and response-time statements are unverified and excluded. It strengthens the historical architecture narrative without creating a second public case study for the same platform.
+
 ## Challenges and alternatives
 
 A microservice per module offers independent deployment but creates distributed consistency and operational overhead. The modular platform retained domain boundaries inside a coordinated deployment and used events for selected decoupling. Database sharding and regional placement were expansion options; they require tenant-routing, residency and reporting strategies before adoption.

@@ -131,6 +131,8 @@
   let projects = [];
   let categoryLabels = {};
   let projectPeriods = {};
+  let featuredIds = [];
+  let technologyAliases = {};
   let timer;
 
   if ([...categorySelect.options].some(option => option.value === params.get('category'))) categorySelect.value = params.get('category');
@@ -147,19 +149,28 @@
     const years = period.match(/\d{4}/g);
     return years?.length ? Number(years[years.length - 1]) : 0;
   };
+  const cardTitle = value => String(value || '')
+    .replace(/^(Building|Engineering|Designing|Creating|Scaling|Evolving|Orchestrating|Connecting|Delivering|Modernizing|Architecting|Integrating|Customizing|Launching|Operating|Composing|Coordinating|Blending)\s+/i, '')
+    .replace(/^(an|a|the)\s+/i, '');
+  const canonicalTechnologies = values => [...new Set((values || []).map(value => technologyAliases[value] || value))];
   const projectCard = project => {
-    const technologies = Array.isArray(project.technologies) ? project.technologies : [];
+    const technologies = canonicalTechnologies(Array.isArray(project.technologies) ? project.technologies : []);
     const capabilities = Array.isArray(project.capabilities) ? project.capabilities : [];
     const industries = Array.isArray(project.industries) ? project.industries : [];
     const label = categoryLabels[project.category] || project.category || 'Architecture';
     const projectPeriod = project.project_period || projectPeriods[project.id] || 'See case study';
+    const years = String(projectPeriod).match(/\d{4}/g);
+    const completionYear = years?.at(-1) || projectPeriod;
+    const title = project.card_title || cardTitle(project.title);
+    const isFeatured = featuredIds.includes(project.id);
     const searchable = [project.title, project.summary, ...technologies, ...capabilities, ...industries].join(' ').toLowerCase();
-    return `<article class="architecture-project-card" data-project-card data-category="${escapeHTML(project.category)}" data-technologies="${escapeHTML(technologies.join('|').toLowerCase())}" data-featured="${Boolean(project.featured)}" data-date="${escapeHTML(project.date)}" data-title="${escapeHTML(String(project.title).toLowerCase())}" data-search="${escapeHTML(searchable)}">
-      <div class="architecture-card-top"><span>Category · ${escapeHTML(label)}</span>${project.featured ? '<b>Featured</b>' : ''}</div>
-      <p class="architecture-card-date"><span>Project period: ${escapeHTML(projectPeriod)}</span> · NDA-safe case study</p>
-      <h3><a href="${escapeHTML(project.detail_url)}">${escapeHTML(project.title)}</a></h3><p>${escapeHTML(project.summary)}</p>
-      <div class="tag-row">${technologies.slice(0, 5).map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div>
-      <a class="text-link" href="${escapeHTML(project.detail_url)}" aria-label="Examine ${escapeHTML(project.title)}">Examine the architecture →</a>
+    return `<article class="architecture-project-card" data-project-card data-category="${escapeHTML(project.category)}" data-technologies="${escapeHTML(technologies.join('|').toLowerCase())}" data-featured="${isFeatured}" data-date="${escapeHTML(completionYear)}" data-title="${escapeHTML(title.toLowerCase())}" data-search="${escapeHTML(searchable)}">
+      <div class="architecture-card-top"><span>${escapeHTML(label)}</span>${isFeatured ? '<b>Featured</b>' : ''}</div>
+      <p class="architecture-card-date"><span>Completed ${escapeHTML(completionYear)}</span></p>
+      <h3><a href="${escapeHTML(project.detail_url)}">${escapeHTML(title)}</a></h3><p class="architecture-card-summary">${escapeHTML(project.summary)}</p>
+      <div class="tag-row architecture-tech-tags">${technologies.slice(0, 5).map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div>
+      <div class="tag-row architecture-capability-tags">${capabilities.slice(0, 2).map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div>
+      <a class="text-link" href="${escapeHTML(project.detail_url)}" aria-label="View case study: ${escapeHTML(title)}">View Case Study →</a>
     </article>`;
   };
 
@@ -174,6 +185,8 @@
         projects = (Array.isArray(catalog.projects) ? catalog.projects : []).filter(project => project.status === 'published');
         categoryLabels = Object.fromEntries((catalog.categories || []).map(category => [category.slug, category.label]));
         projectPeriods = catalog.project_periods || {};
+        featuredIds = catalog.featured_projects || [];
+        technologyAliases = catalog.technology_aliases || {};
         return projects;
       })
       .catch(error => {
@@ -199,13 +212,13 @@
     const category = categorySelect.value;
     const technology = technologySelect.value;
     const matches = projects.filter(project => {
-      const technologies = (project.technologies || []).map(value => String(value).toLowerCase());
+      const technologies = canonicalTechnologies(project.technologies || []).map(value => String(value).toLowerCase());
       const searchable = [project.title, project.summary, ...(project.technologies || []), ...(project.capabilities || []), ...(project.industries || [])].join(' ').toLowerCase();
       return (category === 'all' || project.category === category) && (technology === 'all' || technologies.includes(technology)) && (!query || searchable.includes(query));
     });
     matches.sort((a, b) => {
       if (sortSelect.value === 'title') return String(a.title).localeCompare(String(b.title));
-      if (sortSelect.value === 'featured') return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || projectChronology(b) - projectChronology(a);
+      if (sortSelect.value === 'featured') return Number(featuredIds.includes(b.id)) - Number(featuredIds.includes(a.id)) || projectChronology(b) - projectChronology(a);
       return projectChronology(b) - projectChronology(a) || String(a.title).localeCompare(String(b.title));
     });
     const visible = matches.slice(0, visibleLimit);

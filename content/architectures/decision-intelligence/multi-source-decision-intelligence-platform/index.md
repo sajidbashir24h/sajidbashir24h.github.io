@@ -82,6 +82,14 @@ Scheduled aggregation and cache refresh improved dashboard consistency. Ad-hoc r
 
 An alert included metric, segment, expected range, observed value, time window, and owner. Detection without investigation context creates noise rather than intelligence.
 
+## Regionalization and production hardening
+
+The production repository variant adds locale, currency, timezone, organization-region, subscription, and report-template concerns. Locale-aware formatting remained presentation metadata; stored analytical values kept a stable base representation. Timezone-aware aggregation attached the business boundary used for each daily bucket so later readers could distinguish local-day facts from UTC events.
+
+Gateway routing and regional connectors sat behind adapters. Organization provisioning selected supported locale, currency, timezone, and gateway configuration. Cache keys included those dimensions where output actually changed. Regional and tenant scopes travelled with ingestion, aggregates, exports, and search indexes rather than being inferred only at the dashboard.
+
+The repository notes assert particular residency, retention, legal-compliance, sharding, and gateway-failover behavior without independent verification. They are treated as design material, not completed guarantees. The verified improvement is stronger separation of raw values from localized display and explicit timezone/region context in analytics processing.
+
 ## Trade-offs and evidence boundaries
 
 - freshness was chosen per metric rather than promising “real time” everywhere;

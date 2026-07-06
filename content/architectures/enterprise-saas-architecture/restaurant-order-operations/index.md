@@ -68,6 +68,14 @@ Role separation reflected the physical operation: cashier, pizza maker/preparati
 | Conflicting promotions | Explicit stacking/exclusion policy | Apply discounts sequentially and accept unpredictable totals |
 | Real-time channel failure | Persist state first; reconnect clients and replay current tickets | Treat Pusher as the source of truth, risking lost visibility |
 
+## 2026 dine-in customization evidence
+
+A later restaurant POS customization reinforces the physical-service workflow with tables, reservations, seating, kitchen tickets, preparation queues, bills, taxes, discounts, multi-tender payments, till reconciliation, and delay alerts. Waiter, cashier, kitchen, and manager views exposed only the controls required at each station. Order modifications, voids, refunds, discounts, and till actions retained actor and reason.
+
+The kitchen display treated tickets as durable projections of order items. Priority and delay rules could reorder visibility but did not rewrite original placement time. Table state cached for fast floor views and refreshed from durable order/payment transitions. Hourly item summaries and periodic peak views were operational projections rather than the source of sales truth.
+
+The source includes example preparation thresholds, batching intervals, impact statements, and unspecified payment/accounting hooks. These remain configurable examples or omitted claims. The evidence improves this existing restaurant operations case rather than presenting a second version of the same order-to-kitchen architecture.
+
 ## Why the architecture held together
 
 MySQL provided the durable order and item model. Application services handled pricing and lifecycle transitions. Real-time events accelerated kitchen and status displays but did not replace durable state. Maps and payment services were isolated behind integration boundaries so provider behavior did not spread across restaurant logic.
