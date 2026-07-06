@@ -337,13 +337,14 @@
     const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
     const arrow = external ? '↗' : '→';
     const featured = insight.featured || insight.showHomePage;
+    const period = insight.project_period || String(insight.date || '').slice(0, 4);
     return `<article class="insight-card ${external ? 'insight-card-external' : 'insight-card-local'}" data-insight-card data-publication="${escapeHTML(insight.category)}" data-featured="${Boolean(featured)}" data-date="${escapeHTML(insight.date)}">
-      <div class="insight-card-meta"><span class="insight-source">${escapeHTML(insight.source)}${featured ? ' · Featured' : ''}</span><time datetime="${escapeHTML(insight.date)}">${escapeHTML(formatDate(insight.date))}</time></div>
+      <div class="insight-card-meta">${insight.source === 'Local' ? '' : `<span class="insight-source">${escapeHTML(insight.source)}</span>`}${featured ? '<b class="insight-featured">Featured</b>' : ''}<time datetime="${escapeHTML(insight.date)}">${escapeHTML(period)}</time></div>
       <p class="insight-publication">${escapeHTML(insight.category)}</p>
       <h3><a href="${escapeHTML(insight.read_more_url)}"${target}>${escapeHTML(insight.title)}</a></h3>
       <p>${escapeHTML(insight.summary)}</p>
       <div class="tag-row">${tags.slice(0, 4).map(tag => `<span>${escapeHTML(tag)}</span>`).join('')}</div>
-      <a class="text-link" href="${escapeHTML(insight.read_more_url)}"${target} aria-label="Read ${escapeHTML(insight.title)}${external ? ` on ${escapeHTML(insight.source)}` : ''}">Read article ${arrow}</a>
+      <a class="text-link" href="${escapeHTML(insight.read_more_url)}"${target} aria-label="Read insight: ${escapeHTML(insight.title)}${external ? ` on ${escapeHTML(insight.source)}` : ''}">Read Insight ${arrow}</a>
     </article>`;
   };
 

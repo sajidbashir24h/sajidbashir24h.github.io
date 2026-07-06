@@ -1,170 +1,306 @@
 [
   {
-    "title": "Engineering Trustworthy Ratings and Reputation Systems", "date": "2026-07-05",
-    "tags": ["Reputation Systems", "Ratings", "Review Moderation", "Trust and Safety", "Search Ranking", "Fraud Detection"],
-    "source": "Local", "featured": true, "showHomePage": false, "category": "Trust & Decision Systems",
+    "title": "Engineering Trustworthy Ratings and Reputation Systems",
+    "date": "2026-07-05",
+    "tags": [
+      "Reputation Systems",
+      "Ratings",
+      "Review Moderation",
+      "Trust and Safety",
+      "Search Ranking",
+      "Fraud Detection"
+    ],
+    "source": "Local",
+    "featured": true,
+    "showHomePage": true,
+    "category": "Trust, Product & Visualization",
     "summary": "Review evidence, moderation, confidence-aware aggregation, helpfulness, fraud controls, owner responses, search feedback loops, appeals, and operational metrics.",
-    "read_more_url": "/insights/articles/trustworthy-ratings-reputation-systems/"
+    "read_more_url": "/insights/articles/trustworthy-ratings-reputation-systems/",
+    "project_period": "2018–2019"
   },
   {
-    "title": "Designing Trustworthy Marketplace Money Flows", "date": "2026-07-05",
-    "tags": ["Marketplaces", "Payments", "Escrow", "Payouts", "Disputes"], "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Marketplace Engineering", "summary": "A practical architecture guide to held funds, service evidence, connected payouts, disputes, refunds, idempotency, and reconciliation.",
-    "read_more_url": "/insights/articles/trustworthy-marketplace-money/"
+    "title": "Designing Trustworthy Marketplace Money Flows",
+    "date": "2026-07-05",
+    "tags": [
+      "Marketplaces",
+      "Payments",
+      "Escrow",
+      "Payouts",
+      "Disputes"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Trust, Product & Visualization",
+    "summary": "A practical architecture guide to held funds, service evidence, connected payouts, disputes, refunds, idempotency, and reconciliation.",
+    "read_more_url": "/insights/articles/trustworthy-marketplace-money/",
+    "project_period": "2020–2024"
   },
   {
-    "title": "Secure Offline-First Mobile Systems for Sensitive Workflows", "date": "2026-07-05",
-    "tags": ["Mobile Security", "Offline First", "Flutter", "Fintech", "Synchronization"], "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Mobile Engineering", "summary": "How cached views, local drafts, trusted-device evidence, authenticated commands, synchronization, and conflict handling fit together.",
-    "read_more_url": "/insights/articles/secure-offline-first-mobile-systems/"
+    "title": "Secure Offline-First Mobile Systems for Sensitive Workflows",
+    "date": "2026-07-05",
+    "tags": [
+      "Mobile Security",
+      "Offline First",
+      "Flutter",
+      "Fintech",
+      "Synchronization"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Software & Systems Architecture",
+    "summary": "How cached views, local drafts, trusted-device evidence, authenticated commands, synchronization, and conflict handling fit together.",
+    "read_more_url": "/insights/articles/secure-offline-first-mobile-systems/",
+    "project_period": "2021–2025"
   },
   {
-    "title": "Engineering a Verifiable Digital Publishing Supply Chain", "date": "2026-07-05",
-    "tags": ["Digital Publishing", "EPUB", "Content Architecture", "Accessibility", "Rights Management"], "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Content Engineering", "summary": "Canonical manuscripts, semantic content, editorial versions, asynchronous conversion, EPUB validation, accessibility, rights, and provenance.",
-    "read_more_url": "/insights/articles/publishing-content-supply-chains/"
+    "title": "Engineering a Verifiable Digital Publishing Supply Chain",
+    "date": "2026-07-05",
+    "tags": [
+      "Digital Publishing",
+      "EPUB",
+      "Content Architecture",
+      "Accessibility",
+      "Rights Management"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Software & Systems Architecture",
+    "summary": "Canonical manuscripts, semantic content, editorial versions, asynchronous conversion, EPUB validation, accessibility, rights, and provenance.",
+    "read_more_url": "/insights/articles/publishing-content-supply-chains/",
+    "project_period": "2019–2026"
   },
   {
-    "title": "Event-Driven Integration Inside Modular Enterprise Platforms", "date": "2026-07-05",
-    "tags": ["Event-Driven Architecture", "Modular Monolith", "Enterprise Software", "Outbox Pattern"], "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Software Architecture", "summary": "How enterprise modules integrate through ownership boundaries, domain events, outboxes, idempotent consumers, and reconciliation.",
-    "read_more_url": "/insights/articles/event-driven-modular-enterprise-platforms/"
+    "title": "Event-Driven Integration Inside Modular Enterprise Platforms",
+    "date": "2026-07-05",
+    "tags": [
+      "Event-Driven Architecture",
+      "Modular Monolith",
+      "Enterprise Software",
+      "Outbox Pattern"
+    ],
+    "source": "Local",
+    "featured": true,
+    "showHomePage": true,
+    "category": "Software & Systems Architecture",
+    "summary": "How enterprise modules integrate through ownership boundaries, domain events, outboxes, idempotent consumers, and reconciliation.",
+    "read_more_url": "/insights/articles/event-driven-modular-enterprise-platforms/",
+    "project_period": "2019–2025"
   },
   {
-    "title": "Evidence-Based Attribution for Affiliate and Referral Systems", "date": "2026-07-05",
-    "tags": ["Attribution", "Affiliate Systems", "Analytics", "Recommendations", "Privacy"], "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Data & Decision Intelligence", "summary": "Impression and click identity, provider-confirmed conversions, attribution models, bot filtering, commission evidence, and reconciliation.",
-    "read_more_url": "/insights/articles/evidence-based-digital-attribution/"
+    "title": "Evidence-Based Attribution for Affiliate and Referral Systems",
+    "date": "2026-07-05",
+    "tags": [
+      "Attribution",
+      "Affiliate Systems",
+      "Analytics",
+      "Recommendations",
+      "Privacy"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Software & Systems Architecture",
+    "summary": "Impression and click identity, provider-confirmed conversions, attribution models, bot filtering, commission evidence, and reconciliation.",
+    "read_more_url": "/insights/articles/evidence-based-digital-attribution/",
+    "project_period": "2019–2026"
   },
   {
     "title": "Explainable Rule Engines for High-Consequence Operations",
     "date": "2026-07-05",
-    "tags": ["Rules Engines", "Software Architecture", "Auditability", "Workflow Automation"],
-    "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Business Systems Engineering",
+    "tags": [
+      "Rules Engines",
+      "Software Architecture",
+      "Auditability",
+      "Workflow Automation"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Software & Systems Architecture",
     "summary": "How versioned policies, normalized facts, decision traces, simulation, and review boundaries make automated decisions reproducible.",
-    "read_more_url": "/insights/articles/explainable-rule-engines/"
+    "read_more_url": "/insights/articles/explainable-rule-engines/",
+    "project_period": "2020–2026"
   },
   {
     "title": "Event Time, Arrival Time, and the Systems Between Them",
     "date": "2026-07-05",
-    "tags": ["Event-Driven Architecture", "Streaming Data", "IoT", "Realtime Systems"],
-    "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Data & Infrastructure",
+    "tags": [
+      "Event-Driven Architecture",
+      "Streaming Data",
+      "IoT",
+      "Realtime Systems"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Software & Systems Architecture",
     "summary": "A practical treatment of ordering, lateness, deduplication, freshness, and reconciliation across streaming and IoT systems.",
-    "read_more_url": "/insights/articles/event-time-systems/"
+    "read_more_url": "/insights/articles/event-time-systems/",
+    "project_period": "2018–2026"
   },
   {
     "title": "State Machines for Multi-Party Digital Transactions",
     "date": "2026-07-05",
-    "tags": ["State Machines", "Distributed Systems", "Ecommerce", "Payments"],
-    "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Software Architecture",
+    "tags": [
+      "State Machines",
+      "Distributed Systems",
+      "Ecommerce",
+      "Payments"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Software & Systems Architecture",
     "summary": "Why explicit commands, states, external evidence, and reversals make commerce and booking workflows recoverable.",
-    "read_more_url": "/insights/articles/transaction-state-machines/"
+    "read_more_url": "/insights/articles/transaction-state-machines/",
+    "project_period": "2020–2026"
   },
   {
     "title": "Trust Architecture for Platforms Built Around People",
     "date": "2026-07-05",
-    "tags": ["Trust and Safety", "Privacy", "Moderation", "Human-Centered Design"],
-    "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Responsible Technology",
+    "tags": [
+      "Trust and Safety",
+      "Privacy",
+      "Moderation",
+      "Human-Centered Design"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Trust, Product & Visualization",
     "summary": "A systems perspective on privacy, matching, consent, moderation, appeals, and accountable administration.",
-    "read_more_url": "/insights/articles/trust-architecture-human-platforms/"
+    "read_more_url": "/insights/articles/trust-architecture-human-platforms/",
+    "project_period": "2019–2026"
   },
   {
     "title": "Product Intelligence Without Manipulative Design",
     "date": "2026-07-05",
-    "tags": ["Product Intelligence", "Responsible AI", "Gamification", "Personalization"],
-    "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Responsible Technology",
+    "tags": [
+      "Product Intelligence",
+      "Responsible AI",
+      "Gamification",
+      "Personalization"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Trust, Product & Visualization",
     "summary": "How recommendations, rewards, adaptive experiences, and analytics can support agency instead of compulsion.",
-    "read_more_url": "/insights/articles/humane-product-intelligence/"
+    "read_more_url": "/insights/articles/humane-product-intelligence/",
+    "project_period": "2018–2024"
   },
   {
     "title": "Developer Experience Is Production Infrastructure",
     "date": "2026-07-05",
-    "tags": ["Developer Experience", "API Design", "OpenAPI", "Webhooks"],
-    "source": "Local", "featured": true, "showHomePage": false,
-    "category": "Platform Engineering",
+    "tags": [
+      "Developer Experience",
+      "API Design",
+      "OpenAPI",
+      "Webhooks"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Cloud & Platform Engineering",
     "summary": "Why contracts, credentials, examples, webhook tools, traces, and support evidence determine integration reliability.",
-    "read_more_url": "/insights/articles/developer-experience-infrastructure/"
+    "read_more_url": "/insights/articles/developer-experience-infrastructure/",
+    "project_period": "2019–2024"
   },
   {
     "title": "Designing Cost-Aware Multi-Model AI SaaS Platforms",
     "date": "2026-07-04",
-    "tags": ["Generative AI", "SaaS Architecture", "LLM Routing", "Usage Metering", "FinOps", "System Design"],
+    "tags": [
+      "Generative AI",
+      "SaaS Architecture",
+      "LLM Routing",
+      "Usage Metering",
+      "FinOps",
+      "System Design"
+    ],
     "source": "Local",
     "featured": true,
-    "showHomePage": false,
-    "category": "AI & Software Architecture",
+    "showHomePage": true,
+    "category": "AI & Agentic Systems",
     "summary": "A production guide to AI model routing, unit economics, prompt caching, usage ledgers, evaluation, idempotency, observability, and SaaS billing.",
-    "read_more_url": "/insights/articles/cost-aware-multi-model-ai-saas/"
+    "read_more_url": "/insights/articles/cost-aware-multi-model-ai-saas/",
+    "project_period": "2022–2026"
   },
   {
     "title": "Evidence Before Automation",
     "date": "2026-06-29",
-    "tags": ["Applied AI", "Engineering Practice", "Evaluation", "Automation"],
+    "tags": [
+      "Applied AI",
+      "Engineering Practice",
+      "Evaluation",
+      "Automation"
+    ],
     "source": "Local",
-    "featured": true,
+    "featured": false,
     "showHomePage": false,
-    "category": "AI & Software Architecture",
+    "category": "AI & Agentic Systems",
     "summary": "Why reliable AI and data systems need explicit evidence, review boundaries, and failure signals before scale.",
-    "read_more_url": "/insights/articles/evidence-before-automation/"
+    "read_more_url": "/insights/articles/evidence-before-automation/",
+    "project_period": "2020–2026"
   },
   {
     "title": "Agentic Applications With Amazon Bedrock: A Practical Workshop for Structured AI Systems",
     "date": "2026-05-05",
     "tags": [
       "AWS",
-      "generative ai",
+      "Generative AI",
       "Machine Learning",
       "Python",
       "Tutorial",
-      "agentic AI"
+      "Agentic AI"
     ],
     "source": "Hashnode",
     "featured": true,
     "showHomePage": true,
-    "category": "Cloud & AWS",
+    "category": "AI & Agentic Systems",
     "summary": "A practical workshop on moving beyond simple prompting to structured agentic applications with Amazon Bedrock, including orchestration, tool use, and dependable system design.",
-    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/agentic-applications-amazon-bedrock-workshop"
+    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/agentic-applications-amazon-bedrock-workshop",
+    "project_period": "2026"
   },
   {
     "title": "Building With Amazon Bedrock: A Foundational Workshop for Developers and Learners",
     "date": "2026-05-05",
     "tags": [
       "AWS",
-      "generative ai",
+      "Generative AI",
       "Machine Learning",
       "Python",
       "Tutorial",
       "Amazon Bedrock"
     ],
     "source": "Hashnode",
-    "featured": true,
-    "showHomePage": true,
-    "category": "Cloud & AWS",
+    "featured": false,
+    "showHomePage": false,
+    "category": "AI & Agentic Systems",
     "summary": "A foundational guide to building generative AI applications with Amazon Bedrock without managing model infrastructure, designed for developers and technical learners.",
-    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/building-with-amazon-bedrock-foundational-workshop"
+    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/building-with-amazon-bedrock-foundational-workshop",
+    "project_period": "2026"
   },
   {
     "title": "Building a Scalable AWS Web Application: A Step-by-Step Architecture Runbook",
     "date": "2026-04-25",
     "tags": [
       "AWS",
-      "Cloud",
-      "cloud architecture",
-      "Devops",
-      "infrastructure",
+      "Cloud Computing",
+      "Cloud Architecture",
+      "DevOps",
+      "Cloud Infrastructure",
       "Tutorial"
     ],
     "source": "Hashnode",
     "featured": true,
     "showHomePage": true,
-    "category": "Cloud & AWS",
+    "category": "Cloud & Platform Engineering",
     "summary": "A step-by-step AWS architecture runbook for moving from manual cloud setup to a documented, repeatable, and scalable web application deployment.",
-    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/aws-scalable-web-app-runbook"
+    "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/aws-scalable-web-app-runbook",
+    "project_period": "2026"
   },
   {
     "title": "Data Gravity in Laravel: Scaling an LMS with PostgreSQL Advanced Patterns",
@@ -172,165 +308,196 @@
     "tags": [
       "PostgreSQL",
       "Laravel",
-      "Postgresql-performance",
+      "PostgreSQL Performance",
       "SQL",
-      "backend",
+      "Backend Engineering",
       "Performance Tuning"
     ],
     "source": "Hashnode",
-    "category": "Advanced Databases",
+    "category": "Data & Database Engineering",
     "summary": "An engineering analysis of scaling a Laravel LMS with advanced PostgreSQL patterns, addressing data growth, backend performance, and the transition from prototype to production.",
-    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/data-gravity-in-laravel-scaling-an-lms-with-postgresql-advanced-patterns"
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/data-gravity-in-laravel-scaling-an-lms-with-postgresql-advanced-patterns",
+    "featured": true,
+    "showHomePage": true,
+    "project_period": "2026"
   },
   {
     "title": "Investigating the Academic Impact of AI Tools: Insights from a Survey-Based Study at TU Wien",
     "date": "2025-09-18",
     "tags": [
-      "#AI #ArtificialIntelligence #Education…"
+      "Artificial Intelligence",
+      "Education Research",
+      "Survey Analysis"
     ],
     "source": "Hashnode",
-    "category": "Data Science",
+    "category": "Trust, Product & Visualization",
     "summary": "Introduction As the academic landscape evolves, Artificial Intelligence (AI) tools have increasingly become embedded in students' learning routines. From writing assistants like Grammarly to generative models like…",
-    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/investigating-the-academic-impact-of-ai-tools-insights-from-a-survey-based-study-at-tu-wien"
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/investigating-the-academic-impact-of-ai-tools-insights-from-a-survey-based-study-at-tu-wien",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Color Theory and Perception in Visualization: Designing with Light, Meaning, and Accessibility",
     "date": "2025-07-31",
     "tags": [
-      "information-design",
-      "data visualization",
-      "colortheory",
-      "ux design",
+      "Information Design",
+      "Data Visualization",
+      "Color Theory",
+      "UX Design",
       "Accessibility"
     ],
     "source": "Hashnode",
-    "category": "Data Science",
+    "category": "Trust, Product & Visualization",
     "summary": "Summary In the final article of the Cognitive Design for Visualization series, we explore the science of how people perceive color and how color should be used in data visualizations. We explain the physiology of color…",
-    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/color-theory-and-perception-in-visualization-designing-with-light-meaning-and-accessibility"
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/color-theory-and-perception-in-visualization-designing-with-light-meaning-and-accessibility",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Visual Channels and Encoding Accuracy: Designing with the Brain's Perception in Mind",
     "date": "2025-07-24",
     "tags": [
-      "chart-design",
-      "data visualization",
+      "Chart Design",
+      "Data Visualization",
       "Cognitive Science",
-      "ux design",
+      "UX Design",
       "perception"
     ],
     "source": "Hashnode",
-    "category": "Data Science",
+    "category": "Trust, Product & Visualization",
     "summary": "Summary In this fourth article of the Cognitive Design for Visualization series, we explore how different visual encoding channels—such as position, length, angle, area, and color—affect the accuracy and…",
-    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-channels-and-encoding-accuracy-designing-with-the-brains-perception-in-mind"
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-channels-and-encoding-accuracy-designing-with-the-brains-perception-in-mind",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Visual Grouping and the Gestalt Principles of Perception",
     "date": "2025-07-17",
     "tags": [
-      "gestalt-principles",
-      "data visualization",
-      "ux design",
-      "Cognitive Science",
-      "Data Visualization, Data Storytelling, Student…"
+      "Gestalt Principles",
+      "Data Visualization",
+      "UX Design",
+      "Cognitive Science"
     ],
     "source": "Hashnode",
-    "category": "Data Science",
+    "category": "Trust, Product & Visualization",
     "summary": "Summary In this third article of the Cognitive Design for Visualization series, we explore how the human brain organizes visual stimuli into meaningful structures using Gestalt principles. You will learn how proximity,…",
-    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-grouping-and-the-gestalt-principles-of-perception"
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-grouping-and-the-gestalt-principles-of-perception",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Visual Attention and the Limits of the Eye: Designing for Focus in Data Visualization",
     "date": "2025-07-10",
     "tags": [
-      "data visualization",
-      "ux design",
+      "Data Visualization",
+      "UX Design",
       "Cognitive Science",
-      "attention-mechanism",
-      "Data Visualization, Data Storytelling, Student…"
+      "Visual Attention"
     ],
     "source": "Hashnode",
-    "category": "Data Science",
+    "category": "Trust, Product & Visualization",
     "summary": "Summary This second article in the Cognitive Design for Visualization series explores how human attention operates in visual environments. You will learn about the physiology of eye movements, the science of visual…",
-    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-attention-and-the-limits-of-the-eye-designing-for-focus-in-data-visualization"
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/visual-attention-and-the-limits-of-the-eye-designing-for-focus-in-data-visualization",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "How Our Brain Sees Data: The Science of Visual Perception",
     "date": "2025-07-03",
     "tags": [
-      "human-perception",
-      "data visualization",
+      "Human Perception",
+      "Data Visualization",
       "Cognitive Science",
-      "ux design",
-      "Data Visualization, Data Storytelling, Student…",
-      "visualization"
+      "UX Design"
     ],
     "source": "Hashnode",
-    "category": "Data Science",
+    "category": "Trust, Product & Visualization",
     "summary": "Summary This article introduces the foundational concepts of how the human brain processes visual information and how those processes directly influence the design and interpretation of data visualizations. You will…",
-    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/how-our-brain-sees-data-the-science-of-visual-perception"
+    "read_more_url": "https://ds-sajidbashir24h.hashnode.dev/how-our-brain-sees-data-the-science-of-visual-perception",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Distributed Query Processing – Making Queries Work Across Systems",
     "date": "2025-06-20",
     "tags": [
       "Distributed Database",
-      "query-optimization",
-      "data-engineering",
-      "Backend Development",
+      "Query Optimization",
+      "Data Engineering",
+      "Backend Engineering",
       "System Design"
     ],
     "source": "Hashnode",
-    "category": "Advanced Databases",
+    "category": "Data & Database Engineering",
     "summary": "This is Part 4 of the \"Distributed DBs: A Clear Guide\" series. In this article, we take a comprehensive look at how distributed databases process queries. We’ll walk through every stage of the process, explain…",
-    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/distributed-query-processing-making-queries-work-across-systems"
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/distributed-query-processing-making-queries-work-across-systems",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Distributed Transaction Management – Keeping Data Consistent Across the System",
     "date": "2025-06-17",
     "tags": [
-      "distributed system",
+      "Distributed Systems",
       "Distributed Database",
-      "transactions",
+      "Transactions",
       "Databases",
-      "data-consistency",
+      "Data Consistency",
       "System Design"
     ],
     "source": "Hashnode",
-    "category": "Advanced Databases",
+    "category": "Data & Database Engineering",
     "summary": "This is Part 3 of the \"Distributed DBs: A Clear Guide\" series. In this article, we break down how distributed systems manage transactions across multiple nodes while ensuring accuracy, atomicity, and consistency — even…",
-    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/distributed-transaction-management-keeping-data-consistent-across-the-system"
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/distributed-transaction-management-keeping-data-consistent-across-the-system",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "The Only Guide You'll Ever Need to Understand Neural Networks: Architectures, Learning Paradigms, and Real-World Use Cases",
     "date": "2025-06-15",
     "tags": [
-      "MLArchitecture",
-      "MLTutorials",
-      "neural networks",
+      "ML Architecture",
+      "Machine Learning Tutorials",
+      "Neural Networks",
       "Machine Learning",
       "Deep Learning",
-      "AI"
+      "Artificial Intelligence"
     ],
     "source": "Hashnode",
-    "category": "Machine Learning",
+    "category": "AI & Agentic Systems",
     "summary": "Summary This article provides a structured, all-in-one introduction to neural networks, guiding you through every major type by architecture (like CNNs, RNNs, Transformers), by task (classification, generation,…",
-    "read_more_url": "https://ml-sajidbashir24h.hashnode.dev/the-only-guide-youll-ever-need-to-understand-neural-networks-architectures-learning-paradigms-and-real-world-use-cases"
+    "read_more_url": "https://ml-sajidbashir24h.hashnode.dev/the-only-guide-youll-ever-need-to-understand-neural-networks-architectures-learning-paradigms-and-real-world-use-cases",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Fragmentation, Allocation, and Replication – Making Distributed Data Work",
     "date": "2025-06-14",
     "tags": [
       "Distributed Database",
-      "database design",
-      "data-engineering",
-      "Backend Development",
+      "Database Design",
+      "Data Engineering",
+      "Backend Engineering",
       "System Architecture",
-      "fragmentation"
+      "Data Fragmentation"
     ],
     "source": "Hashnode",
-    "category": "Advanced Databases",
+    "category": "Data & Database Engineering",
     "summary": "This is Part 2 of the \"Distributed DBs: A Clear Guide\" series. In this article, we’ll explore the core techniques that make distributed databases flexible, scalable, and efficient: Fragmentation, Allocation, and…",
-    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/fragmentation-allocation-and-replication-making-distributed-data-work"
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/fragmentation-allocation-and-replication-making-distributed-data-work",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "A Practical Guide to Essential Python Libraries for Modern Applications",
@@ -339,14 +506,17 @@
       "Machine Learning",
       "Data Science",
       "Python",
-      "python beginner",
-      "devtools",
-      "data visualization"
+      "Python Fundamentals",
+      "Developer Tools",
+      "Data Visualization"
     ],
     "source": "Hashnode",
-    "category": "Machine Learning",
+    "category": "AI & Agentic Systems",
     "summary": "In this article, we explore the most widely used Python libraries across fields like data analysis, machine learning, natural language processing, automation, web development, and GUI applications. Each library is…",
-    "read_more_url": "https://ml-sajidbashir24h.hashnode.dev/a-practical-guide-to-essential-python-libraries-for-modern-applications"
+    "read_more_url": "https://ml-sajidbashir24h.hashnode.dev/a-practical-guide-to-essential-python-libraries-for-modern-applications",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   },
   {
     "title": "Understanding Distributed Database Concepts – A Beginner-Friendly Guide",
@@ -354,14 +524,17 @@
     "tags": [
       "Distributed Database",
       "Databases",
-      "data-engineering",
-      "Backend Development",
+      "Data Engineering",
+      "Backend Engineering",
       "System Design",
       "DBMS"
     ],
     "source": "Hashnode",
-    "category": "Advanced Databases",
+    "category": "Data & Database Engineering",
     "summary": "This is the first article in a four-part series designed to make Distributed Database Systems easy to understand for everyone, even if you're new to the world of databases. In this part, we’ll cover what distributed…",
-    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/understanding-distributed-database-concepts-a-beginner-friendly-guide"
+    "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/understanding-distributed-database-concepts-a-beginner-friendly-guide",
+    "featured": false,
+    "showHomePage": false,
+    "project_period": "2025"
   }
 ]

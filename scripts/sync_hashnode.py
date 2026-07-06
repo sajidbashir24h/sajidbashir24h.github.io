@@ -122,11 +122,10 @@ def main() -> int:
             print(f"Hashnode sync warning ({category}): {error}", file=sys.stderr)
 
     if failed:
-        entries.extend(
-            entry
-            for entry in previous
-            if entry.get("source") == "Hashnode" and entry.get("category") in failed
-        )
+        # Normalized public categories intentionally differ from feed labels. Retain
+        # the prior external catalogue and let URL de-duplication replace entries
+        # from feeds that did succeed.
+        entries.extend(entry for entry in previous if entry.get("source") == "Hashnode")
     if not entries:
         print("Hashnode sync retained the existing catalogue: no feeds were available.", file=sys.stderr)
         return 0
@@ -141,6 +140,9 @@ def main() -> int:
     ordered = sorted(unique.values(), key=lambda entry: str(entry["date"]), reverse=True)
     validate_entries(ordered)
     OUTPUT.write_text(json.dumps(ordered, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    from normalize_insights_catalog import main as normalize_catalog
+
+    normalize_catalog()
     print(f"Saved {len(ordered)} insights to {OUTPUT.relative_to(ROOT)}.")
     return 0
 

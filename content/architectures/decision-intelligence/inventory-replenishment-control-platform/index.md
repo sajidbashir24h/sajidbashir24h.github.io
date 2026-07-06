@@ -16,12 +16,6 @@ evidence: "2026"
 visual_case: true
 ---
 
-+358401984008
-ginaibagracovsaaia
-thesis coordinator
-
-Zinaida Grabovskaia
-
 > **Confidentiality notice:** Organization, products, suppliers, warehouses, stock quantities, costs, thresholds, transactions, and production forecasts are excluded. Exhibit values are synthetic.
 
 ## System objective
