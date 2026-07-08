@@ -1,0 +1,292 @@
+<section class="ic-bridge" aria-labelledby="ic-bridge-title">
+  <style>
+    .ic-bridge {
+      --void: #070816;
+      --panel: rgba(12, 14, 34, .88);
+      --cyan: #4df3ff;
+      --pink: #ff4fd8;
+      --violet: #9b6cff;
+      --amber: #ffd166;
+      --lime: #8cff9d;
+      position: relative;
+      margin: 2rem 0 2.5rem;
+      padding: clamp(1rem, 2.6vw, 1.6rem);
+      border: 1px solid rgba(77, 243, 255, .3);
+      border-radius: 30px;
+      color: #f7fbff;
+      background:
+        radial-gradient(circle at 13% 18%, rgba(77, 243, 255, .26), transparent 27%),
+        radial-gradient(circle at 84% 12%, rgba(255, 79, 216, .2), transparent 25%),
+        linear-gradient(140deg, #070816, #10112a 50%, #0b1e2b);
+      overflow: hidden;
+      box-shadow: 0 26px 80px rgba(0, 0, 0, .34);
+    }
+
+    .ic-bridge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(77, 243, 255, .07) 1px, transparent 1px),
+        linear-gradient(rgba(255, 79, 216, .055) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+      pointer-events: none;
+    }
+
+    .ic-bridge > * { position: relative; z-index: 1; }
+
+    .ic-bridge__hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+      gap: clamp(1rem, 3vw, 2rem);
+      align-items: center;
+    }
+
+    .ic-bridge__kicker {
+      display: inline-flex;
+      gap: .5rem;
+      align-items: center;
+      margin-bottom: .8rem;
+      padding: .42rem .75rem;
+      border: 1px solid rgba(77, 243, 255, .28);
+      border-radius: 999px;
+      background: rgba(77, 243, 255, .08);
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .ic-bridge h2 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2.1rem, 5.8vw, 5rem);
+      line-height: .92;
+      letter-spacing: -.06em;
+    }
+
+    .ic-bridge__lead {
+      max-width: 68ch;
+      margin: 1rem 0 0;
+      color: rgba(247, 251, 255, .8);
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+    }
+
+    .ic-bridge__stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .ic-stat {
+      min-height: 112px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .055);
+      backdrop-filter: blur(14px);
+    }
+
+    .ic-stat strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(1.45rem, 3vw, 2.35rem);
+      line-height: 1;
+    }
+
+    .ic-stat span {
+      display: block;
+      margin-top: .45rem;
+      color: rgba(247, 251, 255, .72);
+      font-size: .86rem;
+    }
+
+    .ic-bridge__machine {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: .85rem;
+      margin-top: 1.25rem;
+      align-items: stretch;
+    }
+
+    .ic-machine-panel {
+      min-height: 270px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 24px;
+      background: rgba(0, 0, 0, .22);
+    }
+
+    .ic-machine-panel h3 {
+      margin: 0 0 .7rem;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .ic-image-sim {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .28rem;
+      padding: .55rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .ic-pixel {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      box-shadow: 0 0 14px color-mix(in srgb, var(--c1) 55%, transparent);
+    }
+
+    .ic-pipeline {
+      display: grid;
+      gap: .62rem;
+      align-content: center;
+    }
+
+    .ic-stage {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: .7rem;
+      align-items: center;
+      color: rgba(247, 251, 255, .8);
+      font-size: .88rem;
+    }
+
+    .ic-stage b {
+      color: #fff;
+      font-size: .82rem;
+    }
+
+    .ic-rail {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+    }
+
+    .ic-rail span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--amber));
+    }
+
+    .ic-caption-box {
+      min-height: 170px;
+      display: grid;
+      align-content: center;
+      padding: 1rem;
+      border: 1px solid rgba(255, 79, 216, .22);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 79, 216, .12), rgba(77, 243, 255, .08));
+    }
+
+    .ic-caption-box p {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.35;
+    }
+
+    .ic-token-stream {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .8rem;
+    }
+
+    .ic-token-stream span {
+      padding: .35rem .52rem;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      color: rgba(247, 251, 255, .82);
+      background: rgba(0, 0, 0, .22);
+      font-size: .78rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ic-rail span { animation: icFill 1.6s ease both; }
+      .ic-pixel { animation: icPulse 3.4s ease-in-out infinite; }
+      .ic-pixel:nth-child(3n) { animation-delay: .4s; }
+      .ic-token-stream span { animation: icToken 3.2s ease-in-out infinite; }
+      .ic-token-stream span:nth-child(2) { animation-delay: .15s; }
+      .ic-token-stream span:nth-child(3) { animation-delay: .3s; }
+      .ic-token-stream span:nth-child(4) { animation-delay: .45s; }
+    }
+
+    @keyframes icFill {
+      from { width: 0; }
+      to { width: var(--w); }
+    }
+
+    @keyframes icPulse {
+      50% { transform: translateY(-3px); filter: brightness(1.25); }
+    }
+
+    @keyframes icToken {
+      50% { border-color: rgba(77, 243, 255, .42); transform: translateY(-2px); }
+    }
+
+    @media (max-width: 900px) {
+      .ic-bridge__hero,
+      .ic-bridge__machine { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .ic-bridge__stats,
+      .ic-stage { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div class="ic-bridge__hero">
+    <div>
+      <div class="ic-bridge__kicker">Computer vision -> language generation</div>
+      <h2 id="ic-bridge-title">Vision meets vocabulary on a 2GB GPU budget.</h2>
+      <p class="ic-bridge__lead">A TU Wien deep learning project that built a PyTorch encoder-decoder image captioning pipeline, then tested how freezing, depth, dimensionality, dropout, and learning rate affected caption quality under real compute constraints.</p>
+    </div>
+    <div class="ic-bridge__stats" aria-label="Image captioning proof points">
+      <div class="ic-stat"><strong>60%</strong><span>documented VRAM reduction from encoder freezing</span></div>
+      <div class="ic-stat"><strong>7</strong><span>trained configurations compared across hardware</span></div>
+      <div class="ic-stat"><strong>0.1933</strong><span>BLEU-1 for the selected balanced model</span></div>
+      <div class="ic-stat"><strong>8,091</strong><span>Flickr8k images with 40,455 captions</span></div>
+    </div>
+  </div>
+
+  <div class="ic-bridge__machine" aria-label="Image captioning architecture simulation">
+    <div class="ic-machine-panel">
+      <h3>Image input</h3>
+      <div class="ic-image-sim" aria-hidden="true">
+        <span class="ic-pixel" style="--c1:#4df3ff;--c2:#132a7a"></span><span class="ic-pixel" style="--c1:#ff4fd8;--c2:#42215f"></span><span class="ic-pixel" style="--c1:#ffd166;--c2:#55330c"></span><span class="ic-pixel" style="--c1:#8cff9d;--c2:#16412c"></span><span class="ic-pixel" style="--c1:#9b6cff;--c2:#25114d"></span>
+        <span class="ic-pixel" style="--c1:#132a7a;--c2:#4df3ff"></span><span class="ic-pixel" style="--c1:#42215f;--c2:#ff4fd8"></span><span class="ic-pixel" style="--c1:#55330c;--c2:#ffd166"></span><span class="ic-pixel" style="--c1:#16412c;--c2:#8cff9d"></span><span class="ic-pixel" style="--c1:#25114d;--c2:#9b6cff"></span>
+        <span class="ic-pixel" style="--c1:#4df3ff;--c2:#ff4fd8"></span><span class="ic-pixel" style="--c1:#ffd166;--c2:#4df3ff"></span><span class="ic-pixel" style="--c1:#8cff9d;--c2:#ff4fd8"></span><span class="ic-pixel" style="--c1:#9b6cff;--c2:#ffd166"></span><span class="ic-pixel" style="--c1:#4df3ff;--c2:#8cff9d"></span>
+      </div>
+      <div class="ic-token-stream" aria-label="Image preprocessing">
+        <span>224x224 resize</span><span>ImageNet normalize</span><span>tensor batch</span>
+      </div>
+    </div>
+
+    <div class="ic-machine-panel ic-pipeline">
+      <h3>Neural bridge</h3>
+      <div class="ic-stage"><b>ResNet50</b><div class="ic-rail"><span style="--w:96%"></span></div></div>
+      <div class="ic-stage"><b>Freeze</b><div class="ic-rail"><span style="--w:60%"></span></div></div>
+      <div class="ic-stage"><b>2048 -> 384</b><div class="ic-rail"><span style="--w:72%"></span></div></div>
+      <div class="ic-stage"><b>LSTM x2</b><div class="ic-rail"><span style="--w:80%"></span></div></div>
+      <div class="ic-stage"><b>BLEU eval</b><div class="ic-rail"><span style="--w:64%"></span></div></div>
+    </div>
+
+    <div class="ic-machine-panel">
+      <h3>Caption output</h3>
+      <div class="ic-caption-box">
+        <p>A generated sentence is decoded token by token from visual features.</p>
+      </div>
+      <div class="ic-token-stream" aria-label="Autoregressive caption tokens">
+        <span>&lt;SOS&gt;</span><span>a</span><span>person</span><span>rides</span><span>&lt;EOS&gt;</span>
+      </div>
+    </div>
+  </div>
+</section>

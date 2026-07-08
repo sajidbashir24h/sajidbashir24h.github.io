@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">ForgeMD AWS deployment architecture</title>
+  <desc id="desc">CloudFront serves the React web application from private S3 and routes API calls to API Gateway, Lambda, DynamoDB, Bedrock, Secrets Manager, and a separate PDF export worker.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#07111f"/><stop offset=".55" stop-color="#10233f"/><stop offset="1" stop-color="#1b1230"/></linearGradient>
+    <linearGradient id="a" x1="0" x2="1"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#67e8f9"/></marker>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <g opacity=".13" stroke="#fff"><path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200M0 640h1200M100 0v720M200 0v720M300 0v720M400 0v720M500 0v720M600 0v720M700 0v720M800 0v720M900 0v720M1000 0v720M1100 0v720"/></g>
+  <text x="70" y="72" fill="#fff" font-family="Inter,Arial" font-size="36" font-weight="800">ForgeMD AWS Deployment</text>
+  <text x="70" y="108" fill="#a8bfd2" font-family="Inter,Arial" font-size="18">same-origin app + API, private storage, isolated PDF rendering, bounded AI pagination</text>
+  <g font-family="Inter,Arial" font-size="17" font-weight="700" text-anchor="middle">
+    <g transform="translate(105 235)"><rect width="160" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="80" y="34" fill="#fff">Browser</text><text x="80" y="58" fill="#9fb5c8" font-size="13">extension + app</text></g>
+    <g transform="translate(330 235)" filter="url(#glow)"><rect width="170" height="78" rx="18" fill="#123a5d" stroke="#67e8f9"/><text x="85" y="34" fill="#fff">CloudFront</text><text x="85" y="58" fill="#9ff4ff" font-size="13">HTTPS entrypoint</text></g>
+    <g transform="translate(585 120)"><rect width="175" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="87" y="34" fill="#fff">Private S3</text><text x="87" y="58" fill="#9fb5c8" font-size="13">Vite assets</text></g>
+    <g transform="translate(585 292)"><rect width="175" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="87" y="34" fill="#fff">API Gateway</text><text x="87" y="58" fill="#9fb5c8" font-size="13">HTTP API</text></g>
+    <g transform="translate(835 292)" filter="url(#glow)"><rect width="175" height="78" rx="18" fill="#1d3157" stroke="#a78bfa"/><text x="87" y="34" fill="#fff">API Lambda</text><text x="87" y="58" fill="#ddd6fe" font-size="13">Hono + Effect</text></g>
+    <g transform="translate(845 120)"><rect width="155" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="77" y="34" fill="#fff">DynamoDB</text><text x="77" y="58" fill="#9fb5c8" font-size="13">user partition</text></g>
+    <g transform="translate(1030 120)"><rect width="130" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="65" y="34" fill="#fff">Bedrock</text><text x="65" y="58" fill="#9fb5c8" font-size="13">page plan</text></g>
+    <g transform="translate(835 500)"><rect width="175" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="87" y="34" fill="#fff">PDF Lambda</text><text x="87" y="58" fill="#9fb5c8" font-size="13">Chromium worker</text></g>
+    <g transform="translate(1030 500)"><rect width="130" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="65" y="34" fill="#fff">Private S3</text><text x="65" y="58" fill="#9fb5c8" font-size="13">PDF objects</text></g>
+    <g transform="translate(1040 292)"><rect width="120" height="78" rx="18" fill="#ffffff12" stroke="#ffffff30"/><text x="60" y="34" fill="#fff">Secrets</text><text x="60" y="58" fill="#9fb5c8" font-size="13">WorkOS</text></g>
+  </g>
+  <g fill="none" stroke="#67e8f9" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M265 274h60"/><path d="M500 250l80-82"/><path d="M500 286l80 40"/><path d="M760 331h70"/><path d="M922 292V205"/><path d="M1010 331h25"/><path d="M922 370v124"/><path d="M1010 539h15"/>
+  </g>
+  <text x="333" y="575" fill="#b7c9d8" font-family="Inter,Arial" font-size="16">/api/* forwarded to API Gateway; static routes served from private S3; browser stays same-origin through CloudFront.</text>
+</svg>

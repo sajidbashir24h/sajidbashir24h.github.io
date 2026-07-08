@@ -20,6 +20,40 @@
 })();
 
 (() => {
+  document.querySelectorAll('[data-proof-gallery]').forEach(gallery => {
+    const slides = [...gallery.querySelectorAll('[data-proof-slide]')];
+    const previous = gallery.querySelector('[data-proof-previous]');
+    const next = gallery.querySelector('[data-proof-next]');
+    const current = gallery.querySelector('[data-proof-current]');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let timer;
+    const show = value => {
+      index = (value + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== index; });
+      if (current) current.textContent = String(index + 1);
+    };
+    const stop = () => { clearInterval(timer); timer = undefined; };
+    const start = () => {
+      if (reduceMotion || slides.length < 2 || timer) return;
+      timer = setInterval(() => show(index + 1), 6000);
+    };
+    previous?.addEventListener('click', () => { show(index - 1); stop(); });
+    next?.addEventListener('click', () => { show(index + 1); stop(); });
+    gallery.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(index - 1); stop(); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(index + 1); stop(); }
+    });
+    gallery.addEventListener('mouseenter', stop);
+    gallery.addEventListener('mouseleave', start);
+    gallery.addEventListener('focusin', stop);
+    gallery.addEventListener('focusout', start);
+    show(0);
+    start();
+  });
+})();
+
+(() => {
   const command = document.querySelector('[data-home-command]');
   if (!command) return;
   const focusNodes = [...command.querySelectorAll('[data-home-focus]')];
@@ -123,6 +157,7 @@
   const loader = document.querySelector('[data-project-loader]');
   const loadMore = loader?.querySelector('[data-project-load-more]');
   const loadStatus = loader?.querySelector('[data-project-load-status]');
+  const inlineCatalog = document.querySelector('[data-project-catalog-inline]');
   const pageSize = Math.max(1, Number(filter.dataset.pageSize) || 6);
   const total = Math.max(0, Number(filter.dataset.total) || 0);
   const params = new URLSearchParams(location.search);
@@ -163,7 +198,17 @@
     const completionYear = years?.at(-1) || projectPeriod;
     const title = project.card_title || cardTitle(project.title);
     const isFeatured = featuredIds.includes(project.id);
-    const searchable = [project.title, project.summary, ...technologies, ...capabilities, ...industries].join(' ').toLowerCase();
+    const searchable = [
+      project.title,
+      project.card_title,
+      project.id,
+      project.category,
+      project.detail_url,
+      project.summary,
+      ...technologies,
+      ...capabilities,
+      ...industries
+    ].filter(Boolean).join(' ').toLowerCase();
     return `<article class="architecture-project-card" data-project-card data-category="${escapeHTML(project.category)}" data-technologies="${escapeHTML(technologies.join('|').toLowerCase())}" data-featured="${isFeatured}" data-date="${escapeHTML(completionYear)}" data-title="${escapeHTML(title.toLowerCase())}" data-search="${escapeHTML(searchable)}">
       <div class="architecture-card-top"><span>${escapeHTML(label)}</span>${isFeatured ? '<b>Featured</b>' : ''}</div>
       <p class="architecture-card-date"><span>Completed ${escapeHTML(completionYear)}</span></p>
@@ -174,21 +219,31 @@
     </article>`;
   };
 
+  const hydrateCatalog = catalog => {
+    projects = (Array.isArray(catalog.projects) ? catalog.projects : []).filter(project => project.status === 'published');
+    categoryLabels = Object.fromEntries((catalog.categories || []).map(category => [category.slug, category.label]));
+    projectPeriods = catalog.project_periods || {};
+    featuredIds = catalog.featured_projects || [];
+    technologyAliases = catalog.technology_aliases || {};
+    return projects;
+  };
+
   const loadCatalog = () => {
     if (catalogPromise) return catalogPromise;
+    if (inlineCatalog?.textContent?.trim()) {
+      try {
+        catalogPromise = Promise.resolve(hydrateCatalog(JSON.parse(inlineCatalog.textContent)));
+        return catalogPromise;
+      } catch {
+        catalogPromise = undefined;
+      }
+    }
     grid?.setAttribute('aria-busy', 'true');
     if (loadMore) loadMore.disabled = true;
     if (loadStatus) loadStatus.textContent = 'Loading case-study index…';
     catalogPromise = fetch(filter.dataset.catalogUrl, { headers: { Accept: 'application/json' } })
       .then(response => { if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`); return response.json(); })
-      .then(catalog => {
-        projects = (Array.isArray(catalog.projects) ? catalog.projects : []).filter(project => project.status === 'published');
-        categoryLabels = Object.fromEntries((catalog.categories || []).map(category => [category.slug, category.label]));
-        projectPeriods = catalog.project_periods || {};
-        featuredIds = catalog.featured_projects || [];
-        technologyAliases = catalog.technology_aliases || {};
-        return projects;
-      })
+      .then(hydrateCatalog)
       .catch(error => {
         catalogPromise = undefined;
         if (loadStatus) loadStatus.textContent = 'The catalogue could not be loaded. Please try again.';
@@ -213,7 +268,17 @@
     const technology = technologySelect.value;
     const matches = projects.filter(project => {
       const technologies = canonicalTechnologies(project.technologies || []).map(value => String(value).toLowerCase());
-      const searchable = [project.title, project.summary, ...(project.technologies || []), ...(project.capabilities || []), ...(project.industries || [])].join(' ').toLowerCase();
+      const searchable = [
+        project.title,
+        project.card_title,
+        project.id,
+        project.category,
+        project.detail_url,
+        project.summary,
+        ...(project.technologies || []),
+        ...(project.capabilities || []),
+        ...(project.industries || [])
+      ].filter(Boolean).join(' ').toLowerCase();
       return (category === 'all' || project.category === category) && (technology === 'all' || technologies.includes(technology)) && (!query || searchable.includes(query));
     });
     matches.sort((a, b) => {
@@ -338,13 +403,16 @@
     const arrow = external ? '↗' : '→';
     const featured = insight.featured || insight.showHomePage;
     const period = insight.project_period || String(insight.date || '').slice(0, 4);
+    const githubLink = insight.github_url
+      ? `<a class="text-link insight-source-code" href="${escapeHTML(insight.github_url)}" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>`
+      : '';
     return `<article class="insight-card ${external ? 'insight-card-external' : 'insight-card-local'}" data-insight-card data-publication="${escapeHTML(insight.category)}" data-featured="${Boolean(featured)}" data-date="${escapeHTML(insight.date)}">
       <div class="insight-card-meta">${insight.source === 'Local' ? '' : `<span class="insight-source">${escapeHTML(insight.source)}</span>`}${featured ? '<b class="insight-featured">Featured</b>' : ''}<time datetime="${escapeHTML(insight.date)}">${escapeHTML(period)}</time></div>
       <p class="insight-publication">${escapeHTML(insight.category)}</p>
       <h3><a href="${escapeHTML(insight.read_more_url)}"${target}>${escapeHTML(insight.title)}</a></h3>
       <p>${escapeHTML(insight.summary)}</p>
       <div class="tag-row">${tags.slice(0, 4).map(tag => `<span>${escapeHTML(tag)}</span>`).join('')}</div>
-      <a class="text-link" href="${escapeHTML(insight.read_more_url)}"${target} aria-label="Read insight: ${escapeHTML(insight.title)}${external ? ` on ${escapeHTML(insight.source)}` : ''}">Read Insight ${arrow}</a>
+      <a class="text-link" href="${escapeHTML(insight.read_more_url)}"${target} aria-label="Read insight: ${escapeHTML(insight.title)}${external ? ` on ${escapeHTML(insight.source)}` : ''}">Read Insight ${arrow}</a>${githubLink}
     </article>`;
   };
 

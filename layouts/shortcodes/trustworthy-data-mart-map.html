@@ -1,0 +1,89 @@
+<section class="tdm-map" aria-labelledby="tdm-map-title">
+  <style>
+    .tdm-map {
+      margin: 2rem 0;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border: 1px solid rgba(85,231,255,.28);
+      border-radius: 28px;
+      color: #f7fbff;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(85,231,255,.18), transparent 28%),
+        linear-gradient(145deg, #07131f, #0b1e1c 55%, #1b2010);
+    }
+
+    .tdm-map h2 { margin: 0 0 .45rem; color: #fff; font-size: clamp(1.55rem, 3vw, 2.35rem); }
+    .tdm-map p { color: rgba(247,251,255,.76); }
+
+    .tdm-map__grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(160px, 1fr));
+      gap: .75rem;
+      margin-top: 1rem;
+      overflow-x: auto;
+      padding-bottom: .25rem;
+    }
+
+    .tdm-step {
+      min-width: 160px;
+      padding: .9rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-top: 4px solid var(--accent);
+      border-radius: 20px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .tdm-step strong {
+      display: block;
+      color: var(--accent);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .tdm-step span {
+      display: block;
+      margin-top: .45rem;
+      color: rgba(247,251,255,.76);
+      font-size: .88rem;
+    }
+
+    .tdm-checks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+
+    .tdm-check {
+      padding: .9rem;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      background: rgba(0,0,0,.18);
+    }
+
+    .tdm-check b { display: block; color: #7cff9b; }
+    .tdm-check span { color: rgba(247,251,255,.74); font-size: .9rem; }
+
+    @media (max-width: 900px) {
+      .tdm-map__grid { grid-template-columns: repeat(5, 190px); }
+      .tdm-checks { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <h2 id="tdm-map-title">Trustworthy data mart pattern</h2>
+  <p>A data mart becomes useful when business-friendly dimensions, stable fact grains, historical truth, validation, and lineage are designed together.</p>
+
+  <div class="tdm-map__grid" aria-label="Trustworthy analytics data mart pattern">
+    <div class="tdm-step" style="--accent:#55e7ff"><strong>Define grain</strong><span>Declare what one fact row means before writing ETL.</span></div>
+    <div class="tdm-step" style="--accent:#7cff9b"><strong>Conform dims</strong><span>Share time, geography, campaign, and entity dimensions across facts.</span></div>
+    <div class="tdm-step" style="--accent:#ffb84d"><strong>Track history</strong><span>Use SCD2 where historical context changes the meaning of facts.</span></div>
+    <div class="tdm-step" style="--accent:#c2a1ff"><strong>Validate</strong><span>Run row count, FK, null, domain, range, and overlap checks after load.</span></div>
+    <div class="tdm-step" style="--accent:#ff7b9c"><strong>Trace</strong><span>Attach sources, scripts, outputs, agents, and timestamps to provenance records.</span></div>
+  </div>
+
+  <div class="tdm-checks">
+    <div class="tdm-check"><b>Analyst trust</b><span>Metrics can be drilled by dimensions without reinterpreting raw operational tables.</span></div>
+    <div class="tdm-check"><b>Engineer trust</b><span>ETL is reproducible, ordered, and testable using SQL checks.</span></div>
+    <div class="tdm-check"><b>Audit trust</b><span>Lineage explains which inputs and transformations produced each analytical table.</span></div>
+  </div>
+</section>

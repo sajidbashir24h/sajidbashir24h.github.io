@@ -1,5 +1,119 @@
 [
   {
+    "title": "Designing Trustworthy Analytics Data Marts with Star Schemas and Lineage",
+    "date": "2026-07-08",
+    "tags": [
+      "Data Warehousing",
+      "Business Intelligence",
+      "Star Schema",
+      "SCD Type 2",
+      "Data Validation",
+      "Data Provenance"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Data Engineering",
+    "summary": "A practical guide to trustworthy analytics data marts: fact grains, conformed dimensions, SCD2 history, validation checks, and lineage.",
+    "read_more_url": "/insights/articles/trustworthy-analytics-data-marts/",
+    "project_period": "2025-2026"
+  },
+  {
+    "title": "Resource-Efficient Multimodal Deep Learning: When Smaller Models Win",
+    "date": "2026-07-08",
+    "tags": [
+      "Deep Learning",
+      "Multimodal AI",
+      "Computer Vision",
+      "NLP",
+      "PyTorch",
+      "Model Efficiency"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "AI & Agentic Systems",
+    "summary": "A practical guide to training vision-language models under GPU constraints using frozen encoders, capacity matching, and balanced evaluation.",
+    "read_more_url": "/insights/articles/resource-efficient-multimodal-deep-learning/",
+    "project_period": "2025-2026"
+  },
+  {
+    "title": "Provenance-First ML Workflows: Making Model Results Auditable",
+    "date": "2026-07-08",
+    "tags": [
+      "Data Provenance",
+      "Machine Learning Governance",
+      "PROV-O",
+      "MLSO",
+      "Reproducible ML",
+      "Model Evaluation"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "AI & Agentic Systems",
+    "summary": "A practical guide to auditable machine learning workflows where datasets, splits, code, parameters, metrics, figures, and model artifacts remain traceable.",
+    "read_more_url": "/insights/articles/provenance-first-ml-workflows/",
+    "project_period": "2026"
+  },
+  {
+    "title": "Recommender Systems for Crisis Informatics: Ranking for Survival, Equity, and Trust",
+    "date": "2026-07-08",
+    "tags": [
+      "Crisis Informatics",
+      "Recommender Systems",
+      "Ethical AI",
+      "Human-in-the-Loop",
+      "NDCG",
+      "Decision Support"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "AI & Agentic Systems",
+    "summary": "A high-stakes AI insight on crisis recommender systems for Emergency Operations Centers: balancing urgency, equity, calibrated trust, human agency, and resilience evaluation.",
+    "read_more_url": "/insights/articles/crisis-informatics-recommender-systems/",
+    "project_period": "2026"
+  },
+  {
+    "title": "Can Energy GVCs Turn Rice Straw into Net-Zero Infrastructure?",
+    "date": "2026-07-07",
+    "tags": [
+      "Global Value Chains",
+      "Sustainable Aviation Fuel",
+      "Circular Economy",
+      "CAGE Framework",
+      "Porter Five Forces",
+      "Triple Bottom Line"
+    ],
+    "source": "Local",
+    "featured": false,
+    "showHomePage": false,
+    "category": "Trust, Product & Visualization",
+    "summary": "A shareable strategy insight from the OMV Business Case Challenge: modeling Pakistan rice-straw residue as a circular bio-fuel GVC using CAGE, Porter's Five Forces, and Triple Bottom Line thinking.",
+    "read_more_url": "/insights/articles/omv-pakistan-biomass-gvc-net-zero/",
+    "project_period": "2026"
+  },
+  {
+    "title": "A Governance Lens for AI-Assisted Document Systems",
+    "date": "2026-07-07",
+    "tags": [
+      "AI Governance",
+      "Document Systems",
+      "Human-in-the-Loop",
+      "Serverless Architecture",
+      "PDF Automation",
+      "Trust Engineering"
+    ],
+    "source": "Local",
+    "featured": true,
+    "showHomePage": true,
+    "category": "Cloud & Platform Engineering",
+    "summary": "A reusable design lens for AI document products: provenance, structured content, authority boundaries, validation, human approval, and export trust.",
+    "read_more_url": "/insights/articles/forgemd-ai-documents-aws/",
+    "project_period": "2026"
+  },
+  {
     "title": "Engineering Trustworthy Ratings and Reputation Systems",
     "date": "2026-07-05",
     "tags": [
@@ -262,6 +376,7 @@
     "category": "AI & Agentic Systems",
     "summary": "A practical workshop on moving beyond simple prompting to structured agentic applications with Amazon Bedrock, including orchestration, tool use, and dependable system design.",
     "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/agentic-applications-amazon-bedrock-workshop",
+    "github_url": "https://github.com/TuWienProjects/aws-cloud-workshop3-bedrock",
     "project_period": "2026"
   },
   {
@@ -315,10 +430,10 @@
     ],
     "source": "Hashnode",
     "category": "Data & Database Engineering",
-    "summary": "An engineering analysis of scaling a Laravel LMS with advanced PostgreSQL patterns, addressing data growth, backend performance, and the transition from prototype to production.",
+    "summary": "A public technical postmortem on the Laravel ORM wall: moving aggregation, bulk-ingest validation, materialized analytics, and streak logic closer to PostgreSQL.",
     "read_more_url": "https://adb-sajidbashir24h.hashnode.dev/data-gravity-in-laravel-scaling-an-lms-with-postgresql-advanced-patterns",
-    "featured": true,
-    "showHomePage": true,
+    "featured": false,
+    "showHomePage": false,
     "project_period": "2026"
   },
   {

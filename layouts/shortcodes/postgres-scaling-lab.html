@@ -1,0 +1,76 @@
+<section class="pg-lab" aria-labelledby="pg-lab-title">
+  <div class="pg-lab-grid" aria-hidden="true"></div>
+  <header>
+    <small>POSTGRESQL SCALING LAB</small>
+    <h2 id="pg-lab-title">Where the work moved</h2>
+    <p>The benchmark compares an application-heavy boundary with a data-local boundary: Laravel keeps product orchestration, while PostgreSQL executes set-based, transactional, and precomputed workloads.</p>
+  </header>
+
+  <div class="pg-lab-boundary" role="img" aria-label="Before and after flow for moving aggregation from API workers into PostgreSQL">
+    <article>
+      <span>Before</span>
+      <b>API workers pull raw rows</b>
+      <div><i>PostgreSQL</i><em>216k leads</em><i>PHP objects</i><em>monthly report</em></div>
+      <p>Large inputs cross the network; PHP memory absorbs hydration, loops, and serialization.</p>
+    </article>
+    <strong>data gravity</strong>
+    <article>
+      <span>After</span>
+      <b>Database returns compact answers</b>
+      <div><i>PostgreSQL</i><em>HashAggregate</em><i>12 rows</i><em>API response</em></div>
+      <p>Small result contracts leave the database; compute stays near indexes and transaction visibility.</p>
+    </article>
+  </div>
+
+  <div class="pg-lab-model" role="img" aria-label="Synthetic LMS entity model">
+    <article><b>lms_users</b><span>UUID, plan tier, country, active state</span></article>
+    <i></i>
+    <article><b>course_enrollments</b><span>course, progress, channel</span></article>
+    <article><b>daily_activity_logs</b><span>date, minutes, lessons</span></article>
+    <article><b>newsletter_leads</b><span>channel, campaign, conversion</span></article>
+  </div>
+
+  <div class="pg-lab-patterns">
+    <article>
+      <span>01</span>
+      <b>N+1 aggregation</b>
+      <p>12 month-scoped requests became one grouped function returning one row per month.</p>
+      <em>PL/pgSQL cursor + HashAggregate</em>
+    </article>
+    <article>
+      <span>02</span>
+      <b>Bulk ingestion</b>
+      <p>5,000 row-level trigger calls became one statement-level validation pass.</p>
+      <em>Transition table trigger</em>
+    </article>
+    <article>
+      <span>03</span>
+      <b>Dashboard reads</b>
+      <p>Window rankings moved from request time to a refreshable analytical surface.</p>
+      <em>Materialized view + concurrent refresh</em>
+    </article>
+    <article>
+      <span>04</span>
+      <b>Learning streaks</b>
+      <p>Application-side array traversal became planner-visible adjacency traversal.</p>
+      <em>Recursive CTE + temp table</em>
+    </article>
+  </div>
+
+  <footer>
+    <code>python scripts/verify_repro.py</code>
+    <span>Docker PostgreSQL 15 -> synthetic seed -> benchmark suite -> Markdown + chart artifacts</span>
+  </footer>
+</section>
+
+<style>
+.pg-lab{position:relative;isolation:isolate;overflow:hidden;margin:2.25rem 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(56,189,248,.25);border-radius:30px;background:radial-gradient(circle at 80% 12%,rgba(34,211,238,.22),transparent 32%),linear-gradient(145deg,#07111f,#0b1f37 62%,#111827);color:#eaf7ff;box-shadow:0 28px 70px rgba(7,17,31,.24);font:500 14px/1.55 Inter,system-ui,sans-serif}
+.pg-lab *{box-sizing:border-box}.pg-lab-grid{position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+.pg-lab header{max-width:820px}.pg-lab small,.pg-lab code{font:750 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em}.pg-lab small{color:#67e8f9}.pg-lab h2{margin:.25rem 0;color:#fff;font-size:clamp(1.7rem,4vw,3.2rem);letter-spacing:-.04em}.pg-lab p{color:#b7c9d8}.pg-lab-boundary{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.9rem;margin-top:1.2rem}.pg-lab-boundary article,.pg-lab-patterns article,.pg-lab-model article{border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.07);box-shadow:0 14px 34px rgba(0,0,0,.12);backdrop-filter:blur(8px)}
+.pg-lab-boundary article{padding:1rem}.pg-lab-boundary article>span,.pg-lab-patterns span{display:inline-grid;place-content:center;width:2.1rem;height:2.1rem;border-radius:10px;background:#67e8f9;color:#07111f;font-weight:900}.pg-lab-boundary b,.pg-lab-model b,.pg-lab-patterns b{display:block;margin-top:.7rem;color:#fff}.pg-lab-boundary div{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:1rem 0}.pg-lab-boundary i,.pg-lab-boundary em{padding:.45rem .55rem;border-radius:9px;background:rgba(255,255,255,.09);font-style:normal;font:700 11px/1.2 ui-monospace,SFMono-Regular,monospace}.pg-lab-boundary em{color:#67e8f9}.pg-lab-boundary>strong{color:#67e8f9;text-transform:uppercase;font:850 10px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em}
+.pg-lab-model{display:grid;grid-template-columns:1fr 32px repeat(3,1fr);align-items:center;gap:.7rem;margin-top:1rem}.pg-lab-model article{min-height:92px;padding:.9rem}.pg-lab-model article:first-child{border-color:rgba(103,232,249,.45)}.pg-lab-model span{display:block;margin-top:.35rem;color:#adc0d0;font-size:.78rem}.pg-lab-model i{height:2px;background:linear-gradient(90deg,#67e8f9,#818cf8);box-shadow:0 0 14px rgba(103,232,249,.55)}
+.pg-lab-patterns{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1rem}.pg-lab-patterns article{padding:1rem}.pg-lab-patterns article:nth-child(2) span{background:#34d399}.pg-lab-patterns article:nth-child(3) span{background:#a78bfa}.pg-lab-patterns article:nth-child(4) span{background:#fbbf24}.pg-lab-patterns p{font-size:.82rem}.pg-lab-patterns em{display:block;margin-top:.85rem;color:#67e8f9;font-style:normal;font:750 11px/1.35 ui-monospace,SFMono-Regular,monospace}
+.pg-lab footer{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1rem;padding:1rem;border-radius:16px;background:rgba(0,0,0,.22);color:#b7c9d8}.pg-lab code{padding:.45rem .6rem;border-radius:9px;background:#020817;color:#67e8f9;text-transform:none;letter-spacing:0}
+@media(max-width:820px){.pg-lab-boundary,.pg-lab-model,.pg-lab-patterns{grid-template-columns:1fr}.pg-lab-boundary>strong,.pg-lab-model i{text-align:center;transform:none}.pg-lab-boundary>strong::before,.pg-lab-boundary>strong::after{content:" ↓ "}.pg-lab-model i{width:2px;height:24px;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.pg-lab-boundary article:last-child{animation:pgGlow 4s ease-in-out infinite}.pg-lab-model i{animation:pgFlow 2.8s ease-in-out infinite}}@keyframes pgGlow{50%{box-shadow:0 0 34px rgba(103,232,249,.18)}}@keyframes pgFlow{50%{opacity:.35}}
+</style>

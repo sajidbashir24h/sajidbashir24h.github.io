@@ -1,0 +1,44 @@
+<section class="crisis-rank-lab" aria-labelledby="crisis-rank-title">
+  <div class="crisis-rank-grid" aria-hidden="true"></div>
+  <header>
+    <p>CRISIS RECOMMENDER SYSTEM</p>
+    <h2 id="crisis-rank-title">Ranking for survival, equity, and human agency</h2>
+    <span>A high-stakes feed should surface life-saving signals, expose blind spots, and preserve human control over response decisions.</span>
+  </header>
+
+  <div class="crisis-rank-panels">
+    <article class="crisis-noise">
+      <b>Consumer ranking failure</b>
+      <strong>Urgent language dominates the feed</strong>
+      <ol>
+        <li><span>98</span>Repeated flood hashtag, high engagement</li>
+        <li><span>92</span>Generic evacuation repost</li>
+        <li><span>88</span>Trending panic phrase</li>
+        <li><span>41</span>Verified medical rescue request</li>
+      </ol>
+      <small>Risk: workload bound, duplicated signals, and hidden digital deserts.</small>
+    </article>
+
+    <article class="crisis-resilient">
+      <b>Resilient EOC ranking</b>
+      <strong>Multi-objective triage keeps critical signals visible</strong>
+      <ol>
+        <li><span>1</span>Verified medical rescue with location evidence</li>
+        <li><span>2</span>Infrastructure alert with independent confirmation</li>
+        <li><span>3</span>Digital desert coverage gap for offline verification</li>
+        <li><span>4</span>High-volume duplicate cluster, collapsed</li>
+      </ol>
+      <small>Control: AI manages flow; dispatchers approve allocation.</small>
+    </article>
+  </div>
+
+  <div class="crisis-metrics" aria-label="Evaluation metrics for crisis recommender systems">
+    <div><span>NDCG</span><strong>Top-rank safety</strong><small>Critical alerts must not be buried.</small></div>
+    <div><span>Equity</span><strong>Coverage gaps</strong><small>Missing data becomes a signal.</small></div>
+    <div><span>Trust</span><strong>Override quality</strong><small>Humans can inspect and disagree.</small></div>
+    <div><span>Replay</span><strong>Historical events</strong><small>Evaluate without live crisis A/B tests.</small></div>
+  </div>
+</section>
+<style>
+.crisis-rank-lab{position:relative;isolation:isolate;overflow:hidden;margin:2.4rem 0;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(20,184,166,.24);border-radius:28px;background:linear-gradient(135deg,#10140f,#12201d 52%,#1b1d16);box-shadow:0 28px 70px rgba(16,24,18,.28);color:#f4fbf7}.crisis-rank-lab *{box-sizing:border-box}.crisis-rank-grid{position:absolute;inset:0;z-index:-1;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}.crisis-rank-lab header{max-width:850px}.crisis-rank-lab header p{margin:0;color:#fbbf24;font:900 11px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em}.crisis-rank-lab h2{margin:.45rem 0;color:#fff;font-size:clamp(1.8rem,4vw,3.4rem);line-height:1;letter-spacing:-.03em}.crisis-rank-lab header span{display:block;color:#c6d7cf;line-height:1.65}.crisis-rank-panels{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}.crisis-rank-panels article{position:relative;overflow:hidden;padding:1rem;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}.crisis-rank-panels article::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#fb7185,#fbbf24)}.crisis-rank-panels .crisis-resilient::before{background:linear-gradient(90deg,#22c55e,#14b8a6)}.crisis-rank-panels b{color:#fbbf24;font:900 11px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em;text-transform:uppercase}.crisis-rank-panels .crisis-resilient b{color:#86efac}.crisis-rank-panels strong{display:block;margin:.6rem 0 1rem;color:#fff;font-size:1.05rem}.crisis-rank-panels ol{display:grid;gap:.55rem;margin:0;padding:0;list-style:none}.crisis-rank-panels li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:.65rem;padding:.72rem;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(0,0,0,.18);color:#dbe8e1;font-size:.78rem;line-height:1.35}.crisis-rank-panels li span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(251,113,133,.16);color:#fecdd3;font:900 12px/1 ui-monospace,SFMono-Regular,monospace}.crisis-resilient li span{background:rgba(34,197,94,.18);color:#bbf7d0}.crisis-rank-panels small{display:block;margin-top:1rem;color:#aabbb4;line-height:1.45}.crisis-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:.85rem}.crisis-metrics div{padding:.9rem;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.045)}.crisis-metrics span,.crisis-metrics strong,.crisis-metrics small{display:block}.crisis-metrics span{color:#67e8f9;font:900 10px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em}.crisis-metrics strong{margin:.45rem 0;color:#fff;font-size:.82rem}.crisis-metrics small{color:#aabbb4;font-size:.66rem;line-height:1.45}@media(max-width:820px){.crisis-rank-panels,.crisis-metrics{grid-template-columns:1fr}.crisis-rank-panels li{grid-template-columns:38px 1fr}}@media(prefers-reduced-motion:no-preference){.crisis-rank-grid{animation:crisisGrid 12s linear infinite}.crisis-resilient li:first-child{animation:crisisGlow 2.8s ease-in-out infinite}}@keyframes crisisGrid{to{background-position:30px 30px}}@keyframes crisisGlow{50%{border-color:rgba(34,197,94,.45);box-shadow:0 0 24px rgba(34,197,94,.12)}}
+</style>

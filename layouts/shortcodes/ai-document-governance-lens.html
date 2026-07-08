@@ -1,0 +1,32 @@
+<section class="adg-lens" aria-labelledby="adg-title">
+  <div class="adg-bg" aria-hidden="true"></div>
+  <header>
+    <p>DESIGN LENS</p>
+    <h2 id="adg-title">Four control surfaces for AI-assisted documents</h2>
+    <span>Use this lens to decide where AI may help and where deterministic software must keep authority.</span>
+  </header>
+  <div class="adg-orbit" role="img" aria-label="Four control surfaces: provenance, structure, model boundary, and export trust">
+    <article class="adg-core">
+      <b>Document authority</b>
+      <small>software + user</small>
+    </article>
+    <article style="--x:0;--y:-1;--c:#67e8f9">
+      <span>01</span><b>Provenance</b><small>Where did this content come from?</small>
+    </article>
+    <article style="--x:1;--y:0;--c:#a78bfa">
+      <span>02</span><b>Structure</b><small>What blocks exist and in what order?</small>
+    </article>
+    <article style="--x:0;--y:1;--c:#34d399">
+      <span>03</span><b>AI boundary</b><small>What may the model propose?</small>
+    </article>
+    <article style="--x:-1;--y:0;--c:#fbbf24">
+      <span>04</span><b>Export trust</b><small>Can the output be reproduced?</small>
+    </article>
+  </div>
+  <footer>
+    <code>safe pattern: capture -> structure -> suggest -> validate -> approve -> export</code>
+  </footer>
+</section>
+<style>
+.adg-lens{position:relative;isolation:isolate;overflow:hidden;margin:2rem 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(167,139,250,.25);border-radius:30px;background:radial-gradient(circle at 80% 18%,rgba(167,139,250,.22),transparent 30%),linear-gradient(145deg,#07111f,#111827 58%,#1e1b4b);color:#eef6ff;box-shadow:0 28px 75px rgba(7,17,31,.22)}.adg-lens *{box-sizing:border-box}.adg-bg{position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 88%)}.adg-lens header{max-width:780px}.adg-lens header p{margin:0;color:#67e8f9;font:850 11px/1.2 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em}.adg-lens h2{margin:.35rem 0;color:#fff;font-size:clamp(1.7rem,4vw,3.4rem);line-height:1;letter-spacing:-.05em}.adg-lens header span{display:block;color:#b8c8d8;line-height:1.65}.adg-orbit{position:relative;min-height:430px;margin-top:1.2rem}.adg-orbit article{position:absolute;left:calc(50% + var(--x) * min(31vw,330px) - 115px);top:calc(50% + var(--y) * 150px - 58px);width:230px;min-height:116px;padding:1rem;border:1px solid color-mix(in srgb,var(--c),transparent 45%);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.16),0 0 28px color-mix(in srgb,var(--c),transparent 86%);backdrop-filter:blur(10px)}.adg-orbit article span{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:10px;background:var(--c);color:#07111f;font:900 12px/1 Inter,system-ui}.adg-orbit b,.adg-orbit small{display:block}.adg-orbit b{margin-top:.55rem;color:#fff}.adg-orbit small{margin-top:.25rem;color:#b8c8d8;line-height:1.45}.adg-core{--x:0!important;--y:0!important;display:grid;place-content:center;text-align:center;border-color:rgba(103,232,249,.55)!important;background:radial-gradient(circle,rgba(103,232,249,.18),rgba(255,255,255,.08))!important}.adg-core b{font-size:1.15rem}.adg-lens footer{padding:1rem;border-radius:16px;background:#020817;color:#93f7ff;overflow:auto}.adg-lens code{font:800 12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}@media(max-width:820px){.adg-orbit{display:grid;gap:.8rem;min-height:auto}.adg-orbit article{position:relative;left:auto;top:auto;width:auto}.adg-core{order:-1}}@media(prefers-reduced-motion:no-preference){.adg-core{animation:adgPulse 3.2s ease-in-out infinite}.adg-orbit article:not(.adg-core){animation:adgFloat 4s ease-in-out infinite;animation-delay:calc(var(--x) * .2s + var(--y) * .1s)}}@keyframes adgPulse{50%{box-shadow:0 0 40px rgba(103,232,249,.2)}}@keyframes adgFloat{50%{transform:translateY(-6px)}}
+</style>

@@ -59,10 +59,27 @@ FORBIDDEN_TERMS = {
     "DS Global School",
     "DS POS",
     "POS3",
+    "52400204",
+    "12432813",
+    "BI2025_gr020_52400204_12432813",
+    "11945916",
+    "12504616",
+    "e11945916",
+    "e52400204",
+    "e12504616",
+    "e11945916@student.tuwien.ac.at",
+    "e52400204@student.tuwien.ac.at",
+    "e12504616@student.tuwien.ac.at",
 }
 
 IDENTITY_URL = re.compile(
     r"https?://(?!sajidbashir24h\.github\.io|github\.com/sajidbashir24h|"
+    r"github\.com/TuWienProjects/BI_2025_Assignment_3_Group_020|"
+    r"github\.com/TuWienProjects/BI_2025_Assignment_1_Group_020|"
+    r"github\.com/raphaelrumberg/project5-image-captioning|"
+    r"adb-sajidbashir24h\.hashnode\.dev/data-gravity-in-laravel-scaling-an-lms-with-postgresql-advanced-patterns|"
+    r"www\.kaggle\.com/(code|datasets)/sajidbashir24h/|"
+    r"www\.linkedin\.com/pulse/forgemd-from-ai-conversations-structured-paginated-documents-bashir-g89gf/|"
     r"linkedin\.com/in/sajidbashir24h|www\.linkedin\.com/in/sajidbashir24h|"
     r"upwork\.com/freelancers|www\.upwork\.com/freelancers)[^\s)>\"]+",
     re.IGNORECASE,

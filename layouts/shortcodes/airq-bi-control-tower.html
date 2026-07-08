@@ -1,0 +1,279 @@
+<section class="airq-tower" aria-labelledby="airq-tower-title">
+  <style>
+    .airq-tower {
+      --bg: #06140f;
+      --panel: rgba(9, 28, 25, .88);
+      --leaf: #7cff9b;
+      --cyan: #55e7ff;
+      --amber: #ffb84d;
+      --smog: #a8b6a8;
+      position: relative;
+      margin: 2rem 0 2.5rem;
+      padding: clamp(1rem, 2.6vw, 1.6rem);
+      border: 1px solid rgba(124, 255, 155, .3);
+      border-radius: 30px;
+      color: #f5fff8;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(124, 255, 155, .22), transparent 27%),
+        radial-gradient(circle at 83% 14%, rgba(85, 231, 255, .17), transparent 25%),
+        linear-gradient(140deg, #06140f, #0d1f22 52%, #172312);
+      overflow: hidden;
+      box-shadow: 0 26px 80px rgba(0,0,0,.3);
+    }
+
+    .airq-tower::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(124,255,155,.07) 1px, transparent 1px),
+        linear-gradient(rgba(85,231,255,.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+      pointer-events: none;
+    }
+
+    .airq-tower > * { position: relative; z-index: 1; }
+
+    .airq-tower__hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      gap: clamp(1rem, 3vw, 2rem);
+      align-items: center;
+    }
+
+    .airq-kicker {
+      display: inline-flex;
+      margin-bottom: .8rem;
+      padding: .42rem .75rem;
+      border: 1px solid rgba(124,255,155,.28);
+      border-radius: 999px;
+      background: rgba(124,255,155,.08);
+      color: var(--leaf);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .airq-tower h2 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2rem, 5.7vw, 4.8rem);
+      line-height: .92;
+      letter-spacing: -.06em;
+    }
+
+    .airq-tower__lead {
+      max-width: 72ch;
+      margin: 1rem 0 0;
+      color: rgba(245,255,248,.8);
+      font-size: clamp(1rem, 1.6vw, 1.14rem);
+    }
+
+    .airq-statgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .airq-stat {
+      min-height: 112px;
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      background: rgba(255,255,255,.055);
+      backdrop-filter: blur(14px);
+    }
+
+    .airq-stat strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(1.45rem, 3vw, 2.35rem);
+      line-height: 1;
+    }
+
+    .airq-stat span {
+      display: block;
+      margin-top: .45rem;
+      color: rgba(245,255,248,.72);
+      font-size: .86rem;
+    }
+
+    .airq-flow {
+      display: grid;
+      grid-template-columns: .9fr 1.15fr .95fr;
+      gap: .85rem;
+      margin-top: 1.25rem;
+      align-items: stretch;
+    }
+
+    .airq-panel {
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      background: rgba(0,0,0,.2);
+    }
+
+    .airq-panel h3 { margin: 0 0 .75rem; color: #fff; font-size: 1rem; }
+    .airq-panel p { color: rgba(245,255,248,.74); font-size: .9rem; }
+
+    .airq-sensors {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .48rem;
+    }
+
+    .airq-sensor {
+      min-height: 58px;
+      border-radius: 16px;
+      border: 1px solid rgba(124,255,155,.2);
+      background:
+        linear-gradient(180deg, rgba(124,255,155,.14), rgba(85,231,255,.06)),
+        rgba(255,255,255,.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .airq-sensor::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 9px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(var(--leaf), var(--amber));
+      transform: translateX(-50%);
+    }
+
+    .airq-warehouse {
+      display: grid;
+      gap: .55rem;
+      align-content: center;
+    }
+
+    .airq-warehouse-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: .65rem;
+      align-items: center;
+      color: rgba(245,255,248,.78);
+      font-size: .86rem;
+    }
+
+    .airq-rail {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,.1);
+    }
+
+    .airq-rail span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--leaf), var(--cyan), var(--amber));
+    }
+
+    .airq-star-mini {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      position: relative;
+    }
+
+    .airq-star-mini span {
+      position: absolute;
+      padding: .45rem .58rem;
+      border: 1px solid rgba(85,231,255,.25);
+      border-radius: 999px;
+      background: rgba(4,14,15,.86);
+      color: rgba(245,255,248,.82);
+      font-size: .75rem;
+    }
+
+    .airq-star-mini b {
+      display: grid;
+      place-items: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 35px;
+      background: linear-gradient(135deg, rgba(124,255,155,.22), rgba(85,231,255,.17));
+      border: 1px solid rgba(124,255,155,.34);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 0 34px rgba(124,255,155,.15);
+    }
+
+    .airq-star-mini span:nth-child(1) { top: 4px; left: 50%; transform: translateX(-50%); }
+    .airq-star-mini span:nth-child(2) { right: 0; top: 46%; }
+    .airq-star-mini span:nth-child(3) { bottom: 4px; left: 50%; transform: translateX(-50%); }
+    .airq-star-mini span:nth-child(4) { left: 0; top: 46%; }
+    .airq-star-mini span:nth-child(5) { left: 8%; top: 10%; }
+    .airq-star-mini span:nth-child(6) { right: 8%; bottom: 10%; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .airq-rail span { animation: airqFill 1.4s ease both; }
+      .airq-sensor::after { animation: airqPulse 2.8s ease-in-out infinite; }
+      .airq-star-mini b { animation: airqHub 4s ease-in-out infinite; }
+    }
+
+    @keyframes airqFill { from { width: 0; } to { width: var(--w); } }
+    @keyframes airqPulse { 50% { height: 40px; filter: brightness(1.25); } }
+    @keyframes airqHub { 50% { transform: translateY(-5px); } }
+
+    @media (max-width: 920px) {
+      .airq-tower__hero,
+      .airq-flow { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .airq-statgrid,
+      .airq-warehouse-row { grid-template-columns: 1fr; }
+      .airq-sensors { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <div class="airq-tower__hero">
+    <div>
+      <div class="airq-kicker">PostgreSQL data warehouse + BI analytics</div>
+      <h2 id="airq-tower-title">From sensor noise to governed environmental intelligence.</h2>
+      <p class="airq-tower__lead">A public TU Wien Business Intelligence project that modeled air-quality readings, service operations, devices, technicians, and campaigns into a validated star-schema data mart with SQL-first ETL and PROV-O lineage.</p>
+    </div>
+    <div class="airq-statgrid" aria-label="Air quality BI proof points">
+      <div class="airq-stat"><strong>36</strong><span>cities represented in the operational snapshot</span></div>
+      <div class="airq-stat"><strong>20</strong><span>countries connected through a conformed geo-device dimension</span></div>
+      <div class="airq-stat"><strong>2</strong><span>fact tables for readings and service operations</span></div>
+      <div class="airq-stat"><strong>SCD2</strong><span>historical technician role tracking</span></div>
+    </div>
+  </div>
+
+  <div class="airq-flow" aria-label="Warehouse flow overview">
+    <div class="airq-panel">
+      <h3>Operational signals</h3>
+      <div class="airq-sensors" aria-hidden="true">
+        <span class="airq-sensor"></span><span class="airq-sensor"></span><span class="airq-sensor"></span><span class="airq-sensor"></span>
+        <span class="airq-sensor"></span><span class="airq-sensor"></span><span class="airq-sensor"></span><span class="airq-sensor"></span>
+      </div>
+      <p>Sensor readings, service events, technician roles, devices, weather context, and campaign assignments enter staging as reproducible inputs.</p>
+    </div>
+    <div class="airq-panel airq-warehouse">
+      <h3>SQL-first ETL rail</h3>
+      <div class="airq-warehouse-row"><span>Extract</span><div class="airq-rail"><span style="--w:92%"></span></div></div>
+      <div class="airq-warehouse-row"><span>Transform</span><div class="airq-rail"><span style="--w:88%"></span></div></div>
+      <div class="airq-warehouse-row"><span>Load dims</span><div class="airq-rail"><span style="--w:82%"></span></div></div>
+      <div class="airq-warehouse-row"><span>Load facts</span><div class="airq-rail"><span style="--w:76%"></span></div></div>
+      <div class="airq-warehouse-row"><span>Validate</span><div class="airq-rail"><span style="--w:95%"></span></div></div>
+      <div class="airq-warehouse-row"><span>Trace</span><div class="airq-rail"><span style="--w:80%"></span></div></div>
+    </div>
+    <div class="airq-panel">
+      <h3>Star schema</h3>
+      <div class="airq-star-mini" aria-label="Star schema mini diagram">
+        <span>time</span><span>campaign</span><span>parameter</span><span>device geo</span><span>technician</span><span>service type</span>
+        <b>reading + service facts</b>
+      </div>
+    </div>
+  </div>
+</section>

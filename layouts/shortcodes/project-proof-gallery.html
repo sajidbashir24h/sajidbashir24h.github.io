@@ -1,0 +1,20 @@
+{{ $pattern := .Get "pattern" | default "media/proof-*" }}
+{{ $images := .Page.Resources.Match $pattern }}
+{{ $captions := split (.Get "captions") "|" }}
+{{ if $images }}
+<section class="project-proof-gallery" data-proof-gallery aria-roledescription="carousel" aria-label="{{ .Get "label" | default "Project evidence gallery" }}">
+  <div class="proof-gallery-viewport">
+    {{ range $index, $image := $images }}
+      <figure class="proof-gallery-slide" data-proof-slide{{ if ne $index 0 }} hidden{{ end }}>
+        <img src="{{ $image.RelPermalink }}" alt="{{ index $captions $index }}" loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" width="1440" height="900">
+        <figcaption><span>{{ printf "%02d" (add $index 1) }}</span>{{ index $captions $index }}</figcaption>
+      </figure>
+    {{ end }}
+  </div>
+  <div class="proof-gallery-controls">
+    <button type="button" data-proof-previous aria-label="Previous project evidence">←</button>
+    <span><b data-proof-current>1</b> / {{ len $images }}</span>
+    <button type="button" data-proof-next aria-label="Next project evidence">→</button>
+  </div>
+</section>
+{{ end }}

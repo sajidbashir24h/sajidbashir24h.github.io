@@ -1,104 +1,89 @@
 ---
 title: "Building a Tool-Using AI Research Assistant"
 project_id: "tool-using-research-assistant"
-seo_title: "Tool-Using AI Research Assistant"
+seo_title: "LangGraph Tool-Using Research Assistant Case Study"
 date: 2026-07-04
-description: "An agentic AI case study covering LangGraph orchestration, ReAct tool use, live web search, state management, streaming, citations, and failure recovery."
+description: "A source-verified case study of a Python assistant that shares one LangGraph tool-calling executor across command-line and Streamlit chat interfaces."
 categories: ["Agentic AI Ecosystems"]
 category_slug: "agentic-ai-ecosystems"
-technologies: ["Python", "LangGraph", "LangChain", "OpenAI API", "Tavily", "Streamlit", "Pydantic", "Docker"]
+technologies: ["Python", "LangGraph", "LangChain", "OpenAI API", "Tavily", "Streamlit"]
 industries: ["Research", "Developer Tools", "Artificial Intelligence"]
-capabilities: ["Agent Orchestration", "Tool Use", "Web Search", "Conversational AI", "State Management", "Source Attribution"]
-tags: ["LangGraph case study", "ReAct agent", "AI web search", "tool-using agent", "agentic AI architecture"]
+capabilities: ["Agent Orchestration", "Tool Use", "Web Search", "Conversational AI", "Session State"]
+tags: ["LangGraph case study", "tool-calling agent", "AI web search", "Streamlit chatbot", "Python agent architecture"]
 featured: true
-focus: "Agent orchestration and evidence retrieval"
-evidence: "150+ hours · 2024–2025"
+focus: "Shared agent orchestration across CLI and browser interfaces"
+evidence: "2024–2025"
 visual_case: true
 ---
 
-> **Confidentiality notice:** Names, credentials, private endpoints, user conversations, and deployment details are excluded. Interface demonstrations use synthetic questions and results.
+> **Confidentiality notice:** This page was checked against the complete application repository. The visual gallery reproduces real source excerpts with secrets and local paths excluded. No production scale, performance, citation, persistence, deployment, or business-result claims are made.
 
-## Executive summary
+## What was actually built
 
-This project transformed a conversational model into a tool-using research assistant. Instead of answering every question from model memory, the agent could decide when current evidence was required, call a web-search tool, inspect the observation, repeat the search when necessary, and return a source-aware response.
+This project is a compact conversational assistant with two interfaces: a terminal loop and a Streamlit browser page. Both call the same LangGraph executor. The executor wraps an OpenAI chat model and exposes one Tavily search tool, allowing the model to decide whether a prompt needs web search.
 
-The work covered the complete agent loop: LangGraph state, ReAct-style reasoning and action, OpenAI model integration, Tavily search, multi-turn history, streaming, CLI and Streamlit interfaces, configuration, logging, timeout handling, and graceful degradation.
+The repository contains four application modules, environment-based credentials, dependency pins, a development log, and setup documentation. It is a functional prototype rather than a production research platform.
 
-| Scope | Evidence |
+| Implemented scope | Repository evidence |
 |---|---|
-| Delivery | 2024–2025 · 150+ documented hours |
-| Interfaces | Command line and Streamlit web application |
-| Core pattern | reason → act → observe → decide → answer |
-| Primary value | current, source-aware answers with an inspectable execution path |
+| Interfaces | `main.py` command loop and `streamlit_ui.py` chat page |
+| Agent factory | `agent/agent.py` creates one tool-calling executor |
+| External tool | `agent/search_tool.py` instantiates `TavilySearchResults` |
+| Conversation state | In-memory message arrays in the active CLI or Streamlit session |
+| Configuration | OpenAI and Tavily credentials loaded from environment variables |
 
-## The problem
+## Source-backed visual proof
 
-A normal chatbot can produce a fluent answer even when its information is old or unsupported. The system needed to distinguish questions it could answer directly from questions requiring live evidence.
+{{< project-proof-gallery label="Source evidence from the tool-using assistant" captions="Streamlit adapter: browser input, session messages, graph invocation, and chat rendering.|Agent factory: the configured chat model and Tavily tool are passed to LangGraph’s tool-calling executor.|Runtime boundary: a minimal Tavily adapter and the command-line conversation-state loop." >}}
 
-The engineering challenge was not adding a search API. It was controlling the loop: preserve conversation state, select the right tool, validate its arguments, handle empty or failed searches, prevent endless execution, and clearly separate tool observations from the final answer.
+These are evidence views, not conceptual mockups. They show the small amount of code responsible for each public capability and make the prototype’s boundaries visible.
 
-## Interactive walkthrough
+## Users and workflow
 
-{{< case-interactive-demo type="agent" >}}
-
-## Architecture
+The documented user is a person asking general questions through either a terminal or browser. In the browser flow, Streamlit accepts a prompt, appends a `HumanMessage` to session state, invokes the graph, stores the returned messages, and renders the conversation. The command-line flow performs the same sequence in a process-local dictionary.
 
 ```text
-CLI / Streamlit
-      ↓
-conversation state → agent node → decision
-                                ↙       ↘
-                         search tool    final response
-                              ↓              ↑
-                        observation ─────────┘
+question → append message → invoke shared graph
+                                 ↓
+                         model may call Tavily
+                                 ↓
+                    returned messages → interface
 ```
 
-LangGraph provided the stateful execution graph. LangChain abstractions connected the model and tool contract. The search adapter returned structured titles, URLs, snippets, and relevance signals rather than raw pages.
+There is no login, role model, administration area, saved conversation store, or separate dashboard in this repository. Those screens should not be implied by the portfolio.
 
-## Engineering decisions
+## Modules and responsibilities
 
-### Explicit state over hidden memory
+- `main.py` loads configuration, checks the OpenAI key shape, creates the graph, and runs the terminal input loop;
+- `streamlit_ui.py` creates the browser chat, keeps messages in Streamlit session state, shows a thinking spinner, and renders returned messages;
+- `agent/agent.py` creates `ChatOpenAI`, registers the search tool, and returns the LangGraph tool-calling executor;
+- `agent/search_tool.py` exposes LangChain’s `TavilySearchResults` with its default construction;
+- `.env` holds local credentials and is excluded from the public evidence.
 
-Messages, tool calls, observations, and final responses remained part of one typed state. That made multi-turn behavior testable and prevented interface session state from becoming the agent’s only memory.
+## State, permissions, and data
 
-### Search as a governed tool
+The state domain is a sequence of LangChain messages. It exists only in the running process or browser session. The application sends prompts and relevant message history to the configured model provider; a model-selected search can also send a query to Tavily.
 
-The search tool had a bounded result count, timeout, argument schema, and error path. A network failure could produce a transparent limited answer rather than terminating the conversation.
+The prototype has one effective user role and no application-level authorization gates. Its meaningful execution gate is the model’s tool-calling decision: respond with the model or invoke the registered search tool before producing the next message.
 
-### Termination as a first-class rule
+## Security and failure behavior
 
-The graph needed to stop when evidence was sufficient, when a tool failed beyond its retry boundary, or when the maximum step count was reached. Autonomy without termination is an availability risk.
+Credentials are loaded from `.env`, and the terminal entry point rejects a missing or incorrectly prefixed OpenAI key. The browser entry point reports a missing OpenAI key and stops rendering the app. Keys are not placed in browser JavaScript by the checked source.
 
-### Sources belong to the answer contract
+The repository does not implement explicit request timeouts, retries, rate-limit handling, tool-result validation, moderation, audit logs, or user-visible recovery for provider failures. Exceptions from model or search calls can interrupt the request. Those are limitations, not hidden production features.
 
-Retrieved URLs and titles remained attached to the synthesis path. Citation was not decorative metadata added after generation.
+## Testing, performance, and observability
 
-## Technology and contribution
+The development log records manual functional checks of conversation and search behavior. No automated test suite, load test, benchmark, tracing integration, token ledger, or service-level target is present in this repository. The code therefore supports a capability demonstration, but not reproducible reliability or performance claims.
 
-- Python with type hints, Pydantic validation, async HTTP, and environment-based configuration;
-- LangGraph orchestration and LangChain model/tool abstractions;
-- OpenAI chat models with streaming and configurable model selection;
-- Tavily live search with result parsing, ranking, and source attribution;
-- Streamlit session state and chat components plus a lightweight CLI;
-- request, tool, error, token, and execution-time logging;
-- Docker- and cloud-ready packaging without exposing credentials to clients.
+## Engineering choices and alternatives
 
-## Failure modes addressed
+Sharing one graph factory between terminal and browser interfaces avoids duplicating agent configuration. Streamlit provides a short path to a stateful chat demonstration, while the CLI keeps the execution loop easy to inspect.
 
-- stale answers when live evidence was required;
-- malformed tool arguments;
-- search timeouts, rate limits, and empty result sets;
-- conversation histories exceeding context limits;
-- repeated tool calls without progress;
-- source duplication and conflicting evidence;
-- API keys leaking into source control or browser code.
+A direct API service with a separate frontend would support authentication, durable threads, background work, and broader clients, but would add deployment and state-management scope absent from this prototype. A production continuation should introduce typed configuration, explicit provider error mapping, bounded execution, persisted threads, structured source handling, automated tests, and request telemetry.
 
-## Outcome and lessons
+## Outcome
 
-The result was a reusable agent foundation rather than a one-purpose search demo. New tools could join through explicit contracts, while both interfaces consumed the same graph.
+The defensible outcome is a working learning prototype that connects a chat model, a single search tool, and two interfaces through one shared executor. Its portfolio value is the visible orchestration boundary—not unsupported claims of a production research system.
 
-The deeper lesson was that tool use does not make an agent reliable by itself. Reliability came from bounded authority, visible state, typed inputs, evidence retention, termination rules, and failure behavior.
-
-## Discuss a similar system
-
-If you are moving from a chatbot to an agent that searches, calls APIs, or completes workflows, [share the intended tools and decision boundary](/contact/).
+Explore the reusable principle in [Evidence Before Automation](/insights/articles/evidence-before-automation/), browse other [agentic AI architectures](/architectures/?category=agentic-ai-ecosystems), or [discuss a production agent boundary](/contact/).

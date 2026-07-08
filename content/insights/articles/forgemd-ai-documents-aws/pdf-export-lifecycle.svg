@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">ForgeMD PDF export lifecycle</title>
+  <desc id="desc">A saved document snapshot moves through requested, running, render, store, succeeded, or failed states.</desc>
+  <defs><linearGradient id="bg" x1="0" x2="1"><stop stop-color="#09111f"/><stop offset="1" stop-color="#172554"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#93c5fd"/></marker></defs>
+  <rect width="1200" height="620" fill="url(#bg)"/>
+  <text x="72" y="78" fill="#fff" font-family="Inter,Arial" font-size="36" font-weight="800">Server-side PDF export lifecycle</text>
+  <text x="72" y="112" fill="#bfdbfe" font-family="Inter,Arial" font-size="18">export starts from saved document state; unsaved browser edits are intentionally excluded</text>
+  <g font-family="Inter,Arial" text-anchor="middle">
+    <g fill="#ffffff12" stroke="#ffffff30">
+      <rect x="75" y="220" width="150" height="90" rx="20"/><rect x="275" y="220" width="150" height="90" rx="20"/><rect x="475" y="220" width="150" height="90" rx="20"/><rect x="675" y="220" width="150" height="90" rx="20"/><rect x="875" y="220" width="150" height="90" rx="20"/>
+    </g>
+    <rect x="475" y="390" width="150" height="90" rx="20" fill="#391722" stroke="#fb7185"/>
+    <text x="150" y="254" fill="#fff" font-size="18" font-weight="800">requested</text><text x="150" y="281" fill="#cbd5e1" font-size="13">API record</text>
+    <text x="350" y="254" fill="#fff" font-size="18" font-weight="800">running</text><text x="350" y="281" fill="#cbd5e1" font-size="13">snapshot sealed</text>
+    <text x="550" y="254" fill="#fff" font-size="18" font-weight="800">render</text><text x="550" y="281" fill="#cbd5e1" font-size="13">Chromium route</text>
+    <text x="750" y="254" fill="#fff" font-size="18" font-weight="800">store</text><text x="750" y="281" fill="#cbd5e1" font-size="13">private object</text>
+    <text x="950" y="254" fill="#fff" font-size="18" font-weight="800">succeeded</text><text x="950" y="281" fill="#cbd5e1" font-size="13">auth download</text>
+    <text x="550" y="424" fill="#fff" font-size="18" font-weight="800">failed</text><text x="550" y="451" fill="#fecdd3" font-size="13">stable error code</text>
+  </g>
+  <g fill="none" stroke="#93c5fd" stroke-width="4" marker-end="url(#arrow)"><path d="M225 265h45"/><path d="M425 265h45"/><path d="M625 265h45"/><path d="M825 265h45"/><path d="M550 310v75"/></g>
+  <g font-family="ui-monospace,Consolas,monospace" fill="#dbeafe" font-size="15">
+    <text x="90" y="390">document snapshot = title + filename + ordered items + page spec</text>
+    <text x="90" y="424">worker = Playwright Core + @sparticuz/chromium, isolated from API Lambda bundle</text>
+    <text x="90" y="458">download route verifies ownership; object bucket remains private</text>
+  </g>
+</svg>

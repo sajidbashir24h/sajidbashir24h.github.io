@@ -1,0 +1,191 @@
+<section class="har-atlas" aria-labelledby="har-atlas-title">
+  <style>
+    .har-atlas {
+      --navy: #07131f;
+      --card: #0e2431;
+      --line: rgba(97, 232, 255, .28);
+      --blue: #61e8ff;
+      --lime: #9dff9f;
+      --gold: #ffd166;
+      --pink: #ff7aa2;
+      margin: 2rem 0;
+      padding: clamp(1rem, 2.4vw, 1.45rem);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #07131f, #0b202a 52%, #111827);
+      border: 1px solid rgba(97, 232, 255, .22);
+      color: #edfaff;
+    }
+
+    .har-atlas h2,
+    .har-atlas h3 { color: #fff; }
+    .har-atlas h2 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+    .har-atlas__intro { max-width: 76ch; color: rgba(237, 250, 255, .76); margin: 0 0 1.2rem; }
+
+    .har-atlas__grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(150px, 1fr));
+      gap: .75rem;
+      overflow-x: auto;
+      padding-bottom: .35rem;
+      scroll-snap-type: x proximity;
+    }
+
+    .har-phase {
+      min-width: 150px;
+      padding: .9rem;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-top: 4px solid var(--accent, var(--blue));
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .045);
+      scroll-snap-align: start;
+      position: relative;
+    }
+
+    .har-phase::after {
+      content: "";
+      position: absolute;
+      top: 1.05rem;
+      right: -.54rem;
+      width: .9rem;
+      height: .9rem;
+      border-top: 2px solid var(--line);
+      border-right: 2px solid var(--line);
+      transform: rotate(45deg);
+    }
+
+    .har-phase:last-child::after { display: none; }
+    .har-phase strong { display: block; color: var(--accent, var(--blue)); font-size: .84rem; letter-spacing: .08em; text-transform: uppercase; }
+    .har-phase span { display: block; margin-top: .4rem; color: rgba(237,250,255,.76); font-size: .87rem; }
+
+    .har-atlas__split {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(280px, 1.05fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .har-decision,
+    .har-graph {
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      background: rgba(0,0,0,.18);
+    }
+
+    .har-decision-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: .75rem;
+      align-items: center;
+      padding: .7rem 0;
+      border-top: 1px solid rgba(255,255,255,.09);
+    }
+
+    .har-decision-row:first-of-type { border-top: 0; }
+    .har-decision-row b { color: #fff; }
+    .har-decision-row span { color: rgba(237,250,255,.74); font-size: .9rem; }
+
+    .har-graph__stage {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: .8rem;
+      align-items: center;
+      margin: .65rem 0;
+    }
+
+    .har-node {
+      padding: .58rem .7rem;
+      border-radius: 16px;
+      border: 1px solid rgba(97,232,255,.25);
+      background: rgba(97,232,255,.08);
+      color: #eaffff;
+      font-size: .86rem;
+      text-align: center;
+    }
+
+    .har-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow: hidden;
+    }
+
+    .har-track span {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--lime), var(--gold));
+    }
+
+    .har-activity-chipset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: .8rem;
+    }
+
+    .har-activity-chipset span {
+      padding: .45rem .65rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,.055);
+      color: rgba(237,250,255,.78);
+      font-size: .78rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .har-track span { animation: har-fill 1.6s ease-out both; }
+    }
+
+    @keyframes har-fill {
+      from { width: 0; }
+      to { width: var(--w); }
+    }
+
+    @media (max-width: 880px) {
+      .har-atlas__grid { grid-template-columns: repeat(6, 160px); }
+      .har-atlas__split { grid-template-columns: 1fr; }
+      .har-phase::after { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .har-decision-row,
+      .har-graph__stage { grid-template-columns: 1fr; }
+      .har-node { text-align: left; }
+    }
+  </style>
+
+  <h2 id="har-atlas-title">Implementation atlas: what was actually built</h2>
+  <p class="har-atlas__intro">The project followed a full CRISP-DM path, but the practical build can be read as six linked evidence-producing stages.</p>
+
+  <div class="har-atlas__grid" aria-label="CRISP-DM implementation stages">
+    <div class="har-phase" style="--accent:#61e8ff"><strong>01 Frame</strong><span>Define HAR scenarios, success threshold, risks, and reproducibility target.</span></div>
+    <div class="har-phase" style="--accent:#9dff9f"><strong>02 Inspect</strong><span>Audit class balance, subjects, feature ranges, missing values, duplicates, and correlations.</span></div>
+    <div class="har-phase" style="--accent:#ffd166"><strong>03 Prepare</strong><span>Encode labels and preserve subject boundaries for grouped validation.</span></div>
+    <div class="har-phase" style="--accent:#ff7aa2"><strong>04 Model</strong><span>Train Random Forest, tune max depth, and keep deterministic seeds.</span></div>
+    <div class="har-phase" style="--accent:#b69cff"><strong>05 Evaluate</strong><span>Measure held-out accuracy, macro metrics, confusion matrix, baselines, and subject variation.</span></div>
+    <div class="har-phase" style="--accent:#7cf8b5"><strong>06 Govern</strong><span>Record metrics, plots, report outputs, and experiment lineage as provenance artifacts.</span></div>
+  </div>
+
+  <div class="har-atlas__split">
+    <div class="har-decision">
+      <h3>Model decision board</h3>
+      <div class="har-decision-row"><b>Selected</b><span>Random Forest, because the 561-feature space is high-dimensional, correlated, already normalized, and suitable for tree ensembles.</span></div>
+      <div class="har-decision-row"><b>Rejected first</b><span>Naive Bayes and KNN, because independence and distance assumptions are weaker for correlated sensor summaries.</span></div>
+      <div class="har-decision-row"><b>Deferred</b><span>Neural networks and boosting, because the assignment prioritized transparent reproducibility over heavier tuning complexity.</span></div>
+      <div class="har-decision-row"><b>Control</b><span>Subject-aware validation reduced leakage risk before the untouched held-out test evaluation.</span></div>
+    </div>
+
+    <div class="har-graph">
+      <h3>Data-to-evidence flow</h3>
+      <div class="har-graph__stage"><span class="har-node">10,299 rows</span><div class="har-track" aria-label="Full dataset"><span style="--w:100%"></span></div></div>
+      <div class="har-graph__stage"><span class="har-node">7,352 train</span><div class="har-track" aria-label="Training rows"><span style="--w:71.4%"></span></div></div>
+      <div class="har-graph__stage"><span class="har-node">2,947 test</span><div class="har-track" aria-label="Held-out test rows"><span style="--w:28.6%"></span></div></div>
+      <div class="har-graph__stage"><span class="har-node">561 features</span><div class="har-track" aria-label="Engineered features"><span style="--w:86%"></span></div></div>
+      <div class="har-activity-chipset" aria-label="Activity classes">
+        <span>laying</span><span>sitting</span><span>standing</span><span>walking</span><span>walking upstairs</span><span>walking downstairs</span>
+      </div>
+    </div>
+  </div>
+</section>

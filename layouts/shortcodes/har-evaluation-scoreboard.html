@@ -1,0 +1,184 @@
+<section class="har-scoreboard" aria-labelledby="har-score-title">
+  <style>
+    .har-scoreboard {
+      margin: 2rem 0;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 209, 102, .28);
+      background:
+        linear-gradient(135deg, rgba(255,209,102,.12), transparent 30%),
+        linear-gradient(160deg, #111827, #07131f);
+      color: #f8fbff;
+    }
+
+    .har-scoreboard h2 { margin: 0 0 .45rem; color: #fff; font-size: clamp(1.6rem, 3vw, 2.35rem); }
+    .har-scoreboard p { color: rgba(248,251,255,.75); }
+
+    .har-scoreboard__grid {
+      display: grid;
+      grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .har-metric-card,
+    .har-monitor-card {
+      padding: 1rem;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.045);
+    }
+
+    .har-big-score {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .har-ring {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        conic-gradient(#7cf8b5 0 333deg, rgba(255,255,255,.12) 333deg 360deg);
+      position: relative;
+    }
+
+    .har-ring::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: #101827;
+    }
+
+    .har-ring strong {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      font-size: 1.45rem;
+    }
+
+    .har-metric-list {
+      display: grid;
+      gap: .65rem;
+      margin-top: 1rem;
+    }
+
+    .har-metric-line {
+      display: grid;
+      grid-template-columns: 120px 1fr 60px;
+      gap: .7rem;
+      align-items: center;
+      font-size: .9rem;
+      color: rgba(248,251,255,.82);
+    }
+
+    .har-mini-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      overflow: hidden;
+    }
+
+    .har-mini-bar span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #61e8ff, #7cf8b5);
+    }
+
+    .har-monitor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .7rem;
+      margin-top: .85rem;
+    }
+
+    .har-watch {
+      padding: .8rem;
+      border-radius: 18px;
+      background: rgba(0,0,0,.2);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .har-watch b { display: block; color: #ffd166; }
+    .har-watch span { color: rgba(248,251,255,.72); font-size: .86rem; }
+
+    .har-baselines {
+      display: grid;
+      gap: .6rem;
+      margin-top: 1rem;
+    }
+
+    .har-baseline-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 62px;
+      gap: .7rem;
+      align-items: center;
+      font-size: .88rem;
+      color: rgba(248,251,255,.78);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .har-mini-bar span,
+      .har-baseline-row .har-mini-bar span { animation: har-score-grow 1.4s ease both; }
+    }
+
+    @keyframes har-score-grow {
+      from { width: 0; }
+      to { width: var(--w); }
+    }
+
+    @media (max-width: 820px) {
+      .har-scoreboard__grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .har-big-score,
+      .har-metric-line,
+      .har-baseline-row { grid-template-columns: 1fr; }
+      .har-monitor-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <h2 id="har-score-title">Evaluation board: performance plus risk signals</h2>
+  <p>The result is presented as a decision surface: headline accuracy, macro reliability, baseline lift, and the exact failure areas that should be monitored before any real deployment.</p>
+
+  <div class="har-scoreboard__grid">
+    <div class="har-metric-card">
+      <div class="har-big-score">
+        <div class="har-ring" aria-label="92.53 percent accuracy"><strong>92.53%</strong></div>
+        <div>
+          <h3>Held-out test result</h3>
+          <p>Final Random Forest evaluation on 2,947 untouched test samples, after subject-aware validation was used during model selection.</p>
+        </div>
+      </div>
+      <div class="har-metric-list" aria-label="Final model metrics">
+        <div class="har-metric-line"><span>Accuracy</span><div class="har-mini-bar"><span style="--w:92.53%"></span></div><span>0.9253</span></div>
+        <div class="har-metric-line"><span>Macro precision</span><div class="har-mini-bar"><span style="--w:92.71%"></span></div><span>0.9271</span></div>
+        <div class="har-metric-line"><span>Macro recall</span><div class="har-mini-bar"><span style="--w:92.16%"></span></div><span>0.9216</span></div>
+        <div class="har-metric-line"><span>Macro F1</span><div class="har-mini-bar"><span style="--w:92.31%"></span></div><span>0.9231</span></div>
+      </div>
+    </div>
+
+    <div class="har-monitor-card">
+      <h3>What the numbers say</h3>
+      <div class="har-baselines" aria-label="Baseline comparison">
+        <div class="har-baseline-row"><span>Uniform random</span><div class="har-mini-bar"><span style="--w:16.67%"></span></div><span>0.1667</span></div>
+        <div class="har-baseline-row"><span>Majority class</span><div class="har-mini-bar"><span style="--w:18.22%"></span></div><span>0.1822</span></div>
+        <div class="har-baseline-row"><span>Random Forest</span><div class="har-mini-bar"><span style="--w:92.53%"></span></div><span>0.9253</span></div>
+      </div>
+      <div class="har-monitor-grid" aria-label="Monitoring controls">
+        <div class="har-watch"><b>Weakest class</b><span>walking downstairs recall at 0.8381</span></div>
+        <div class="har-watch"><b>Group variation</b><span>subject accuracy ranged from about 0.8537 to 0.9948</span></div>
+        <div class="har-watch"><b>Retrain trigger</b><span>overall accuracy below 0.90 for two monitoring windows</span></div>
+        <div class="har-watch"><b>Review trigger</b><span>accuracy gap above 0.10 or per-group accuracy below 0.85</span></div>
+      </div>
+    </div>
+  </div>
+</section>

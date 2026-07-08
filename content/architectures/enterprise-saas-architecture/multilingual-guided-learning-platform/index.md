@@ -1,65 +1,81 @@
 ---
-title: "Creating a Multilingual Guided Learning Platform"
+title: "Designing a Responsive Guided-Learning Website"
 project_id: "multilingual-guided-learning-platform"
-seo_title: "Multilingual Guided Learning Platform"
+seo_title: "Responsive Guided-Learning Website Case Study"
 date: 2026-07-05
-description: "Guided learning architecture for multilingual content, recitation media, commentary, bookmarks, assessments, trusted instruction, and moderation."
+description: "A source-verified frontend case study covering a responsive academy website, program discovery, content pages, account-form prototypes, and reusable Bootstrap components."
 categories: ["Enterprise SaaS Architecture"]
 category_slug: "enterprise-saas-architecture"
-technologies: ["HTML5", "CSS3", "SCSS", "JavaScript", "jQuery", "Bootstrap", "CDN", "Apache/Nginx"]
-industries: ["Education", "Religious Education", "Digital Learning"]
-capabilities: ["Multilingual Content", "Audio Learning", "Progress Tracking", "Assessments", "Scholar Publishing", "Community Moderation"]
-tags: ["multilingual learning platform", "audio recitation education", "guided study architecture", "RTL education website", "moderated learning community"]
-featured: true
-focus: "Accessible study across language, media, guidance, and community"
-evidence: "2021-2023"
+technologies: ["HTML5", "CSS3", "JavaScript", "jQuery", "Bootstrap", "Swiper", "Isotope"]
+industries: ["Education", "Religious Education", "Community Programs"]
+capabilities: ["Responsive Web Design", "Program Discovery", "Content Navigation", "Account Form Prototypes", "Reusable UI Components"]
+tags: ["academy website", "responsive education frontend", "Bootstrap case study", "program discovery", "account interface prototype"]
+featured: false
+focus: "A responsive public website and account-interface prototype"
+evidence: "2021–2023"
 visual_case: true
 ---
 
-> **Confidentiality notice:** Academy and organization identities, learners, scholars, course materials, discussions, media, assessment responses, credentials, usage records, and commercial details are excluded. The visualization uses synthetic labels.
+> **Confidentiality notice:** The original academy identity, contact details, and local development address are excluded. Screenshots come from the actual rendered HTML and use neutral replacement labels. The repository contains static frontend pages; it does not prove authentication, learner records, payments, moderation, multilingual delivery, or a production LMS backend.
 
-## A content-rich academy built for focused study
+## What the repository actually contains
 
-Delivered during **2021–2023**, this platform organized source text, multiple translations, interpretive material, recitation audio, structured courses, assessments, scholar profiles, events, learning progress, and moderated community participation. Its challenge was less about transactional complexity than preserving clarity, trust, accessibility, and performance across long-form multilingual content and media.
+This project is a multi-page academy website built as static HTML. It provides a public home page, about and service content, event listings, program discovery and detail views, scholar and sermon pages, a gallery, blog content, contact information, plus login and registration form designs.
 
-{{< domain-canvas type="study" >}}
+The implementation uses Bootstrap for layout, jQuery for page behavior, Swiper for sliders, Isotope for filtering, Lightcase for media overlays, Font Awesome icons, and project-specific CSS. Each page is directly addressable and shares the same visual system.
 
-The implemented presentation stack used semantic HTML5, CSS3/SCSS, JavaScript, jQuery, Bootstrap 4/5, Material Design icons, Apache or Nginx delivery, HTTPS, CDN-backed assets, image optimization, deferred scripts, and responsive layouts. The source documents both a content-first frontend and optional persistence extensions; server-side framework claims that were not consistently evidenced are not presented as verified implementation.
+| Verified area | Source evidence |
+|---|---|
+| Public navigation | Home, about, events, programs, services, gallery, scholars, sermons, blog, and contact pages |
+| Program discovery | Program grid and individual program-detail templates |
+| Account entry | Login and registration form layouts |
+| Responsive presentation | Bootstrap grid, responsive CSS, mobile navigation, sliders, and reusable content cards |
+| Runtime boundary | Static HTML, CSS, images, fonts, and browser JavaScript only |
 
-## Information architecture
+## Rendered interface gallery
 
-The experience grouped source passages, translation layers, commentary, reciters and audio metadata, courses, lessons, resources, scholar profiles, events, posts, and community discussions. Learner state could include bookmarks, playback position, progress, quiz attempts, and memorization records where persistence was enabled.
+{{< project-proof-gallery pattern="media/ui-*" label="Rendered guided-learning website pages" captions="Public home page with primary navigation and campaign-led hero content.|Program discovery page with visual cards and progress-style campaign summaries.|Program detail template with category navigation and long-form content space.|Login interface prototype with username, password, recovery, and remember-me controls.|Registration interface prototype with account-creation fields." >}}
+
+Every image above was captured from the local HTML project at a desktop viewport. Branding and contact details were replaced in the browser before capture; the layout, imagery, typography, navigation, and form structure are the rendered source.
+
+## Audience and content flow
+
+The implemented audience is a public visitor exploring an academy or community organization. A typical flow is:
 
 ```text
-language + level context
-  → source passage
-      ↳ translation layer
-      ↳ interpretive layer
-      ↳ recitation playlist
-      ↳ bookmark / practice state
-  → guided lesson → assessment → next study recommendation
+home page → browse programs → open program detail
+          → inspect events, scholars, sermons, or articles
+          → open login or registration interface
 ```
 
-Content discovery needed to work by course, passage, topic, instructor, language, and resource type. Arabic right-to-left presentation and translated left-to-right interfaces required direction-aware components rather than simply aligning all text differently. Missing localization used an explicit fallback so a partial translation did not produce an empty page.
+Program cards combine imagery, a short label, and visual progress values. Detail pages provide a large content region and category sidebar. The home page uses a prominent hero, calls to action, organization sections, program blocks, event content, and footer navigation.
 
-## Trust and role boundaries
+## Frontend modules
 
-Administrators managed configuration and access. Verified instructors or scholars owned authoritative educational contributions. Moderators reviewed community submissions and abuse reports. Learners enrolled, studied, bookmarked, assessed, and participated within their permissions. Visitors accessed public educational material.
+- Bootstrap grid and utilities provide the primary responsive structure;
+- custom CSS defines the green, cream, and navy visual language, typography, cards, navigation, and page headers;
+- Swiper drives carousel and hero interactions;
+- Isotope supports filterable content arrangements;
+- Lightcase provides overlay behavior for media;
+- jQuery initializes plugins and shared interactions;
+- separate HTML documents provide page-specific content while reusing common header and footer markup.
 
-The content pipeline distinguished reviewed instructional material from community discussion. Rich text and comments were sanitized. Attribution and source provenance mattered for translated and interpretive content. Premium media, where applicable, followed an access policy; HTTPS protected sessions and user state. Moderation history preserved why content was held, edited, or removed.
+## Accessibility, security, and data boundaries
 
-## Media and performance engineering
+The pages use recognizable headings, labels, navigation, buttons, and form controls, but this audit did not find an automated accessibility test suite. The account forms are visual prototypes without a verified submission endpoint, server-side validation, session management, password storage, authorization, or recovery workflow.
 
-Long text pages were loaded in meaningful sections rather than as one oversized initial document. Static passages, translation bundles, commentary, images, and media manifests were cacheable at the edge. Recitation audio used streaming and resumable playback; lazy loading prevented every player and image from competing during initial render. Minified assets and deferred JavaScript kept core reading available before enhancement code completed.
+No private learner dataset is required to render the project. Displayed campaign amounts, category counts, people, locations, and program descriptions are template content rather than verified operational records or outcomes.
 
-Search indexes mapped normalized terms back to the correct language and passage identifier. Bookmarks used stable content identities rather than page positions that could change with responsive layout. If analytics or community services failed, reading and listening remained available. If a selected translation was missing, the interface named the fallback rather than silently substituting it.
+## Failure behavior and testing
 
-## Design choices, risks, and alternatives
+Because the implementation is static, broken asset paths and missing JavaScript dependencies are the main runtime risks. The local render exposed a missing logo asset while the remaining layout and content loaded. Login and registration cannot be treated as functioning authentication until connected to a backend.
 
-A static-first site offers speed, resilience, and low operating cost for reviewed material; richer progress, forums, enrollment, and credential features require authenticated persistence and moderation operations. A general LMS accelerates course management but may be awkward for verse-level navigation, parallel translations, RTL typography, recitation playlists, and commentary layers. A native application improves offline media handling, while a responsive web platform maximizes reach and linkable discovery.
+Useful verification for a continuation would include responsive viewport testing, keyboard navigation, color contrast, form labels and error states, broken-link scanning, image alternative text, performance budgets, and cross-browser plugin checks. None are claimed as completed automated coverage in this repository.
 
-Quality checks covered semantic heading order, keyboard audio controls, RTL/LTR switching, language fallback, long-text wrapping, bookmark identity, interrupted playback, slow networks, unavailable media, search normalization, role boundaries, sanitization, moderation queues, and structured metadata. Monitoring focused on asset weight, core web vitals, media errors, broken references, cache freshness, search misses, and moderation backlog.
+## Alternatives and next steps
 
-## Capability created
+A static site is inexpensive to host and easy to cache, making it suitable for public information and campaign pages. A content-management system would reduce repeated HTML and let editors manage programs and events. A genuine learning platform would additionally require authenticated users, course and lesson models, enrollment state, permissions, secure form processing, persistence, audit trails, and administrative workflows.
 
-The result was an accessible digital study environment where trusted content, multilingual presentation, listening, guided practice, and community support could coexist without allowing heavy media or optional interactive services to overwhelm the primary act of learning.
+The defensible result is a broad, responsive website prototype with coherent page families—not a production multilingual LMS. That distinction makes the visual evidence useful: visitors can see exactly what was implemented and what remains future engineering.
+
+Explore [Publishing Content Supply Chains](/insights/articles/publishing-content-supply-chains/), browse the [architecture catalog](/architectures/), or [discuss turning a frontend prototype into an operated platform](/contact/).

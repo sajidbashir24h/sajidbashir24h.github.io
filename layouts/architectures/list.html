@@ -75,6 +75,7 @@ system.<b>validate</b>(); <span>// production-minded</span></code></pre>
       <label class="search-box"><span>Sort</span><select data-filter-sort><option value="featured">Featured first</option><option value="newest">Newest first</option><option value="title">A–Z</option></select></label>
       <div class="architecture-filter-meta"><span class="result-count" aria-live="polite"><strong data-result-count>{{ len $projects }}</strong> case studies</span><button type="button" data-filter-clear>Clear filters</button></div>
     </div>
+    <script type="application/json" data-project-catalog-inline>{{ $catalog | jsonify | safeJS }}</script>
 
     <div class="architecture-project-grid" data-project-grid>
       {{ range $initialProjects }}
@@ -84,7 +85,7 @@ system.<b>validate</b>(); <span>// production-minded</span></code></pre>
       {{ $cardTitle := .card_title | default (replaceRE `^(Building|Engineering|Designing|Creating|Scaling|Evolving|Orchestrating|Connecting|Delivering|Modernizing|Architecting|Integrating|Customizing|Launching|Operating|Composing|Coordinating|Blending)\s+` "" .title) }}{{ $cardTitle = replaceRE `^(an|a|the)\s+` "" $cardTitle }}
       {{ $isFeatured := in $featuredIDs .id }}
       {{ $cardTechnologies := slice }}{{ range .technologies }}{{ $technology := . }}{{ with index $technologyAliases . }}{{ $technology = . }}{{ end }}{{ if not (in $cardTechnologies $technology) }}{{ $cardTechnologies = $cardTechnologies | append $technology }}{{ end }}{{ end }}
-      <article class="architecture-project-card" data-project-card data-category="{{ .category }}" data-technologies="{{ lower (delimit $cardTechnologies "|") }}" data-featured="{{ $isFeatured }}" data-date="{{ $completionYear }}" data-title="{{ lower $cardTitle }}" data-search="{{ lower (printf "%s %s %s %s %s" .title .summary (delimit $cardTechnologies " ") (delimit .capabilities " ") (delimit .industries " ")) }}">
+      <article class="architecture-project-card" data-project-card data-category="{{ .category }}" data-technologies="{{ lower (delimit $cardTechnologies "|") }}" data-featured="{{ $isFeatured }}" data-date="{{ $completionYear }}" data-title="{{ lower $cardTitle }}" data-search="{{ lower (printf "%s %s %s %s %s %s %s %s %s" .title $cardTitle .id .category .detail_url .summary (delimit $cardTechnologies " ") (delimit .capabilities " ") (delimit .industries " ")) }}">
         <div class="architecture-card-top"><span>{{ $categoryLabel }}</span>{{ if $isFeatured }}<b>Featured</b>{{ end }}</div>
         <p class="architecture-card-date"><span>Completed {{ $completionYear }}</span></p>
         <h3><a href="{{ .detail_url }}">{{ $cardTitle }}</a></h3><p class="architecture-card-summary">{{ .summary }}</p>

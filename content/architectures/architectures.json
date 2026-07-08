@@ -27,12 +27,12 @@
     }
   ],
   "featured_projects": [
+    "forgemd-ai-document-pipeline",
+    "resource-efficient-image-captioning-pipeline",
+    "smartphone-har-provenance-ml-pipeline",
     "tool-using-research-assistant",
     "ai-voice-automation-platform",
-    "multi-source-decision-intelligence-platform",
-    "multi-model-generative-ai-saas-platform",
-    "secure-mobile-banking-application",
-    "api-integration-release-sandbox"
+    "multi-model-generative-ai-saas-platform"
   ],
   "technology_aliases": {
     "PHP 7": "PHP",
@@ -63,6 +63,10 @@
     "Cron Jobs": "Scheduled Jobs"
   },
   "project_periods": {
+    "forgemd-ai-document-pipeline": "2026",
+    "resource-efficient-image-captioning-pipeline": "2025-2026",
+    "air-quality-bi-data-warehouse": "2025-2026",
+    "smartphone-har-provenance-ml-pipeline": "2025-2026",
     "postgresql-scaling-learning-platform": "2026",
     "multi-model-generative-ai-saas-platform": "2022-2024",
     "tool-using-research-assistant": "2024-2025",
@@ -130,28 +134,202 @@
   },
   "projects": [
     {
+      "id": "forgemd-ai-document-pipeline",
+      "title": "ForgeMD: Serverless AI Document Generation and PDF Automation on AWS",
+      "date": "2026-07-07",
+      "project_period": "2026",
+      "category": "intelligent-infrastructure",
+      "summary": "A flagship serverless AWS project for capturing ChatGPT responses, preserving provenance, editing structured documents, validating Bedrock page-break suggestions, and exporting private PDFs.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "WXT",
+        "Hono",
+        "Effect",
+        "AWS CDK",
+        "CloudFront",
+        "S3",
+        "API Gateway",
+        "Lambda",
+        "DynamoDB",
+        "Amazon Bedrock",
+        "WorkOS",
+        "Playwright"
+      ],
+      "capabilities": [
+        "Serverless Architecture",
+        "Document Automation",
+        "AI-Assisted Pagination",
+        "PDF Export",
+        "Identity and Access",
+        "Single-Table Design"
+      ],
+      "industries": [
+        "Cloud Computing",
+        "Document Automation",
+        "Artificial Intelligence",
+        "Education"
+      ],
+      "detail_url": "/architectures/intelligent-infrastructure/forgemd-ai-document-pipeline/",
+      "related_insights": [
+        "/insights/articles/forgemd-ai-documents-aws/"
+      ],
+      "card_title": "Serverless AI Document Automation on AWS"
+    },
+    {
+      "id": "smartphone-har-provenance-ml-pipeline",
+      "title": "Reproducible Smartphone Human Activity Recognition with Sensor-Based Machine Learning",
+      "date": "2026-07-08",
+      "project_period": "2025-2026",
+      "category": "decision-intelligence",
+      "summary": "A public TU Wien machine learning project classifying smartphone sensor activity with Random Forest, subject-aware validation, CRISP-DM, and semantic provenance logging.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "Python",
+        "Jupyter",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "Random Forest",
+        "PROV-O",
+        "MLSO",
+        "SPARQL",
+        "Starvers"
+      ],
+      "capabilities": [
+        "Human Activity Recognition",
+        "Reproducible ML",
+        "Data Provenance",
+        "Model Evaluation",
+        "Bias Assessment",
+        "Knowledge Graphs"
+      ],
+      "industries": [
+        "Machine Learning",
+        "Wearable Technology",
+        "Health Analytics",
+        "Education"
+      ],
+      "detail_url": "/architectures/decision-intelligence/smartphone-har-provenance-ml-pipeline/",
+      "related_insights": [
+        "/insights/articles/provenance-first-ml-workflows/"
+      ],
+      "source_url": "https://github.com/TuWienProjects/BI_2025_Assignment_3_Group_020",
+      "card_title": "Smartphone HAR Machine Learning Model"
+    },
+    {
+      "id": "resource-efficient-image-captioning-pipeline",
+      "title": "Resource-Efficient Deep Learning for Image Captioning with ResNet50-LSTM",
+      "date": "2026-07-08",
+      "project_period": "2025-2026",
+      "category": "decision-intelligence",
+      "summary": "A public TU Wien deep learning project training a PyTorch ResNet50-LSTM image captioning model, comparing seven configurations, and proving encoder freezing can make serious experiments work on a 2GB GPU.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "Torchvision",
+        "ResNet50",
+        "LSTM",
+        "NLTK",
+        "BLEU",
+        "Jupyter",
+        "LaTeX",
+        "Kaggle GPU"
+      ],
+      "capabilities": [
+        "Image Captioning",
+        "Multimodal AI",
+        "Resource-Efficient Training",
+        "Hyperparameter Search",
+        "Model Evaluation",
+        "Reproducible Research"
+      ],
+      "industries": [
+        "Artificial Intelligence",
+        "Computer Vision",
+        "Natural Language Processing",
+        "Education"
+      ],
+      "detail_url": "/architectures/decision-intelligence/resource-efficient-image-captioning-pipeline/",
+      "related_insights": [
+        "/insights/articles/resource-efficient-multimodal-deep-learning/"
+      ],
+      "source_url": "https://github.com/raphaelrumberg/project5-image-captioning",
+      "card_title": "ResNet50-LSTM Image Captioning Training"
+    },
+    {
+      "id": "air-quality-bi-data-warehouse",
+      "title": "Air Quality Monitoring Data Warehouse and Business Intelligence Analytics",
+      "date": "2026-07-08",
+      "project_period": "2025-2026",
+      "category": "decision-intelligence",
+      "summary": "A public TU Wien BI project implementing a PostgreSQL star-schema data mart for air-quality readings, service operations, technician SCD2 history, validation, and PROV-O lineage.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "PostgreSQL",
+        "SQL",
+        "Python",
+        "JupyterLab",
+        "SQLAlchemy",
+        "DBeaver",
+        "Star Schema",
+        "SCD Type 2",
+        "PROV-O",
+        "JSON-LD"
+      ],
+      "capabilities": [
+        "Data Warehousing",
+        "Dimensional Modeling",
+        "SQL ETL",
+        "Star Schema Design",
+        "Slowly Changing Dimensions",
+        "Data Validation",
+        "Provenance Tracking"
+      ],
+      "industries": [
+        "Environmental Monitoring",
+        "Business Intelligence",
+        "Data Engineering",
+        "Sustainability"
+      ],
+      "detail_url": "/architectures/decision-intelligence/air-quality-bi-data-warehouse/",
+      "related_insights": [
+        "/insights/articles/trustworthy-analytics-data-marts/"
+      ],
+      "source_url": "https://github.com/TuWienProjects/BI_2025_Assignment_1_Group_020",
+      "card_title": "Air Quality BI Data Warehouse"
+    },
+    {
       "id": "postgresql-scaling-learning-platform",
-      "title": "Scaling PostgreSQL Workloads for a Multi-Tenant Learning Platform",
+      "title": "Scaling a Laravel LMS with PostgreSQL Data-Gravity Patterns",
       "date": "2026-06-29",
       "project_period": "2026",
       "category": "intelligent-infrastructure",
-      "summary": "A reproducible PostgreSQL investigation that moved analytical work closer to the data, reduced transfer overhead, and stabilized read latency.",
+      "summary": "A public benchmark-backed postmortem showing how a Laravel LMS moved heavy aggregation, ingestion validation, analytics, and streak logic into PostgreSQL.",
       "status": "published",
       "featured": false,
       "technologies": [
         "PostgreSQL 15",
         "PL/pgSQL",
+        "Laravel",
         "Python",
         "Docker",
-        "Laravel",
-        "Jupyter"
+        "Jupyter",
+        "Kaggle"
       ],
       "capabilities": [
-        "Query Optimization",
+        "PostgreSQL Optimization",
         "Database Benchmarking",
         "Bulk Ingestion",
-        "Analytics",
-        "Data Modeling"
+        "Materialized Analytics",
+        "Backend Performance"
       ],
       "industries": [
         "Education",
@@ -159,9 +337,11 @@
       ],
       "detail_url": "/architectures/intelligent-infrastructure/postgresql-scaling-learning-platform/",
       "related_insights": [
+        "https://adb-sajidbashir24h.hashnode.dev/data-gravity-in-laravel-scaling-an-lms-with-postgresql-advanced-patterns",
         "/insights/articles/evidence-before-automation/"
       ],
-      "card_title": "PostgreSQL Workloads for a Multi-Tenant Learning Platform"
+      "source_url": "https://github.com/sajidbashir24h/lms-postgres-scaling-patterns",
+      "card_title": "Laravel LMS PostgreSQL Scaling"
     },
     {
       "id": "multi-model-generative-ai-saas-platform",
@@ -209,7 +389,7 @@
       "date": "2026-07-04",
       "project_period": "2024-2025",
       "category": "agentic-ai-ecosystems",
-      "summary": "A stateful research assistant that decides when to search, executes governed tools, streams progress, and returns source-aware answers.",
+      "summary": "A compact Python assistant that shares one LangGraph tool-calling executor across command-line and Streamlit chat interfaces, with Tavily available for model-selected web search.",
       "status": "published",
       "featured": true,
       "technologies": [
@@ -225,7 +405,7 @@
         "Tool Use",
         "Web Search",
         "Conversational AI",
-        "Source Attribution"
+        "Session State"
       ],
       "industries": [
         "Research",
@@ -319,7 +499,7 @@
       "category": "decision-intelligence",
       "summary": "A governed analytics platform turning APIs, files, databases, and business systems into trusted metrics, dashboards, alerts, forecasts, and decisions.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "technologies": [
         "Laravel",
         "Vue.js",
@@ -1047,7 +1227,7 @@
       "category": "intelligent-infrastructure",
       "summary": "A trusted-device Flutter application for accounts, transfers, bills, history, budgets, alerts, encrypted storage, and fraud controls.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "technologies": [
         "Flutter",
         "Dart",
@@ -1733,39 +1913,38 @@
     },
     {
       "id": "multilingual-guided-learning-platform",
-      "title": "Creating a Multilingual Guided Learning Platform",
+      "title": "Designing a Responsive Guided-Learning Website",
       "date": "2026-07-05",
       "category": "enterprise-saas-architecture",
-      "summary": "A content-rich academy combining multilingual source material, recitation media, commentary, guided study, trusted instruction, and moderated participation.",
+      "summary": "A source-verified responsive academy website with program discovery, content pages, reusable Bootstrap components, and account-form prototypes.",
       "status": "published",
       "featured": false,
       "technologies": [
         "HTML5",
         "CSS3",
-        "SCSS",
         "JavaScript",
         "jQuery",
         "Bootstrap",
-        "CDN"
+        "Swiper",
+        "Isotope"
       ],
       "capabilities": [
-        "Multilingual Content",
-        "Audio Learning",
-        "Progress Tracking",
-        "Assessments",
-        "Scholar Publishing",
-        "Community Moderation"
+        "Responsive Web Design",
+        "Program Discovery",
+        "Content Navigation",
+        "Account Form Prototypes",
+        "Reusable UI Components"
       ],
       "industries": [
         "Education",
         "Religious Education",
-        "Digital Learning"
+        "Community Programs"
       ],
       "detail_url": "/architectures/enterprise-saas-architecture/multilingual-guided-learning-platform/",
       "related_insights": [
         "/insights/articles/publishing-content-supply-chains/"
       ],
-      "card_title": "Multilingual Guided Learning Platform"
+      "card_title": "Responsive Guided-Learning Website"
     },
     {
       "id": "institutional-learning-commerce",

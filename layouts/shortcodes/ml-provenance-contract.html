@@ -1,0 +1,19 @@
+<section class="ml-prov-contract" aria-labelledby="ml-prov-title">
+  <header>
+    <p>REPRODUCIBLE ML CONTRACT</p>
+    <h2 id="ml-prov-title">Every result should answer: what produced this, with which data, code, and parameters?</h2>
+  </header>
+  <div class="ml-prov-ledger" role="list" aria-label="Machine learning provenance contract layers">
+    <article role="listitem"><span>01</span><b>Data entity</b><small>Dataset version, split, subject grouping, schema, source.</small></article>
+    <article role="listitem"><span>02</span><b>Activity</b><small>Preparation, tuning, training, evaluation, reporting.</small></article>
+    <article role="listitem"><span>03</span><b>Agent</b><small>Notebook, library, human reviewer, execution environment.</small></article>
+    <article role="listitem"><span>04</span><b>Result entity</b><small>Model artifact, metric table, figure, report, graph triples.</small></article>
+  </div>
+  <pre aria-label="Synthetic PROV-O example"><code>model_run prov:used train_split .
+model_run prov:wasAssociatedWith notebook_executor .
+accuracy_metric prov:wasGeneratedBy model_run .
+accuracy_metric mlso:hasValue "0.9253" .</code></pre>
+</section>
+<style>
+.ml-prov-contract{overflow:hidden;margin:2.4rem 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(59,130,246,.22);border-radius:26px;background:linear-gradient(135deg,#101827,#121d2d 55%,#161b13);color:#eef6ff;box-shadow:0 28px 70px rgba(16,24,39,.24)}.ml-prov-contract header p{margin:0;color:#f59e0b;font:900 11px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em}.ml-prov-contract h2{max-width:900px;margin:.45rem 0 1.2rem;color:#fff;font-size:clamp(1.7rem,3.6vw,3rem);line-height:1.05;letter-spacing:-.02em}.ml-prov-ledger{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}.ml-prov-ledger article{padding:1rem;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:rgba(255,255,255,.055)}.ml-prov-ledger span{display:grid;width:2rem;height:2rem;place-items:center;border-radius:10px;background:#60a5fa;color:#08111f;font:900 12px/1 ui-monospace,SFMono-Regular,monospace}.ml-prov-ledger b,.ml-prov-ledger small{display:block}.ml-prov-ledger b{margin-top:.8rem;color:#fff}.ml-prov-ledger small{margin-top:.35rem;color:#b8c8d8;font-size:.68rem;line-height:1.5}.ml-prov-contract pre{margin:1rem 0 0;padding:1rem;overflow:auto;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#07111f;color:#c7f9ff}.ml-prov-contract code{font:800 12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}@media(max-width:820px){.ml-prov-ledger{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){.ml-prov-ledger article{animation:mlProvRise 4.5s ease-in-out infinite}.ml-prov-ledger article:nth-child(2){animation-delay:.2s}.ml-prov-ledger article:nth-child(3){animation-delay:.4s}.ml-prov-ledger article:nth-child(4){animation-delay:.6s}}@keyframes mlProvRise{50%{transform:translateY(-4px)}}
+</style>

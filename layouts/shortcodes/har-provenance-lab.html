@@ -1,0 +1,51 @@
+<section class="har-lab" data-har-lab aria-labelledby="har-lab-title">
+  <div class="har-lab-grid" aria-hidden="true"></div>
+  <header>
+    <p>SMARTPHONE HAR / PROVENANCE-FIRST ML</p>
+    <h2 id="har-lab-title">From waist-mounted sensor windows to auditable activity predictions</h2>
+    <span>Accelerometer and gyroscope features move through a CRISP-DM workflow while each split, model run, parameter choice, and metric is recorded as provenance evidence.</span>
+  </header>
+
+  <div class="har-stage">
+    <div class="har-phone" aria-label="Synthetic smartphone sensor stream">
+      <span></span>
+      <i style="--top:28%;--delay:0s"></i>
+      <i style="--top:46%;--delay:.35s"></i>
+      <i style="--top:64%;--delay:.7s"></i>
+      <b>acc + gyro</b>
+    </div>
+    <div class="har-pipeline" role="list" aria-label="Human activity recognition machine learning pipeline">
+      <article role="listitem" data-step="01"><b>Data</b><small>10,299 windows / 561 features</small></article>
+      <article role="listitem" data-step="02"><b>Split</b><small>Subject-aware validation</small></article>
+      <article role="listitem" data-step="03"><b>Model</b><small>Random Forest max_depth=10</small></article>
+      <article role="listitem" data-step="04"><b>Evaluate</b><small>92.53% test accuracy</small></article>
+      <article role="listitem" data-step="05"><b>Provenance</b><small>PROV-O / MLSO graph</small></article>
+    </div>
+  </div>
+
+  <div class="har-console">
+    <div class="har-console-bar"><i></i><i></i><i></i><span>experiment.trace</span></div>
+    <div class="har-console-body">
+      <article><span>Metric</span><strong data-har-metric>accuracy = 0.9253</strong><small>Held-out test set, 2,947 samples</small></article>
+      <article><span>Weakest recall</span><strong>walking_downstairs = 0.8381</strong><small>Flag for monitoring and future model improvement</small></article>
+      <article><span>Audit trail</span><strong>dataset -> split -> run -> metric</strong><small>Semantic graph links activities, entities, parameters, and results</small></article>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript?.previousElementSibling;
+  if (!root?.matches?.('[data-har-lab]')) return;
+  const target = root.querySelector('[data-har-metric]');
+  const metrics = ['accuracy = 0.9253', 'macro F1 = 0.9231', 'macro recall = 0.9216', 'macro precision = 0.9271'];
+  let index = 0;
+  if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => {
+    index = (index + 1) % metrics.length;
+    target.textContent = metrics[index];
+  }, 2200);
+})();
+</script>
+<style>
+.har-lab{position:relative;isolation:isolate;overflow:hidden;margin:2.4rem 0;padding:clamp(1.25rem,3vw,2.2rem);border:1px solid rgba(45,212,191,.24);border-radius:30px;background:radial-gradient(circle at 80% 12%,rgba(251,146,60,.18),transparent 25%),linear-gradient(135deg,#07110f,#10211f 48%,#16170f);box-shadow:0 32px 78px rgba(7,17,15,.28);color:#f4fff9}.har-lab *{box-sizing:border-box}.har-lab-grid{position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,#000,transparent 92%)}.har-lab header{max-width:880px}.har-lab header p{margin:0;color:#fbbf24;font:900 11px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em}.har-lab h2{margin:.45rem 0;color:#fff;font-size:clamp(1.9rem,4.3vw,3.7rem);line-height:1;letter-spacing:-.03em}.har-lab header span{display:block;color:#bdd0ca;line-height:1.65}.har-stage{display:grid;grid-template-columns:220px 1fr;gap:1rem;align-items:stretch;margin-top:1.4rem}.har-phone{position:relative;min-height:330px;border:1px solid rgba(45,212,191,.34);border-radius:34px;background:linear-gradient(160deg,#0a1d21,#14352e);box-shadow:inset 0 0 0 10px rgba(255,255,255,.04),0 0 42px rgba(45,212,191,.13)}.har-phone span{position:absolute;left:50%;top:16px;width:58px;height:7px;border-radius:999px;background:rgba(255,255,255,.2);transform:translateX(-50%)}.har-phone i{position:absolute;left:20%;right:20%;top:var(--top);height:3px;border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#fbbf24,#60a5fa);box-shadow:0 0 18px rgba(45,212,191,.25);animation:harWave 2.4s var(--delay) ease-in-out infinite}.har-phone b{position:absolute;left:1rem;right:1rem;bottom:1rem;padding:.75rem;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(0,0,0,.22);color:#d9fff5;font:900 .75rem/1 ui-monospace,SFMono-Regular,monospace;text-align:center}.har-pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:.65rem}.har-pipeline article{position:relative;min-height:150px;padding:1rem;border:1px solid rgba(255,255,255,.11);border-radius:18px;background:rgba(255,255,255,.06)}.har-pipeline article::before{content:attr(data-step);display:grid;width:2rem;height:2rem;place-items:center;border-radius:10px;background:#fbbf24;color:#07110f;font:900 12px/1 ui-monospace,SFMono-Regular,monospace}.har-pipeline b,.har-pipeline small{display:block}.har-pipeline b{margin-top:1rem;color:#fff}.har-pipeline small{margin-top:.35rem;color:#bdd0ca;font-size:.68rem;line-height:1.45}.har-console{margin-top:1rem;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#07110f}.har-console-bar{display:flex;align-items:center;gap:7px;padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.09);background:#0d1816}.har-console-bar i{width:9px;height:9px;border-radius:50%;background:#fb7185}.har-console-bar i:nth-child(2){background:#fbbf24}.har-console-bar i:nth-child(3){background:#2dd4bf}.har-console-bar span{margin-left:.5rem;color:#8aa39b;font:800 11px/1 ui-monospace,SFMono-Regular,monospace}.har-console-body{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08)}.har-console-body article{padding:1rem;background:#0a1513}.har-console-body span,.har-console-body strong,.har-console-body small{display:block}.har-console-body span{color:#5eead4;font:900 10px/1 ui-monospace,SFMono-Regular,monospace;text-transform:uppercase;letter-spacing:.1em}.har-console-body strong{margin:.55rem 0;color:#fff;font-size:.9rem}.har-console-body small{color:#9db1aa;font-size:.67rem;line-height:1.45}@media(max-width:900px){.har-stage{grid-template-columns:1fr}.har-phone{min-height:240px}.har-pipeline,.har-console-body{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){.har-lab-grid{animation:harGrid 12s linear infinite}.har-pipeline article{animation:harLift 4s ease-in-out infinite}.har-pipeline article:nth-child(2){animation-delay:.15s}.har-pipeline article:nth-child(3){animation-delay:.3s}.har-pipeline article:nth-child(4){animation-delay:.45s}.har-pipeline article:nth-child(5){animation-delay:.6s}}@keyframes harGrid{to{background-position:32px 32px}}@keyframes harWave{50%{transform:translateX(22px) scaleX(.72);filter:brightness(1.35)}}@keyframes harLift{50%{transform:translateY(-5px)}}
+</style>

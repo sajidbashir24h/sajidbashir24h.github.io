@@ -1,0 +1,87 @@
+<section class="em-map" aria-labelledby="em-map-title">
+  <style>
+    .em-map {
+      margin: 2rem 0;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border-radius: 28px;
+      border: 1px solid rgba(140, 255, 157, .28);
+      color: #f7fff9;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(140,255,157,.18), transparent 28%),
+        linear-gradient(145deg, #08140f, #101827 55%, #1b1230);
+    }
+
+    .em-map h2 { margin: 0 0 .45rem; color: #fff; font-size: clamp(1.55rem, 3vw, 2.35rem); }
+    .em-map p { color: rgba(247,255,249,.75); }
+
+    .em-map__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: .8rem;
+      margin-top: 1rem;
+      overflow-x: auto;
+      padding-bottom: .25rem;
+    }
+
+    .em-step {
+      min-width: 180px;
+      padding: .95rem;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.045);
+    }
+
+    .em-step strong {
+      display: block;
+      color: var(--accent);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+
+    .em-step span {
+      display: block;
+      margin-top: .45rem;
+      color: rgba(247,255,249,.76);
+      font-size: .9rem;
+    }
+
+    .em-map__matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+
+    .em-cell {
+      padding: .9rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(0,0,0,.18);
+    }
+
+    .em-cell b { display: block; color: #ffd166; }
+    .em-cell span { color: rgba(247,255,249,.74); font-size: .9rem; }
+
+    @media (max-width: 880px) {
+      .em-map__grid { grid-template-columns: repeat(4, 210px); }
+      .em-map__matrix { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <h2 id="em-map-title">Resource-efficient multimodal training map</h2>
+  <p>The reusable pattern is to reduce trainable vision cost first, then spend the saved budget on disciplined sequence-model experiments.</p>
+
+  <div class="em-map__grid" aria-label="Efficient multimodal training sequence">
+    <div class="em-step" style="--accent:#4df3ff"><strong>Freeze</strong><span>Use pretrained visual features instead of backpropagating through the whole CNN at every step.</span></div>
+    <div class="em-step" style="--accent:#ff4fd8"><strong>Project</strong><span>Compress 2048 visual dimensions into a captioning embedding that matches dataset capacity.</span></div>
+    <div class="em-step" style="--accent:#ffd166"><strong>Regularize</strong><span>Use dropout, gradient clipping, padding-aware loss, and slower learning rates for stable training.</span></div>
+    <div class="em-step" style="--accent:#8cff9d"><strong>Evaluate</strong><span>Compare BLEU, validation loss, qualitative outputs, and overfitting rather than one metric alone.</span></div>
+  </div>
+
+  <div class="em-map__matrix">
+    <div class="em-cell"><b>When memory is tiny</b><span>Freeze the encoder, reduce batch size, and keep the decoder simple enough to iterate.</span></div>
+    <div class="em-cell"><b>When data is small</b><span>Do not assume larger embeddings will help; capacity can outrun supervision quickly.</span></div>
+    <div class="em-cell"><b>When results are close</b><span>Rank by balanced evidence: metric quality, generalization, stability, and deployment cost.</span></div>
+  </div>
+</section>

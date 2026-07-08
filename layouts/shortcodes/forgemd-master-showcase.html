@@ -1,0 +1,134 @@
+<section class="fm-master" data-forgemd-master aria-labelledby="fm-master-title">
+  <div class="fm-master-grid" aria-hidden="true"></div>
+  <header class="fm-master-head">
+    <p>FLAGSHIP CLOUD SYSTEM</p>
+    <h2 id="fm-master-title">ForgeMD execution flow</h2>
+    <span>The animation shows how a captured AI response becomes a structured, paginated, privately exported PDF on AWS.</span>
+  </header>
+
+  <div class="fm-master-stage" role="img" aria-label="Animated ForgeMD workflow from ChatGPT capture to private PDF export">
+    <div class="fm-device fm-chat" data-fm-node="0">
+      <small>01 CAPTURE</small>
+      <b>ChatGPT response</b>
+      <p>Extension extracts selected assistant content and removes page chrome.</p>
+      <i></i>
+    </div>
+    <div class="fm-device fm-markdown" data-fm-node="1">
+      <small>02 NORMALIZE</small>
+      <b>Markdown + provenance</b>
+      <p>Content becomes structured source material with recoverable context.</p>
+      <i></i>
+    </div>
+    <div class="fm-device fm-api" data-fm-node="2">
+      <small>03 API</small>
+      <b>Hono + Effect workflows</b>
+      <p>Runtime contracts validate requests and resolve the current user.</p>
+      <i></i>
+    </div>
+    <div class="fm-device fm-store" data-fm-node="3">
+      <small>04 STORAGE</small>
+      <b>DynamoDB user partition</b>
+      <p>Clips, documents, and exports are keyed by authenticated ownership.</p>
+      <i></i>
+    </div>
+    <div class="fm-device fm-doc" data-fm-node="4">
+      <small>05 BUILD</small>
+      <b>Document workspace</b>
+      <p>Imported clips become editable document-local content blocks.</p>
+      <i></i>
+    </div>
+    <div class="fm-device fm-bedrock" data-fm-node="5">
+      <small>06 ASSIST</small>
+      <b>Bedrock page plan</b>
+      <p>AI suggests page breaks; deterministic validation checks the plan.</p>
+      <i></i>
+    </div>
+    <div class="fm-device fm-render" data-fm-node="6">
+      <small>07 EXPORT</small>
+      <b>Chromium PDF Lambda</b>
+      <p>Saved document snapshot renders through an isolated worker.</p>
+      <i></i>
+    </div>
+    <div class="fm-device fm-pdf" data-fm-node="7">
+      <small>08 DOWNLOAD</small>
+      <b>Private PDF</b>
+      <p>Generated object stays private and downloads through authenticated API.</p>
+      <i></i>
+    </div>
+    <svg class="fm-master-lines" viewBox="0 0 1100 540" aria-hidden="true">
+      <path data-fm-line="0" d="M155 95 C255 95 270 95 355 95"/>
+      <path data-fm-line="1" d="M490 95 C575 95 590 95 705 95"/>
+      <path data-fm-line="2" d="M840 95 C930 95 930 200 845 235"/>
+      <path data-fm-line="3" d="M705 260 C600 290 520 300 420 300"/>
+      <path data-fm-line="4" d="M295 300 C205 300 165 390 250 435"/>
+      <path data-fm-line="5" d="M385 435 C500 435 530 435 640 435"/>
+      <path data-fm-line="6" d="M775 435 C870 435 900 435 995 435"/>
+    </svg>
+  </div>
+
+  <div class="fm-master-console" aria-live="polite">
+    <div>
+      <i></i><i></i><i></i>
+      <strong data-fm-console-title>Capture event</strong>
+    </div>
+    <code data-fm-console>extension.capture(response) → markdown.normalize() → provenance.attach()</code>
+  </div>
+
+  <div class="fm-master-controls" aria-label="ForgeMD flow controls">
+    <button type="button" data-fm-prev>Previous</button>
+    <span><b data-fm-step>1</b> / 8</span>
+    <button type="button" data-fm-next>Next stage</button>
+  </div>
+</section>
+
+<style>
+.fm-master{--a:#67e8f9;--b:#a78bfa;--c:#34d399;position:relative;isolation:isolate;overflow:hidden;margin:2.5rem 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(103,232,249,.28);border-radius:34px;background:radial-gradient(circle at 78% 8%,rgba(167,139,250,.24),transparent 28%),radial-gradient(circle at 16% 70%,rgba(52,211,153,.16),transparent 28%),linear-gradient(145deg,#06111f,#0a1d35 60%,#15102b);color:#eaf7ff;box-shadow:0 32px 85px rgba(7,17,31,.28)}
+.fm-master *{box-sizing:border-box}.fm-master-grid{position:absolute;inset:0;z-index:-1;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 86%)}
+.fm-master-head{max-width:850px}.fm-master-head p{margin:0;color:var(--a);font:850 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em}.fm-master-head h2{margin:.35rem 0;color:#fff;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.055em;line-height:.96}.fm-master-head span{display:block;color:#b7c9d8;line-height:1.65}
+.fm-master-stage{position:relative;min-height:560px;margin-top:1.4rem}.fm-device{position:absolute;z-index:2;width:210px;min-height:136px;padding:1rem;border:1px solid rgba(255,255,255,.15);border-radius:19px;background:rgba(255,255,255,.075);backdrop-filter:blur(10px);box-shadow:0 18px 45px rgba(0,0,0,.18);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,background .35s ease}.fm-device small{display:block;color:#8fb2c9;font:800 10px/1.3 ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em}.fm-device b{display:block;margin:.5rem 0 .35rem;color:#fff;font-size:.98rem}.fm-device p{margin:0;color:#aebfd0;font-size:.75rem;line-height:1.45}.fm-device i{position:absolute;right:14px;top:14px;width:9px;height:9px;border-radius:50%;background:#64748b}.fm-device.is-active{transform:translateY(-7px) scale(1.035);border-color:rgba(103,232,249,.72);background:rgba(14,165,233,.12);box-shadow:0 24px 60px rgba(34,211,238,.18),0 0 35px rgba(103,232,249,.13)}.fm-device.is-active i{background:var(--c);box-shadow:0 0 16px var(--c)}
+.fm-chat{left:0;top:25px}.fm-markdown{left:310px;top:25px}.fm-api{left:620px;top:25px}.fm-store{right:0;top:170px}.fm-doc{left:260px;top:235px}.fm-bedrock{left:60px;bottom:20px}.fm-render{left:455px;bottom:20px}.fm-pdf{right:0;bottom:20px}
+.fm-master-lines{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}.fm-master-lines path{fill:none;stroke:rgba(103,232,249,.25);stroke-width:4;stroke-linecap:round;stroke-dasharray:10 10}.fm-master-lines path.is-active{stroke:url(#unused);stroke:#67e8f9;filter:drop-shadow(0 0 8px rgba(103,232,249,.65))}
+.fm-master-console{overflow:hidden;margin-top:1rem;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(2,8,16,.72);box-shadow:0 18px 45px rgba(0,0,0,.18)}.fm-master-console>div{display:flex;align-items:center;gap:7px;padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.08)}.fm-master-console i{width:8px;height:8px;border-radius:50%;background:#fb7185}.fm-master-console i:nth-child(2){background:#fbbf24}.fm-master-console i:nth-child(3){background:#34d399}.fm-master-console strong{margin-left:.4rem;color:#eaf7ff;font-size:.72rem}.fm-master-console code{display:block;overflow:auto;padding:1rem;color:#93f7ff;font:700 .78rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.fm-master-controls{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1rem}.fm-master-controls button{border:1px solid rgba(103,232,249,.28);border-radius:999px;background:rgba(255,255,255,.08);color:#eaf7ff;padding:.65rem .9rem;font:800 .72rem/1 Inter,system-ui,sans-serif;cursor:pointer}.fm-master-controls button:hover,.fm-master-controls button:focus-visible{border-color:var(--a);background:rgba(103,232,249,.13);outline:0}.fm-master-controls span{color:#b7c9d8;font:800 .72rem/1 ui-monospace,SFMono-Regular,monospace}
+@media(max-width:900px){.fm-master-stage{display:grid;grid-template-columns:1fr;gap:.8rem;min-height:auto}.fm-device{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto}.fm-master-lines{display:none}}
+@media(prefers-reduced-motion:no-preference){.fm-device.is-active i{animation:fmBlink 1.2s infinite}.fm-master-lines path.is-active{animation:fmDash 1.8s linear infinite}}@keyframes fmBlink{50%{opacity:.35}}@keyframes fmDash{to{stroke-dashoffset:-40}}
+</style>
+
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling.previousElementSibling;
+  const shell = root?.matches?.('[data-forgemd-master]') ? root : document.querySelector('[data-forgemd-master]:last-of-type');
+  if (!shell || shell.dataset.ready) return;
+  shell.dataset.ready = 'true';
+  const nodes = [...shell.querySelectorAll('[data-fm-node]')];
+  const lines = [...shell.querySelectorAll('[data-fm-line]')];
+  const step = shell.querySelector('[data-fm-step]');
+  const title = shell.querySelector('[data-fm-console-title]');
+  const consoleLine = shell.querySelector('[data-fm-console]');
+  const states = [
+    ['Capture event', 'extension.capture(response) → markdown.normalize() → provenance.attach()'],
+    ['Source contract', 'CreateClipRequest.decode(payload) → immutable clip material'],
+    ['Authenticated API', 'WorkOS credential → currentUser → Effect workflow layer'],
+    ['User partition', 'pk=USER#{userId}; sk=CLIP | DOCUMENT | EXPORT'],
+    ['Document workspace', 'clip.import() → document.items[] → semantic content blocks'],
+    ['AI page planning', 'Bedrock agent returns JSON plan → validation/repair boundary'],
+    ['PDF worker', 'saved snapshot → Playwright Chromium Lambda → PDF bytes'],
+    ['Private delivery', 'S3 object remains private → authenticated API download']
+  ];
+  let index = 0;
+  const render = () => {
+    nodes.forEach((node, i) => node.classList.toggle('is-active', i === index));
+    lines.forEach((line, i) => line.classList.toggle('is-active', i === Math.max(0, index - 1)));
+    if (step) step.textContent = String(index + 1);
+    if (title) title.textContent = states[index][0];
+    if (consoleLine) consoleLine.textContent = states[index][1];
+  };
+  const move = delta => { index = (index + delta + states.length) % states.length; render(); };
+  shell.querySelector('[data-fm-prev]')?.addEventListener('click', () => move(-1));
+  shell.querySelector('[data-fm-next]')?.addEventListener('click', () => move(1));
+  render();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => move(1), 4200);
+  }
+})();
+</script>

@@ -11,10 +11,15 @@
 {{ range $insights }}{{ $categories = $categories | append .category }}{{ end }}
 {{ $categories = sort (uniq $categories) }}
 {{ $items := slice }}
-{{ range $index, $insight := $initialInsights }}{{ $url := $insight.read_more_url }}{{ if hasPrefix $url "/" }}{{ $url = $url | absURL }}{{ end }}{{ $items = $items | append (dict "@type" "ListItem" "position" (add $index 1) "name" $insight.title "url" $url) }}{{ end }}
+{{ range $index, $insight := $initialInsights }}
+  {{ $url := $insight.read_more_url }}
+  {{ if hasPrefix $url "/" }}{{ $url = $url | absURL }}{{ end }}
+  {{ $items = $items | append (dict "@type" "ListItem" "position" (add $index 1) "name" $insight.title "url" $url) }}
+{{ end }}
 {{ $itemList := dict "@type" "ItemList" "name" "AI, data, cloud, and software engineering insights" "numberOfItems" (len $insights) "itemListElement" $items }}
 {{ $collection := dict "@context" "https://schema.org" "@type" "CollectionPage" "name" .Params.seo_title "headline" .Params.seo_title "description" .Description "url" .Permalink "about" (slice "AI and Agentic Systems" "Data and Database Engineering" "Cloud and Platform Engineering" "Software and Systems Architecture" "Trust, Product and Visualization") "author" (dict "@type" "Person" "name" site.Params.author "url" (site.BaseURL | string)) "mainEntity" $itemList }}
 <script type="application/ld+json">{{ $collection | jsonify | safeJS }}</script>
+
 <section class="page-shell shell insights-page">
   <header class="insights-hero">
     <div>
@@ -62,17 +67,20 @@
     </div>
     <div class="insights-grid">
       {{ range $initialInsights }}
-      {{ $isExternal := hasPrefix .read_more_url "http" }}
-      <article class="insight-card{{ if $isExternal }} insight-card-external{{ else }} insight-card-local{{ end }}" data-insight-card data-publication="{{ .category }}" data-featured="{{ .featured | default false }}" data-date="{{ .date }}" data-search="{{ lower (printf "%s %s %s %s" .title .summary .category (delimit .tags " ")) }}">
-        <div class="insight-card-meta">{{ if ne .source "Local" }}<span class="insight-source">{{ .source }}</span>{{ end }}{{ if .featured }}<b class="insight-featured">Featured</b>{{ end }}<time datetime="{{ .date }}">{{ .project_period | default (time.Format "2006" .date) }}</time></div>
-        <p class="insight-publication">{{ .category }}</p>
-        <h3><a href="{{ .read_more_url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a></h3>
-        <p>{{ .summary }}</p>
-        <div class="tag-row">{{ range first 4 .tags }}<span>{{ . }}</span>{{ end }}</div>
-        <a class="text-link" href="{{ .read_more_url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="Read insight: {{ .title }}{{ if $isExternal }} on {{ .source }}{{ end }}">Read Insight {{ if $isExternal }}↗{{ else }}→{{ end }}</a>
-      </article>
+        {{ $isExternal := hasPrefix .read_more_url "http" }}
+        <article class="insight-card{{ if $isExternal }} insight-card-external{{ else }} insight-card-local{{ end }}" data-insight-card data-publication="{{ .category }}" data-featured="{{ .featured | default false }}" data-date="{{ .date }}" data-search="{{ lower (printf "%s %s %s %s" .title .summary .category (delimit .tags " ")) }}">
+          <div class="insight-card-meta">{{ if ne .source "Local" }}<span class="insight-source">{{ .source }}</span>{{ end }}{{ if .featured }}<b class="insight-featured">Featured</b>{{ end }}<time datetime="{{ .date }}">{{ .project_period | default (time.Format "2006" .date) }}</time></div>
+          <p class="insight-publication">{{ .category }}</p>
+          <h3><a href="{{ .read_more_url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .title }}</a></h3>
+          <p>{{ .summary }}</p>
+          <div class="tag-row">{{ range first 4 .tags }}<span>{{ . }}</span>{{ end }}</div>
+          <div class="insight-card-actions">
+            <a class="text-link" href="{{ .read_more_url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="Read insight: {{ .title }}{{ if $isExternal }} on {{ .source }}{{ end }}">Read Insight {{ if $isExternal }}↗{{ else }}→{{ end }}</a>
+            {{ with .github_url }}<a class="text-link insight-source-code" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>{{ end }}
+          </div>
+        </article>
       {{ else }}
-      <article class="insight-card"><h3>New perspectives are in development.</h3><p>Explore the featured engineering perspective above, or follow Hashnode for the latest technical writing.</p></article>
+        <article class="insight-card"><h3>New perspectives are in development.</h3><p>Explore the featured engineering perspective above, or follow Hashnode for the latest technical writing.</p></article>
       {{ end }}
     </div>
     <p class="empty-state" data-insights-empty hidden>No matching articles found. Try a broader topic or publication.</p>

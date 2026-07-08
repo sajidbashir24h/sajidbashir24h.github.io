@@ -1,0 +1,199 @@
+<section class="airq-console" data-airq-console aria-labelledby="airq-console-title">
+  <style>
+    .airq-console {
+      margin: 2rem 0;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border: 1px solid rgba(255,184,77,.28);
+      border-radius: 28px;
+      color: #f7fff9;
+      background:
+        linear-gradient(135deg, rgba(255,184,77,.13), transparent 32%),
+        linear-gradient(145deg, #101827, #0a1e1c 58%, #152010);
+    }
+
+    .airq-console h2 { margin: 0 0 .45rem; color: #fff; font-size: clamp(1.55rem, 3vw, 2.35rem); }
+    .airq-console p { color: rgba(247,255,249,.76); }
+
+    .airq-console__grid {
+      display: grid;
+      grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .airq-console__tabs {
+      display: grid;
+      gap: .55rem;
+      align-content: start;
+    }
+
+    .airq-tab {
+      width: 100%;
+      padding: .78rem .85rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      background: rgba(255,255,255,.045);
+      color: rgba(247,255,249,.86);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .airq-tab:hover,
+    .airq-tab:focus-visible,
+    .airq-tab[aria-selected="true"] {
+      outline: none;
+      border-color: rgba(124,255,155,.58);
+      background: rgba(124,255,155,.11);
+      color: #fff;
+    }
+
+    .airq-console__panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(240px, 1.1fr);
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.2);
+    }
+
+    .airq-console__panel h3 { margin: 0 0 .5rem; color: #fff; }
+
+    .airq-chipgrid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: .8rem;
+    }
+
+    .airq-chipgrid span {
+      padding: .38rem .55rem;
+      border: 1px solid rgba(124,255,155,.18);
+      border-radius: 999px;
+      background: rgba(124,255,155,.08);
+      color: rgba(247,255,249,.8);
+      font-size: .78rem;
+    }
+
+    .airq-query-card {
+      display: grid;
+      gap: .65rem;
+    }
+
+    .airq-query-row {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: .7rem;
+      align-items: center;
+      color: rgba(247,255,249,.78);
+      font-size: .88rem;
+    }
+
+    .airq-query-row b { color: #ffb84d; }
+
+    .airq-mini-code {
+      margin: 0;
+      padding: .9rem;
+      overflow: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: #07110f;
+      color: #c8ffd7;
+      font-size: .78rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 860px) {
+      .airq-console__grid,
+      .airq-console__panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .airq-query-row { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <h2 id="airq-console-title">Interactive analytics console: two facts, one trusted mart</h2>
+  <p>Switch between the environmental and operational facts to see how the warehouse supports different analytical questions without duplicating geography, time, campaign, or device logic.</p>
+
+  <div class="airq-console__grid">
+    <div class="airq-console__tabs" role="tablist" aria-label="Warehouse fact tables">
+      <button class="airq-tab" type="button" role="tab" aria-selected="true" data-airq-tab="reading">Environmental reading fact</button>
+      <button class="airq-tab" type="button" role="tab" aria-selected="false" data-airq-tab="service">Service operations fact</button>
+      <button class="airq-tab" type="button" role="tab" aria-selected="false" data-airq-tab="quality">Validation and lineage</button>
+    </div>
+
+    <div class="airq-console__panel" role="tabpanel" aria-live="polite">
+      <div>
+        <h3 data-airq-title>Environmental readings</h3>
+        <p data-airq-copy>Captures pollutant readings by day, device geography, parameter, reading mode, and optional campaign assignment.</p>
+        <div class="airq-chipgrid" data-airq-chips>
+          <span>recorded value</span><span>data volume</span><span>quality score</span><span>exceedance flag</span>
+        </div>
+      </div>
+      <div class="airq-query-card">
+        <div class="airq-query-row"><b>Grain</b><span data-airq-grain>one reading event at day-device-parameter-mode level</span></div>
+        <div class="airq-query-row"><b>Dimensions</b><span data-airq-dims>time, device geography, parameter, reading mode, campaign</span></div>
+        <pre class="airq-mini-code" data-airq-code><code>SELECT city, parameter, AVG(recorded_value)
+FROM reading_fact
+JOIN device_geo_dim USING (device_key)
+JOIN parameter_dim USING (parameter_key)
+GROUP BY city, parameter;</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.currentScript.closest('[data-airq-console]');
+      if (!root) return;
+      const data = {
+        reading: {
+          title: 'Environmental readings',
+          copy: 'Captures pollutant readings by day, device geography, parameter, reading mode, and optional campaign assignment.',
+          chips: ['recorded value', 'data volume', 'quality score', 'exceedance flag'],
+          grain: 'one reading event at day-device-parameter-mode level',
+          dims: 'time, device geography, parameter, reading mode, campaign',
+          code: 'SELECT city, parameter, AVG(recorded_value)\\nFROM reading_fact\\nJOIN device_geo_dim USING (device_key)\\nJOIN parameter_dim USING (parameter_key)\\nGROUP BY city, parameter;'
+        },
+        service: {
+          title: 'Service operations',
+          copy: 'Models maintenance cost, duration, quality, technician role at service time, and underqualification flags.',
+          chips: ['service cost', 'duration', 'quality score', 'underqualified flag'],
+          grain: 'one service event at day-device-service-technician level',
+          dims: 'time, device geography, service type, technician role SCD2, campaign',
+          code: 'SELECT role_level, service_type, AVG(duration_minutes)\\nFROM service_fact\\nJOIN technician_role_dim USING (technician_role_key)\\nJOIN service_type_dim USING (service_type_key)\\nGROUP BY role_level, service_type;'
+        },
+        quality: {
+          title: 'Validation and lineage',
+          copy: 'Post-ETL checks verify row counts, foreign-key integrity, domain rules, SCD2 ranges, measure bounds, and campaign links.',
+          chips: ['FK integrity', 'SCD2 overlap check', 'measure ranges', 'PROV-O JSON-LD'],
+          grain: 'one reproducible ETL run with source, script, output, and timestamp evidence',
+          dims: 'staging inputs, SQL plans, warehouse outputs, PostgreSQL and Jupyter agents',
+          code: 'SELECT COUNT(*) AS overlapping_rows\\nFROM technician_role_dim t1\\nJOIN technician_role_dim t2\\n  ON same_employee AND ranges_overlap;'
+        }
+      };
+      const fields = {
+        title: root.querySelector('[data-airq-title]'),
+        copy: root.querySelector('[data-airq-copy]'),
+        chips: root.querySelector('[data-airq-chips]'),
+        grain: root.querySelector('[data-airq-grain]'),
+        dims: root.querySelector('[data-airq-dims]'),
+        code: root.querySelector('[data-airq-code] code')
+      };
+      root.querySelectorAll('[data-airq-tab]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const item = data[button.dataset.airqTab];
+          if (!item) return;
+          root.querySelectorAll('[data-airq-tab]').forEach((b) => b.setAttribute('aria-selected', String(b === button)));
+          fields.title.textContent = item.title;
+          fields.copy.textContent = item.copy;
+          fields.grain.textContent = item.grain;
+          fields.dims.textContent = item.dims;
+          fields.code.textContent = item.code;
+          fields.chips.innerHTML = item.chips.map((chip) => `<span>${chip}</span>`).join('');
+        });
+      });
+    })();
+  </script>
+</section>

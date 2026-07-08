@@ -1,0 +1,128 @@
+<section class="ml-audit-map" aria-labelledby="ml-audit-map-title">
+  <style>
+    .ml-audit-map {
+      margin: 2rem 0;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border: 1px solid rgba(170, 132, 255, .28);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(170,132,255,.16), transparent 32%),
+        linear-gradient(150deg, #130f24, #081827 58%, #0d1b18);
+      color: #f7f2ff;
+    }
+
+    .ml-audit-map h2 { margin: 0 0 .45rem; color: #fff; font-size: clamp(1.55rem, 3vw, 2.3rem); }
+    .ml-audit-map p { color: rgba(247,242,255,.76); }
+
+    .ml-audit-map__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(190px, 1fr));
+      gap: .8rem;
+      margin-top: 1rem;
+      overflow-x: auto;
+      padding-bottom: .25rem;
+    }
+
+    .ml-audit-lane {
+      min-width: 190px;
+      padding: .9rem;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.045);
+    }
+
+    .ml-audit-lane h3 {
+      margin: 0 0 .75rem;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .ml-audit-token {
+      display: block;
+      margin: .45rem 0;
+      padding: .55rem .65rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(0,0,0,.2);
+      color: rgba(247,242,255,.82);
+      font-size: .86rem;
+    }
+
+    .ml-audit-token b {
+      display: block;
+      color: #aef7d1;
+      font-size: .78rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .ml-audit-map__questions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+
+    .ml-audit-question {
+      padding: .9rem;
+      border-radius: 20px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .ml-audit-question strong { display: block; color: #ffd166; }
+    .ml-audit-question span { color: rgba(247,242,255,.74); font-size: .9rem; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ml-audit-token { animation: ml-audit-rise .8s ease both; }
+      .ml-audit-token:nth-child(3) { animation-delay: .08s; }
+      .ml-audit-token:nth-child(4) { animation-delay: .16s; }
+    }
+
+    @keyframes ml-audit-rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .ml-audit-map__grid { grid-template-columns: repeat(4, 210px); }
+      .ml-audit-map__questions { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <h2 id="ml-audit-map-title">The audit map: turn every model claim into a traceable question</h2>
+  <p>A provenance-first workflow is less about drawing a pretty graph and more about giving reviewers a reliable path from a published number back to the exact experiment that produced it.</p>
+
+  <div class="ml-audit-map__grid" aria-label="Machine learning provenance audit map">
+    <div class="ml-audit-lane">
+      <h3>1. Claim</h3>
+      <span class="ml-audit-token"><b>Metric</b>accuracy, recall, F1, latency</span>
+      <span class="ml-audit-token"><b>Figure</b>confusion matrix or report chart</span>
+      <span class="ml-audit-token"><b>Decision</b>model accepted, rejected, or monitored</span>
+    </div>
+    <div class="ml-audit-lane">
+      <h3>2. Evidence</h3>
+      <span class="ml-audit-token"><b>Run</b>training and evaluation activity</span>
+      <span class="ml-audit-token"><b>Inputs</b>dataset, split, features, parameters</span>
+      <span class="ml-audit-token"><b>Outputs</b>model, metrics, figures, report</span>
+    </div>
+    <div class="ml-audit-lane">
+      <h3>3. Risk checks</h3>
+      <span class="ml-audit-token"><b>Leakage</b>subject, time, account, or device overlap</span>
+      <span class="ml-audit-token"><b>Drift</b>class distribution or feature shift</span>
+      <span class="ml-audit-token"><b>Fairness</b>underperforming groups or segments</span>
+    </div>
+    <div class="ml-audit-lane">
+      <h3>4. Controls</h3>
+      <span class="ml-audit-token"><b>Manifest</b>versioned experiment summary</span>
+      <span class="ml-audit-token"><b>Registry</b>approved artifact lineage</span>
+      <span class="ml-audit-token"><b>Monitoring</b>thresholds and review triggers</span>
+    </div>
+  </div>
+
+  <div class="ml-audit-map__questions">
+    <div class="ml-audit-question"><strong>Before publishing</strong><span>Can a reviewer reproduce the metric without asking the author what happened?</span></div>
+    <div class="ml-audit-question"><strong>Before deploying</strong><span>Can a team identify which data and split produced the candidate model?</span></div>
+    <div class="ml-audit-question"><strong>After drift</strong><span>Can a later run be compared against the same evidence contract?</span></div>
+  </div>
+</section>

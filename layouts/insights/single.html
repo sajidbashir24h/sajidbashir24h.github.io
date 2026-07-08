@@ -1,7 +1,41 @@
 {{ define "main" }}
-{{ $related := slice }}{{ $architectures := site.GetPage "/architectures" }}{{ with $architectures.Resources.GetMatch "architectures.json" }}{{ $catalog := transform.Unmarshal . }}{{ range $catalog.projects }}{{ $project := . }}{{ range .related_insights }}{{ if eq . $.RelPermalink }}{{ $related = $related | append $project }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ $related := slice }}
+{{ $architectures := site.GetPage "/architectures" }}
+{{ with $architectures.Resources.GetMatch "architectures.json" }}
+  {{ $catalog := transform.Unmarshal . }}
+  {{ range $catalog.projects }}
+    {{ $project := . }}
+    {{ range .related_insights }}
+      {{ if eq . $.RelPermalink }}
+        {{ $related = $related | append $project }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
 <article class="page-shell shell narrow insight-article">
-  <header class="page-intro"><p class="eyebrow">Engineering insight</p><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}<p class="architecture-card-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 January 2006" }}</time> · Muhammad Sajid Bashir</p></header>
-  <div class="prose">{{ .Content }}{{ with $related }}<section class="case-related"><p class="eyebrow">Related architectures</p><h2>See the principle applied in practice.</h2>{{ range . }}<a href="{{ .detail_url }}"><strong>{{ .title }}</strong><span>{{ .summary }}</span><em>View Case Study →</em></a>{{ end }}</section>{{ end }}</div>
+  <header class="page-intro">
+    <p class="eyebrow">Engineering insight</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    <p class="architecture-card-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 January 2006" }}</time> · Muhammad Sajid Bashir</p>
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+    {{ with $related }}
+      <section class="case-related">
+        <p class="eyebrow">Related architectures</p>
+        <h2>See the principle applied in practice.</h2>
+        {{ range . }}
+          <a href="{{ .detail_url }}">
+            <strong>{{ .title }}</strong>
+            <span>{{ .summary }}</span>
+            <em>View Case Study →</em>
+          </a>
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
 </article>
 {{ end }}

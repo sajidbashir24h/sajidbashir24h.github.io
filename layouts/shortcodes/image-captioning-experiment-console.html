@@ -1,0 +1,215 @@
+<section class="ic-console" data-ic-console aria-labelledby="ic-console-title">
+  <style>
+    .ic-console {
+      margin: 2rem 0;
+      padding: clamp(1rem, 2.4vw, 1.5rem);
+      border: 1px solid rgba(255, 209, 102, .28);
+      border-radius: 28px;
+      color: #f8fbff;
+      background:
+        linear-gradient(135deg, rgba(255, 209, 102, .13), transparent 33%),
+        linear-gradient(150deg, #101827, #11152d 52%, #071a24);
+    }
+
+    .ic-console h2 { margin: 0 0 .45rem; color: #fff; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+    .ic-console p { color: rgba(248, 251, 255, .75); }
+
+    .ic-console__grid {
+      display: grid;
+      grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .ic-config-list {
+      display: grid;
+      gap: .5rem;
+      align-content: start;
+    }
+
+    .ic-config-button {
+      width: 100%;
+      padding: .75rem .85rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      color: rgba(248,251,255,.86);
+      background: rgba(255,255,255,.045);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .ic-config-button:hover,
+    .ic-config-button:focus-visible,
+    .ic-config-button[aria-selected="true"] {
+      outline: none;
+      border-color: rgba(77,243,255,.62);
+      background: rgba(77,243,255,.11);
+      color: #fff;
+    }
+
+    .ic-result-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(240px, 1.1fr);
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      background: rgba(0,0,0,.2);
+    }
+
+    .ic-result-panel h3 { margin: 0 0 .5rem; color: #fff; }
+
+    .ic-result-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+    }
+
+    .ic-result-stat {
+      padding: .8rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .ic-result-stat b {
+      display: block;
+      color: #ffd166;
+      font-size: 1.2rem;
+    }
+
+    .ic-result-stat span {
+      color: rgba(248,251,255,.72);
+      font-size: .82rem;
+    }
+
+    .ic-chart {
+      display: grid;
+      gap: .58rem;
+    }
+
+    .ic-chart-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 58px;
+      gap: .62rem;
+      align-items: center;
+      color: rgba(248,251,255,.78);
+      font-size: .84rem;
+    }
+
+    .ic-bar {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+    }
+
+    .ic-bar span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4df3ff, #ff4fd8, #ffd166);
+    }
+
+    .ic-warning {
+      margin-top: .85rem;
+      padding: .8rem;
+      border: 1px solid rgba(255, 79, 216, .22);
+      border-radius: 18px;
+      background: rgba(255, 79, 216, .08);
+      color: rgba(248,251,255,.78);
+      font-size: .9rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ic-bar span { animation: icBarGrow 1.2s ease both; }
+    }
+
+    @keyframes icBarGrow {
+      from { width: 0; }
+      to { width: var(--w); }
+    }
+
+    @media (max-width: 880px) {
+      .ic-console__grid,
+      .ic-result-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .ic-result-stats,
+      .ic-chart-row { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <h2 id="ic-console-title">Interactive experiment console: seven model configurations</h2>
+  <p>Select a configuration to see why the best portfolio lesson was not "make the model bigger"; it was "match capacity, data, and memory."</p>
+
+  <div class="ic-console__grid">
+    <div class="ic-config-list" role="tablist" aria-label="Image captioning model configurations">
+      <button class="ic-config-button" type="button" role="tab" aria-selected="true" data-config="finetune">finetune_2layer</button>
+      <button class="ic-config-button" type="button" role="tab" aria-selected="false" data-config="deep">deep_3layer</button>
+      <button class="ic-config-button" type="button" role="tab" aria-selected="false" data-config="local">2gb_local_gpu</button>
+      <button class="ic-config-button" type="button" role="tab" aria-selected="false" data-config="baseline">baseline_1layer</button>
+      <button class="ic-config-button" type="button" role="tab" aria-selected="false" data-config="standard">standard_2layer</button>
+      <button class="ic-config-button" type="button" role="tab" aria-selected="false" data-config="conservative">conservative_2layer</button>
+      <button class="ic-config-button" type="button" role="tab" aria-selected="false" data-config="large">large_2layer_512</button>
+    </div>
+
+    <div class="ic-result-panel" role="tabpanel" aria-live="polite">
+      <div>
+        <h3 data-ic-name>finetune_2layer</h3>
+        <p data-ic-note>Selected as the best combined model: 384 dimensions, two LSTM layers, 0.4 dropout, slower learning rate, and 25 epochs.</p>
+        <div class="ic-result-stats">
+          <div class="ic-result-stat"><b data-ic-bleu>0.1933</b><span>BLEU-1</span></div>
+          <div class="ic-result-stat"><b data-ic-loss>3.2891</b><span>validation loss</span></div>
+          <div class="ic-result-stat"><b data-ic-rank>1/7</b><span>overall rank</span></div>
+          <div class="ic-result-stat"><b data-ic-shape>384 x 2</b><span>embedding x layers</span></div>
+        </div>
+        <div class="ic-warning" data-ic-risk>Balanced capacity avoided the 512-dimensional overfitting failure while improving robustness beyond the simple baseline.</div>
+      </div>
+      <div class="ic-chart" aria-label="BLEU-1 score comparison">
+        <div class="ic-chart-row"><span>2gb local</span><div class="ic-bar"><span style="--w:100%"></span></div><span>0.1951</span></div>
+        <div class="ic-chart-row"><span>deep 3-layer</span><div class="ic-bar"><span style="--w:99%"></span></div><span>0.1941</span></div>
+        <div class="ic-chart-row"><span>finetune</span><div class="ic-bar"><span style="--w:99%"></span></div><span>0.1933</span></div>
+        <div class="ic-chart-row"><span>baseline</span><div class="ic-bar"><span style="--w:98%"></span></div><span>0.1906</span></div>
+        <div class="ic-chart-row"><span>standard</span><div class="ic-bar"><span style="--w:97%"></span></div><span>0.1893</span></div>
+        <div class="ic-chart-row"><span>conservative</span><div class="ic-bar"><span style="--w:95%"></span></div><span>0.1853</span></div>
+        <div class="ic-chart-row"><span>large 512</span><div class="ic-bar"><span style="--w:82%"></span></div><span>0.1592</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.currentScript.closest('[data-ic-console]');
+      if (!root) return;
+      const configs = {
+        finetune: ['finetune_2layer', '0.1933', '3.2891', '1/7', '384 x 2', 'Selected as the best combined model: 384 dimensions, two LSTM layers, 0.4 dropout, slower learning rate, and 25 epochs.', 'Balanced capacity avoided the 512-dimensional overfitting failure while improving robustness beyond the simple baseline.'],
+        deep: ['deep_3layer', '0.1941', '3.4157', '2/7', '256 x 3', 'Strong BLEU score and best BLEU-4, but higher validation loss indicated overfitting from the third LSTM layer.', 'Useful evidence that more depth can improve sequence overlap while hurting generalization.'],
+        local: ['2gb_local_gpu', '0.1951', '3.3558', '3/7', '256 x 1', 'A compact frozen-encoder model trained on a 2GB Quadro GPU and still ranked competitively.', 'The strongest proof that freezing the encoder made serious experimentation possible on limited hardware.'],
+        baseline: ['baseline_1layer', '0.1906', '3.3337', '4/7', '256 x 1', 'Standard single-layer baseline trained on the larger Kaggle GPU environment.', 'A stable reference point for checking whether extra capacity actually helped.'],
+        standard: ['standard_2layer', '0.1893', '3.2815', '5/7', '256 x 2', 'Two-layer version with good validation loss but weaker BLEU than expected.', 'Shows why validation loss and caption overlap should be interpreted together.'],
+        conservative: ['conservative_2layer', '0.1853', '3.4260', '6/7', '256 x 2', 'Lower-performing two-layer setup that did not provide enough effective optimization benefit.', 'Conservative settings can underfit or converge too slowly for the available training window.'],
+        large: ['large_2layer_512', '0.1592', '3.6912', '7/7', '512 x 2', 'Highest-capacity model and worst result; the 512-dimensional setup overfit the Flickr8k scale.', 'The clearest warning: bigger is not better when data and regularization do not support it.']
+      };
+      const fields = {
+        name: root.querySelector('[data-ic-name]'),
+        bleu: root.querySelector('[data-ic-bleu]'),
+        loss: root.querySelector('[data-ic-loss]'),
+        rank: root.querySelector('[data-ic-rank]'),
+        shape: root.querySelector('[data-ic-shape]'),
+        note: root.querySelector('[data-ic-note]'),
+        risk: root.querySelector('[data-ic-risk]')
+      };
+      root.querySelectorAll('[data-config]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const item = configs[button.dataset.config];
+          if (!item) return;
+          root.querySelectorAll('[data-config]').forEach((b) => b.setAttribute('aria-selected', String(b === button)));
+          [fields.name.textContent, fields.bleu.textContent, fields.loss.textContent, fields.rank.textContent, fields.shape.textContent, fields.note.textContent, fields.risk.textContent] = item;
+        });
+      });
+    })();
+  </script>
+</section>
