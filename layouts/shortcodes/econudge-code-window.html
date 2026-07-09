@@ -1,0 +1,26 @@
+<section class="eco-code" aria-label="EcoNudge implementation code window">
+  <style>
+    .eco-code{position:relative;margin:2rem 0;border-radius:24px;padding:1px;background:linear-gradient(120deg,#34d399,#60a5fa,#facc15,#34d399);box-shadow:0 22px 60px rgba(15,23,42,.16);animation:ecoCodeBorder 8s linear infinite;background-size:300% 300%}
+    .eco-code__inner{overflow:hidden;border-radius:23px;background:#04130f;color:#d9fff0}.eco-code__bar{display:flex;gap:.45rem;align-items:center;padding:.72rem .9rem;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035)}.eco-code__bar i{width:10px;height:10px;border-radius:50%;background:#fb7185}.eco-code__bar i:nth-child(2){background:#facc15}.eco-code__bar i:nth-child(3){background:#34d399}.eco-code__bar strong{margin-left:auto;color:#a7f3d0;font:850 .68rem/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .eco-code pre{margin:0;overflow:auto;padding:1rem;color:#c7f9df;font-size:.76rem;line-height:1.72}.eco-code code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.eco-code .kw{color:#60a5fa}.eco-code .fn{color:#facc15}.eco-code .cm{color:#7da795}.eco-code .st{color:#86efac}.eco-code .num{color:#fda4af}
+    @keyframes ecoCodeBorder{50%{background-position:100% 50%}}@media(prefers-reduced-motion:reduce){.eco-code{animation:none!important}}
+  </style>
+  <div class="eco-code__inner">
+    <div class="eco-code__bar"><i></i><i></i><i></i><strong>econudge_scoring.py</strong></div>
+<pre><code><span class="cm"># Feature engineering: examples validated in Notebook 05</span>
+tx_recency_days        = ref_date - t_dat
+price_log1p            = log1p(price)
+return_risk_proxy      = <span class="num">0.70</span> * behavior_risk + <span class="num">0.30</span> * price_deviation_risk
+loyalty_proxy          = <span class="num">0.70</span> * repeat_norm + <span class="num">0.30</span> * (1 - recency_norm)
+eco_score_raw          = <span class="num">0.30</span> * deadstock + <span class="num">0.20</span> * margin + <span class="num">0.20</span> * loyalty \
+                       + <span class="num">0.15</span> * (1 - return_risk) + <span class="num">0.15</span> * (1 - popularity_norm)
+
+<span class="cm"># Runtime ranking: baseline relevance stays visible</span>
+final_score = w_baseline * baseline_relevance \
+            + sum(w_strategy[name] * normalized_signal[name] for name in active_strategies)
+
+<span class="cm"># Guardrail: cold-start path uses TF-IDF similarity and disables sustainable reranking</span>
+if use_case == <span class="st">"coldstart_content_fallback"</span>:
+    sustainable_enabled = False</code></pre>
+  </div>
+</section>

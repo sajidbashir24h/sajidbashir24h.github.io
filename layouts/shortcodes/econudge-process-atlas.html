@@ -1,0 +1,26 @@
+<section class="eco-atlas" aria-label="EcoNudge notebook-backed process atlas">
+  <style>
+    .eco-atlas{position:relative;overflow:hidden;margin:2rem 0;padding:1.1rem;border:1px solid rgba(52,211,153,.28);border-radius:28px;background:linear-gradient(135deg,#fbfffd,#ecfdf5 50%,#eef6ff);box-shadow:0 20px 55px rgba(15,23,42,.08)}
+    .eco-atlas::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.04) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(120deg,#000,transparent 80%);pointer-events:none}
+    .eco-atlas__head{position:relative;z-index:1;display:flex;justify-content:space-between;gap:1rem;align-items:end;margin-bottom:1rem}
+    .eco-atlas__head h3{margin:.2rem 0;color:#052e22;font-size:clamp(1.45rem,3vw,2.45rem);line-height:1.08}.eco-atlas__head p{max-width:70ch;color:#526173;line-height:1.7}.eco-atlas__badge{padding:.45rem .65rem;border-radius:999px;background:#052e22;color:#d1fae5;font:850 .64rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+    .eco-atlas__grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);gap:.65rem}.eco-atlas__card{position:relative;overflow:hidden;min-height:205px;padding:.9rem;border:1px solid rgba(15,23,42,.08);border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 12px 28px rgba(15,23,42,.06)}
+    .eco-atlas__card::after{content:"";position:absolute;right:-35px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.22),transparent 68%);transition:.25s ease}.eco-atlas__card:hover::after{transform:scale(1.25)}
+    .eco-atlas__card i{display:grid;width:2rem;height:2rem;place-items:center;margin-bottom:.65rem;border-radius:50%;background:linear-gradient(135deg,#10b981,#2563eb);color:#fff;font-style:normal;font-weight:950}.eco-atlas__card strong{display:block;color:#0f172a;font-size:.9rem}.eco-atlas__card span{display:block;margin-top:.4rem;color:#64748b;font-size:.72rem;line-height:1.55}.eco-atlas__card b{display:inline-flex;margin-top:.6rem;padding:.28rem .45rem;border-radius:999px;background:#dcfce7;color:#065f46;font-size:.58rem;text-transform:uppercase;letter-spacing:.06em}
+    .eco-atlas__rail{position:relative;z-index:1;margin-top:1rem;padding:.8rem;border-radius:18px;background:#052e22;color:#d9fff0;font:750 .72rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.eco-atlas__rail em{color:#facc15;font-style:normal}.eco-atlas__rail span{color:#86efac}
+    @media(max-width:1050px){.eco-atlas__grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.eco-atlas__head{display:block}.eco-atlas__badge{display:inline-flex;margin-top:.5rem}.eco-atlas__grid{grid-template-columns:1fr}}
+  </style>
+  <div class="eco-atlas__head">
+    <div><p class="eyebrow">Notebook-backed implementation map</p><h3>Six notebooks, one reproducible recommender-system workflow.</h3><p>The case study follows the actual project flow: problem framing, data engineering, model training, evaluation, logic validation, and an automated pipeline.</p></div>
+    <span class="eco-atlas__badge">01 → 06 verified flow</span>
+  </div>
+  <div class="eco-atlas__grid">
+    <article class="eco-atlas__card"><i>01</i><strong>Frontface narrative</strong><span>Problem definition, SDG fit, stakeholders, design tensions, scoring equation, evidence checklist, and final interpretation.</span><b>strategy</b></article>
+    <article class="eco-atlas__card"><i>02</i><strong>Data engineering</strong><span>Raw audit, sampling design, anomaly checks, type casting, feature engineering, train/test split, RAG metadata, and validation exports.</span><b>pipeline</b></article>
+    <article class="eco-atlas__card"><i>03</i><strong>Modeling</strong><span>Item-item CF, implicit matrix factorization, TF-IDF cold-start fallback, modeling summary, and strategy-aware reranking.</span><b>models</b></article>
+    <article class="eco-atlas__card"><i>04</i><strong>Evaluation</strong><span>Evaluation cohort, candidate set, baseline and EcoNudge predictions, Precision/Recall/NDCG, beyond-accuracy metrics, and plots.</span><b>metrics</b></article>
+    <article class="eco-atlas__card"><i>05</i><strong>Logic validation</strong><span>Formula traceability, business pillars, acceptance logic, experiment interpretation, runtime flow, and result-level actions.</span><b>audit</b></article>
+    <article class="eco-atlas__card"><i>06</i><strong>Automation</strong><span>End-to-end orchestration gates for data engineering, modeling, evaluation exports, and run outcome validation.</span><b>release</b></article>
+  </div>
+  <div class="eco-atlas__rail"><em>raw data</em> → <span>contracted features</span> → <span>baseline relevance</span> → <span>strategy signals</span> → <span>reranked top-K</span> → <span>evaluation evidence</span> → <em>Streamlit control room</em></div>
+</section>

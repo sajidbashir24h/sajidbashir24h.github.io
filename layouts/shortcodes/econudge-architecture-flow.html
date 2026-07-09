@@ -1,0 +1,344 @@
+<section class="eco-arch-flow" aria-labelledby="eco-arch-flow-title">
+  <style>
+    .eco-arch-flow {
+      --eco-bg: #07111f;
+      --eco-panel: rgba(10, 22, 39, 0.88);
+      --eco-line: rgba(148, 244, 223, 0.24);
+      --eco-text: #eafffb;
+      --eco-muted: #a7bdd1;
+      --eco-green: #7cffb2;
+      --eco-cyan: #39e6ff;
+      --eco-violet: #b779ff;
+      --eco-amber: #ffd36e;
+      --eco-pink: #ff6fcf;
+      position: relative;
+      overflow: hidden;
+      margin: clamp(2rem, 4vw, 3.6rem) 0;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border: 1px solid rgba(124, 255, 178, 0.22);
+      border-radius: 28px;
+      color: var(--eco-text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(57, 230, 255, 0.20), transparent 34%),
+        radial-gradient(circle at 86% 18%, rgba(183, 121, 255, 0.18), transparent 30%),
+        radial-gradient(circle at 55% 92%, rgba(124, 255, 178, 0.13), transparent 34%),
+        linear-gradient(135deg, #06101e 0%, #091526 46%, #0d1624 100%);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+    }
+
+    .eco-arch-flow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 78%);
+      pointer-events: none;
+    }
+
+    .eco-arch-flow__header,
+    .eco-arch-flow__grid,
+    .eco-arch-flow__legend {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eco-arch-flow__eyebrow {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      color: var(--eco-green);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eco-arch-flow__eyebrow::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      background: var(--eco-green);
+      box-shadow: 0 0 22px var(--eco-green);
+    }
+
+    .eco-arch-flow h3 {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      line-height: 1.08;
+    }
+
+    .eco-arch-flow__header p {
+      max-width: 78ch;
+      margin: 0.85rem 0 0;
+      color: var(--eco-muted);
+      font-size: 0.98rem;
+    }
+
+    .eco-arch-flow__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .eco-arch-flow__stage {
+      position: relative;
+      min-height: 190px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+        var(--eco-panel);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .eco-arch-flow__stage::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -1.05rem;
+      width: 1.05rem;
+      height: 2px;
+      background: linear-gradient(90deg, var(--stage-color), transparent);
+      opacity: 0.75;
+    }
+
+    .eco-arch-flow__stage:nth-child(4)::after,
+    .eco-arch-flow__stage:nth-child(8)::after {
+      display: none;
+    }
+
+    .eco-arch-flow__stage[data-tone="cyan"] { --stage-color: var(--eco-cyan); }
+    .eco-arch-flow__stage[data-tone="green"] { --stage-color: var(--eco-green); }
+    .eco-arch-flow__stage[data-tone="amber"] { --stage-color: var(--eco-amber); }
+    .eco-arch-flow__stage[data-tone="violet"] { --stage-color: var(--eco-violet); }
+    .eco-arch-flow__stage[data-tone="pink"] { --stage-color: var(--eco-pink); }
+
+    .eco-arch-flow__num {
+      display: inline-grid;
+      place-items: center;
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 14px;
+      color: #04111d;
+      background: var(--stage-color);
+      font-weight: 900;
+      box-shadow: 0 0 24px color-mix(in srgb, var(--stage-color), transparent 35%);
+    }
+
+    .eco-arch-flow__stage h4 {
+      margin: 0.85rem 0 0.45rem;
+      color: #ffffff;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .eco-arch-flow__stage p {
+      margin: 0;
+      color: var(--eco-muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .eco-arch-flow__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.75rem;
+    }
+
+    .eco-arch-flow__chips span {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.22rem 0.5rem;
+      color: #dff9ff;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+
+    .eco-arch-flow__rail {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 0.85rem;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .eco-arch-flow__rail i {
+      position: absolute;
+      top: 50%;
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 999px;
+      background: var(--stage-color);
+      box-shadow: 0 0 18px var(--stage-color);
+      transform: translate(-1rem, -50%);
+      animation: eco-arch-pulse 3.7s linear infinite;
+    }
+
+    .eco-arch-flow__stage:nth-child(2) .eco-arch-flow__rail i { animation-delay: 0.25s; }
+    .eco-arch-flow__stage:nth-child(3) .eco-arch-flow__rail i { animation-delay: 0.5s; }
+    .eco-arch-flow__stage:nth-child(4) .eco-arch-flow__rail i { animation-delay: 0.75s; }
+    .eco-arch-flow__stage:nth-child(5) .eco-arch-flow__rail i { animation-delay: 1s; }
+    .eco-arch-flow__stage:nth-child(6) .eco-arch-flow__rail i { animation-delay: 1.25s; }
+    .eco-arch-flow__stage:nth-child(7) .eco-arch-flow__rail i { animation-delay: 1.5s; }
+    .eco-arch-flow__stage:nth-child(8) .eco-arch-flow__rail i { animation-delay: 1.75s; }
+
+    @keyframes eco-arch-pulse {
+      0% { left: 0; opacity: 0; }
+      12% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+
+    .eco-arch-flow__legend {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .eco-arch-flow__legend div {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 0.85rem;
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--eco-muted);
+      font-size: 0.86rem;
+    }
+
+    .eco-arch-flow__legend strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #ffffff;
+    }
+
+    @media (max-width: 980px) {
+      .eco-arch-flow__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .eco-arch-flow__stage:nth-child(even)::after {
+        display: none;
+      }
+
+      .eco-arch-flow__stage:nth-child(4)::after {
+        display: block;
+      }
+
+      .eco-arch-flow__legend {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .eco-arch-flow__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .eco-arch-flow__stage::after {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .eco-arch-flow__rail i {
+        animation: none;
+        left: 50%;
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <div class="eco-arch-flow__header">
+    <span class="eco-arch-flow__eyebrow">Running architecture map</span>
+    <h3 id="eco-arch-flow-title">From raw fashion events to sustainable top-K recommendations</h3>
+    <p>
+      The system keeps recommendation relevance, sustainability objectives, and business controls separated.
+      Data artifacts move left to right; strategy signals only enter after the baseline model has produced a candidate pool.
+    </p>
+  </div>
+
+  <div class="eco-arch-flow__grid" role="list" aria-label="EcoNudge end-to-end architecture stages">
+    <article class="eco-arch-flow__stage" data-tone="cyan" role="listitem">
+      <span class="eco-arch-flow__num">01</span>
+      <h4>Raw H&amp;M event files</h4>
+      <p>Transactions, article metadata, and customer attributes define the behavioral and catalog foundation.</p>
+      <div class="eco-arch-flow__chips"><span>transactions</span><span>articles</span><span>customers</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+
+    <article class="eco-arch-flow__stage" data-tone="green" role="listitem">
+      <span class="eco-arch-flow__num">02</span>
+      <h4>Data engineering factory</h4>
+      <p>Notebook logic and <code>src/data_factory.py</code> prepare samples, splits, features, validation reports, and RAG metadata.</p>
+      <div class="eco-arch-flow__chips"><span>EDA</span><span>parquet</span><span>contracts</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+
+    <article class="eco-arch-flow__stage" data-tone="amber" role="listitem">
+      <span class="eco-arch-flow__num">03</span>
+      <h4>Strategy feature layer</h4>
+      <p>Deadstock, margin, return-risk, logistics, loyalty, novelty, and sustainability proxies become explicit scoring signals.</p>
+      <div class="eco-arch-flow__chips"><span>eco score</span><span>risk proxy</span><span>loyalty</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+
+    <article class="eco-arch-flow__stage" data-tone="violet" role="listitem">
+      <span class="eco-arch-flow__num">04</span>
+      <h4>Baseline model ensemble</h4>
+      <p>Item-item collaborative filtering, SVD matrix factorization, and TF-IDF cold-start similarity generate initial candidates.</p>
+      <div class="eco-arch-flow__chips"><span>CF</span><span>SVD</span><span>TF-IDF</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+
+    <article class="eco-arch-flow__stage" data-tone="pink" role="listitem">
+      <span class="eco-arch-flow__num">05</span>
+      <h4>Candidate pool join</h4>
+      <p>Model scores are joined with article features so every candidate carries relevance plus sustainability/business evidence.</p>
+      <div class="eco-arch-flow__chips"><span>top candidates</span><span>feature joins</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+
+    <article class="eco-arch-flow__stage" data-tone="green" role="listitem">
+      <span class="eco-arch-flow__num">06</span>
+      <h4>EcoNudge reranker</h4>
+      <p>Weighted objectives rebalance the list through deadstock, margin, return, logistics, and loyalty strategy modes.</p>
+      <div class="eco-arch-flow__chips"><span>multi-objective</span><span>weights</span><span>policy</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+
+    <article class="eco-arch-flow__stage" data-tone="cyan" role="listitem">
+      <span class="eco-arch-flow__num">07</span>
+      <h4>Evaluation cockpit</h4>
+      <p>Precision, recall, NDCG, novelty, diversity, coverage, and explainability checks compare baseline vs. sustainable ranking.</p>
+      <div class="eco-arch-flow__chips"><span>NDCG@10</span><span>coverage</span><span>diversity</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+
+    <article class="eco-arch-flow__stage" data-tone="amber" role="listitem">
+      <span class="eco-arch-flow__num">08</span>
+      <h4>Streamlit decision demo</h4>
+      <p>The control-room interface lets users select models, tune strategy weights, inspect rank shifts, and review explanations.</p>
+      <div class="eco-arch-flow__chips"><span>demo</span><span>rank shifts</span><span>explanations</span></div>
+      <div class="eco-arch-flow__rail" aria-hidden="true"><i></i></div>
+    </article>
+  </div>
+
+  <div class="eco-arch-flow__legend" aria-label="Architecture design principles">
+    <div><strong>Relevance first</strong> Baseline recommenders retrieve plausible items before sustainability trade-offs are applied.</div>
+    <div><strong>Policy explicit</strong> Every business or sustainability lever is modeled as a visible, tunable signal rather than hidden magic.</div>
+    <div><strong>Evidence-backed output</strong> Evaluation and explanation artifacts show how the final top-K differs from the baseline.</div>
+  </div>
+</section>
