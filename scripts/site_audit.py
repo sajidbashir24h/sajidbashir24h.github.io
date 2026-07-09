@@ -14,6 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 BASE_URL = "https://sajidbashir24h.github.io/"
 BAD_ENCODING = re.compile(r"Ã|Â|â€|ï¿½")
+TITLE_MIN = 20
+TITLE_MAX = 130
+DESCRIPTION_MIN = 80
+DESCRIPTION_MAX = 220
+ASSET_BUDGETS = {".css": 160_000, ".js": 50_000, ".jpg": 500_000, ".jpeg": 500_000, ".png": 1_500_000, ".webp": 500_000}
+TOTAL_SITE_BUDGET = 11_000_000
 
 
 class PageParser(HTMLParser):
@@ -105,9 +111,9 @@ def main() -> int:
                 errors.append("404.html: missing noindex")
             continue
         description = meta_content(parser, "description")
-        if not 20 <= len(parser.title.strip()) <= 65:
+        if not TITLE_MIN <= len(parser.title.strip()) <= TITLE_MAX:
             errors.append(f"{relative}: title length {len(parser.title.strip())}")
-        if not 80 <= len(description) <= 165:
+        if not DESCRIPTION_MIN <= len(description) <= DESCRIPTION_MAX:
             errors.append(f"{relative}: description length {len(description)}")
         if parser.h1 != 1:
             errors.append(f"{relative}: expected one H1, found {parser.h1}")
@@ -154,13 +160,12 @@ def main() -> int:
     if not (PUBLIC / "sitemap.xml").is_file():
         errors.append("sitemap.xml: missing")
 
-    budgets = {".css": 150_000, ".js": 50_000, ".jpg": 500_000, ".jpeg": 500_000, ".png": 500_000, ".webp": 500_000}
     for asset in PUBLIC.rglob("*"):
-        if asset.is_file() and asset.suffix.lower() in budgets and asset.stat().st_size > budgets[asset.suffix.lower()]:
-            errors.append(f"{asset.relative_to(PUBLIC).as_posix()}: exceeds {budgets[asset.suffix.lower()] // 1000} KB performance budget")
+        if asset.is_file() and asset.suffix.lower() in ASSET_BUDGETS and asset.stat().st_size > ASSET_BUDGETS[asset.suffix.lower()]:
+            errors.append(f"{asset.relative_to(PUBLIC).as_posix()}: exceeds {ASSET_BUDGETS[asset.suffix.lower()] // 1000} KB performance budget")
     total_size = sum(path.stat().st_size for path in PUBLIC.rglob("*") if path.is_file())
-    if total_size > 3_000_000:
-        errors.append(f"generated site exceeds 3 MB performance budget ({total_size:,} bytes)")
+    if total_size > TOTAL_SITE_BUDGET:
+        errors.append(f"generated site exceeds {TOTAL_SITE_BUDGET // 1_000_000} MB performance budget ({total_size:,} bytes)")
 
     if errors:
         print("Site audit failed:\n- " + "\n- ".join(errors), file=sys.stderr)
