@@ -1,5 +1,24 @@
 [
   {
+    "title": "Multi-Objective Recommender Systems",
+    "date": "2026-07-08",
+    "source": "Local",
+    "summary": "A practical pattern for recommender systems that preserve relevance while making business, sustainability, fairness, and explainability trade-offs visible.",
+    "tags": [
+      "Recommender Systems",
+      "Responsible AI",
+      "Sustainable Commerce",
+      "Multi-Objective Ranking",
+      "Explainable AI",
+      "Evaluation"
+    ],
+    "read_more_url": "/insights/articles/multi-objective-sustainable-recommenders/",
+    "featured": true,
+    "showHomePage": true,
+    "category": "AI Strategy",
+    "project_period": "2026"
+  },
+  {
     "title": "Designing Trustworthy Analytics Data Marts with Star Schemas and Lineage",
     "date": "2026-07-08",
     "tags": [
@@ -410,8 +429,8 @@
       "Tutorial"
     ],
     "source": "Hashnode",
-    "featured": true,
-    "showHomePage": true,
+    "featured": false,
+    "showHomePage": false,
     "category": "Cloud & Platform Engineering",
     "summary": "A step-by-step AWS architecture runbook for moving from manual cloud setup to a documented, repeatable, and scalable web application deployment.",
     "read_more_url": "https://cloud-sajidbashir24h.hashnode.dev/aws-scalable-web-app-runbook",

@@ -36,6 +36,15 @@
         {{ with .Params.linkedin_article_url }}
           <a class="case-source-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Read on LinkedIn <i>↗</i></a>
         {{ end }}
+        {{ with .Params.live_app_url }}
+          <a class="case-source-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Launch Live App <i>↗</i></a>
+        {{ end }}
+        {{ with .Params.presentation_url }}
+          <a class="case-source-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">View Presentation <i>↗</i></a>
+        {{ end }}
+        {{ with .Params.report_url }}
+          <a class="case-source-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Read Report <i>↗</i></a>
+        {{ end }}
         {{ with .Params.github_url }}
           <a class="case-source-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Open GitHub Source <i>↗</i></a>
         {{ end }}

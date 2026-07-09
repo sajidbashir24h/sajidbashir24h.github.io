@@ -27,9 +27,9 @@
     }
   ],
   "featured_projects": [
+    "econudge-sustainable-fashion-recommender",
     "forgemd-ai-document-pipeline",
     "resource-efficient-image-captioning-pipeline",
-    "smartphone-har-provenance-ml-pipeline",
     "tool-using-research-assistant",
     "ai-voice-automation-platform",
     "multi-model-generative-ai-saas-platform"
@@ -130,9 +130,63 @@
     "communication-capital-control-plane": "2024-2025",
     "api-integration-release-sandbox": "2019-2024",
     "school-academic-operations": "2026",
-    "multibranch-retail-pos-operations": "2026"
+    "multibranch-retail-pos-operations": "2026",
+    "shiny-world-factbook-analytics-app": "2025",
+    "econudge-sustainable-fashion-recommender": "2026"
   },
   "projects": [
+    {
+      "id": "econudge-sustainable-fashion-recommender",
+      "title": "EcoNudge Sustainable Fashion Recommender System with Multi-Objective Reranking",
+      "date": "2026-07-08",
+      "project_period": "2026",
+      "category": "decision-intelligence",
+      "summary": "A flagship TU Wien RecSys project balancing relevance, business value, sustainability, and explainability through notebook-backed data engineering, baseline recommenders, multi-objective reranking, evaluation exports, and a live Streamlit control room.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "SciPy",
+        "Plotly",
+        "PyArrow",
+        "TF-IDF",
+        "SVD",
+        "Cosine Similarity",
+        "Gemma",
+        "Gemini",
+        "Pytest"
+      ],
+      "capabilities": [
+        "Multi-Objective Reranking",
+        "Sustainable Recommendations",
+        "Collaborative Filtering",
+        "Matrix Factorization",
+        "Cold-Start Fallback",
+        "Explainable AI",
+        "Evaluation Pipelines",
+        "Interactive Decision Support"
+      ],
+      "industries": [
+        "Fashion E-Commerce",
+        "Recommender Systems",
+        "Sustainable Commerce",
+        "Retail Analytics",
+        "Responsible AI"
+      ],
+      "detail_url": "/architectures/decision-intelligence/econudge-sustainable-fashion-recommender/",
+      "related_insights": [
+        "/insights/articles/multi-objective-sustainable-recommenders/"
+      ],
+      "source_url": "https://github.com/TuWienProjects/tuw-cdl-sustainable-recsys",
+      "demo_url": "https://econudgelivedemo-sajidbashir24h.streamlit.app/",
+      "presentation_url": "/architectures/decision-intelligence/econudge-sustainable-fashion-recommender/media/econudge-sustainable-recsys-presentation.pdf",
+      "card_title": "EcoNudge Sustainable Fashion Recommender",
+      "report_url": "/architectures/decision-intelligence/econudge-sustainable-fashion-recommender/media/econudge-final-report.pdf"
+    },
     {
       "id": "forgemd-ai-document-pipeline",
       "title": "ForgeMD: Serverless AI Document Generation and PDF Automation on AWS",
@@ -187,7 +241,7 @@
       "category": "decision-intelligence",
       "summary": "A public TU Wien machine learning project classifying smartphone sensor activity with Random Forest, subject-aware validation, CRISP-DM, and semantic provenance logging.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "technologies": [
         "Python",
         "Jupyter",
@@ -305,6 +359,53 @@
       ],
       "source_url": "https://github.com/TuWienProjects/BI_2025_Assignment_1_Group_020",
       "card_title": "Air Quality BI Data Warehouse"
+    },
+    {
+      "id": "shiny-world-factbook-analytics-app",
+      "title": "Interactive Global Indicators Analytics App with R Shiny and CIA World Factbook Data",
+      "date": "2026-07-08",
+      "project_period": "2025",
+      "category": "decision-intelligence",
+      "summary": "A public TU Wien Statistical Computing project deploying an R Shiny app for CIA World Factbook 2020 exploration with maps, distribution plots, continent comparisons, LOESS scatterplots, and data tables.",
+      "status": "published",
+      "featured": false,
+      "technologies": [
+        "R",
+        "Shiny",
+        "ggplot2",
+        "plotly",
+        "ggplotly",
+        "DT",
+        "dplyr",
+        "jsonlite",
+        "countrycode",
+        "maps",
+        "Viridis",
+        "Posit Connect"
+      ],
+      "capabilities": [
+        "Interactive Data Visualization",
+        "Reactive Analytics",
+        "Geospatial Mapping",
+        "Exploratory Data Analysis",
+        "Cloud Deployment",
+        "Data Storytelling",
+        "Usability Design"
+      ],
+      "industries": [
+        "Global Development",
+        "Data Visualization",
+        "Education",
+        "Public Policy Analytics",
+        "Statistical Computing"
+      ],
+      "detail_url": "/architectures/decision-intelligence/shiny-world-factbook-analytics-app/",
+      "related_insights": [
+        "/insights/articles/reactive-data-storytelling-shiny/"
+      ],
+      "source_url": "https://github.com/TuWienProjects/2025S_AKSTA_Case_Study_4",
+      "demo_url": "https://01976fae-9132-fc8d-d7e2-9ba878824856.share.connect.posit.cloud/",
+      "card_title": "R Shiny Global Indicators Analytics App"
     },
     {
       "id": "postgresql-scaling-learning-platform",
@@ -2410,7 +2511,7 @@
       "category": "technical-vault",
       "summary": "An isolated pre-production environment for request diagnostics, webhook verification, failure simulation, feature flags, test data, and release evidence.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "technologies": [
         "CodeIgniter",
         "PHP",
