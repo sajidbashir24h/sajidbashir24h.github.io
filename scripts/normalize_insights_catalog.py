@@ -11,6 +11,7 @@ CATALOG = ROOT / "content" / "insights" / "insights.json"
 ARCHITECTURES = ROOT / "content" / "architectures" / "architectures.json"
 
 FEATURED_URLS = {
+    "/insights/articles/designing-honest-dashboards-supply-chain/",
     "/insights/articles/cost-aware-multi-model-ai-saas/",
     "/insights/articles/event-driven-modular-enterprise-platforms/",
     "/insights/articles/trustworthy-ratings-reputation-systems/",
