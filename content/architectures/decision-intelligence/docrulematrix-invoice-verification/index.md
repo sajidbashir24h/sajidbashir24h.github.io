@@ -12,8 +12,9 @@ capabilities: ["Document Data Validation", "Interactive Data Visualization", "Hu
 tags: ["AI invoice verification", "invoice validation rules", "document AI", "human in the loop", "D3.js visualization", "RuleMatrix", "Python Flask", "TU Wien"]
 featured: true
 focus: "Checking AI-extracted data before money moves"
-evidence: "GitHub repository with source code, 21 automated tests and two test datasets"
+evidence: "Live demo, GitHub repository with source code, 21 automated tests and two test datasets"
 canonical_path: "/architectures/decision-intelligence/docrulematrix-invoice-verification/"
+live_app_url: "https://tuwienprojects.github.io/docrulematrix/demo/index.html"
 github_url: "https://github.com/TuWienProjects/docrulematrix"
 ---
 
@@ -92,7 +93,7 @@ Browser (D3, SVG)       a click changes the filter, and all views follow
 
 **The chart does not grow with the data.** The server counts and the browser draws about 700 shapes, whether there are 2,000 invoices or 50,000. One filter change took 0.04 seconds of server time for 2,050 invoices and 1.0 second for 51,250, measured once on my laptop.
 
-**The demo needs no server.** A second version runs from stored results in the browser. A test sends more than 400 requests to both versions and compares the answers.
+**The demo needs no server.** The [online version](https://tuwienprojects.github.io/docrulematrix/demo/index.html) runs from stored results in the browser. A test sends more than 400 requests to both versions and compares the answers.
 
 ## Results: which checks matter?
 
@@ -134,6 +135,6 @@ A real extraction model in front of it, and a small set of real, anonymized invo
 
 ## The source
 
-The code, both datasets, the tests and a tutorial are public: [DocRuleMatrix on GitHub](https://github.com/TuWienProjects/docrulematrix).
+You can [try the live demo](https://tuwienprojects.github.io/docrulematrix/demo/index.html) in your browser. The code, both datasets, the tests and a tutorial are public: [DocRuleMatrix on GitHub](https://github.com/TuWienProjects/docrulematrix).
 
 The [white paper on checking AI-extracted invoices](/insights/articles/checking-ai-extracted-invoices/) explains the thinking behind it. You can also browse [more architectures](/architectures/) or [get in touch](/contact/).

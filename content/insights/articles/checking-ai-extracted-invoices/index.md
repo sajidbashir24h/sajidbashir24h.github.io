@@ -15,7 +15,7 @@ canonical_url: "https://sajidbashir24h.github.io/insights/articles/checking-ai-e
 
 The VAT on this invoice is five euros too high. The mistake is printed on the page, so even a perfect reader would copy it. And software that reads invoices is not perfect. When it gets a number wrong, there is no smudge and no question mark, just a wrong number in the right box.
 
-This paper is about what should happen between reading and paying. It is based on DocRuleMatrix, my solo project at TU Wien. The [code is on GitHub](https://github.com/TuWienProjects/docrulematrix), and the [project page](/architectures/decision-intelligence/docrulematrix-invoice-verification/) has a version you can click.
+This paper is about what should happen between reading and paying. It is based on DocRuleMatrix, my solo project at TU Wien. The [code is on GitHub](https://github.com/TuWienProjects/docrulematrix), and the [project page](/architectures/decision-intelligence/docrulematrix-invoice-verification/) explains how it is built. You can also [try the live demo](https://tuwienprojects.github.io/docrulematrix/demo/index.html).
 
 ## The short version
 

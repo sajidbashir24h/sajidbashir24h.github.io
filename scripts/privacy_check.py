@@ -80,6 +80,7 @@ IDENTITY_URL = re.compile(
     r"github\.com/TuWienProjects/tuw-cdl-sustainable-recsys|"
     r"github\.com/TuWienProjects/supply-chain-dashboard|"
     r"github\.com/TuWienProjects/docrulematrix|"
+    r"tuwienprojects\.github\.io/docrulematrix/|"
     r"doi\.org/10\.1109/TVCG\.2018\.2864812|"
     r"arxiv\.org/abs/2509\.04469|"
     r"arxiv\.org/abs/2605\.22413|"
