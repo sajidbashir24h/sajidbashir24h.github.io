@@ -1,0 +1,79 @@
+<section class="dpb" aria-labelledby="dpb-title" data-visual-scene="delivery-promise-board">
+  <style>
+    .case-layout>.case-content{min-width:0}.case-content .highlight{max-width:100%;overflow-x:auto}.prose>.dpb{max-width:100%}
+    .dpb{margin:2rem 0 2.6rem;border:1px solid #d5dde8;border-top:6px solid #2171b5;border-radius:6px;background:#fff;color:#1c2b3d;box-shadow:0 18px 44px rgba(16,32,51,.08)}
+    .dpb header{padding:1.4rem 1.5rem .4rem}.dpb h2{margin:0 0 .45rem;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.2;letter-spacing:-.02em}.dpb header p{margin:0;color:#4d6075;font-size:.95rem;line-height:1.6}
+    .dpb-modes{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem 1.5rem}.dpb-modes button{min-height:44px;padding:.5rem 1rem;border:1px solid #aebccc;border-radius:4px;background:#fff;color:#1c2b3d;font:600 .9rem/1.2 inherit;font-family:inherit;cursor:pointer}.dpb-modes button:hover{border-color:#2171b5}.dpb-modes button[aria-pressed=true]{border-color:#1c2b3d;background:#1c2b3d;color:#fff}.dpb-modes button:focus-visible{outline:3px solid #6baed6;outline-offset:2px}
+    .dpb-body{display:grid;grid-template-columns:1.45fr 1fr;border-top:1px solid #e3e9f0}.dpb-days{padding:1.2rem 1.5rem}.dpb-side{padding:1.2rem 1.5rem;border-left:1px solid #e3e9f0;background:#f7f9fc}
+    .dpb h3{margin:0 0 .9rem;font-size:.95rem;line-height:1.35;letter-spacing:0}
+    .dpb-row{display:grid;grid-template-columns:4.1rem 1fr 3.2rem;align-items:center;gap:.6rem;height:30px;font-size:.85rem}.dpb-track{height:18px;background:#f0f3f7}.dpb-bar{display:block;height:100%;width:0;background:#64748b;transition:width .35s ease}.dpb-row.is-late .dpb-bar{background:#cb001f}.dpb-row b{font-variant-numeric:tabular-nums;font-weight:600}
+    .dpb-row.is-promise{border-bottom:2px dashed #1c2b3d;height:34px;margin-bottom:4px}
+    .dpb-key{margin:.8rem 0 0;color:#4d6075;font-size:.8rem;line-height:1.5}.dpb-key i{display:inline-block;width:11px;height:11px;margin:0 .3rem 0 0;background:#64748b}.dpb-key i+span+i{margin-left:.8rem;background:#cb001f}
+    .dpb-late{margin:0 0 1rem;font-size:.9rem;color:#4d6075}.dpb-late strong{display:block;color:#b3001b;font-size:2.5rem;line-height:1.1;letter-spacing:-.03em}
+    .dpb dl{margin:0}.dpb dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-top:1px solid #dde4ec;font-size:.88rem}.dpb dt{color:#4d6075}.dpb dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+    .dpb-say{margin:0;padding:1rem 1.5rem;border-top:1px solid #e3e9f0;font-size:.95rem;line-height:1.6;min-height:4.4rem}
+    @media(max-width:760px){.dpb-body{grid-template-columns:1fr}.dpb-side{border-left:0;border-top:1px solid #e3e9f0}.dpb header,.dpb-modes,.dpb-days,.dpb-side,.dpb-say{padding-left:1rem;padding-right:1rem}}
+    @media(prefers-reduced-motion:reduce){.dpb-bar{transition:none}}
+  </style>
+  <header>
+    <h2 id="dpb-title">Pick a shipping mode. Only the delays change.</h2>
+    <p>Real figures from the project: 172,765 order lines, without cancelled or suspected-fraud orders.</p>
+  </header>
+  <div class="dpb-modes" role="group" aria-label="Shipping mode">
+    <button type="button" data-mode="first" aria-pressed="true">First Class</button>
+    <button type="button" data-mode="second" aria-pressed="false">Second Class</button>
+    <button type="button" data-mode="same" aria-pressed="false">Same Day</button>
+    <button type="button" data-mode="standard" aria-pressed="false">Standard Class</button>
+  </div>
+  <div class="dpb-body">
+    <div class="dpb-days">
+      <h3 data-dpb="promise">Promised: 1 day. Days it really took:</h3>
+      <div data-dpb="rows"></div>
+      <p class="dpb-key"><i></i><span>on time</span><i></i><span>late</span> · dashed line: the promise</p>
+    </div>
+    <div class="dpb-side">
+      <p class="dpb-late"><strong data-dpb="late">100%</strong>of order lines arrive late</p>
+      <dl>
+        <div><dt>Profit margin</dt><dd data-dpb="margin">12.7%</dd></div>
+        <div><dt>Lines that lose money</dt><dd data-dpb="loss">18.2%</dd></div>
+        <div><dt>Revenue from the top 8 categories</dt><dd data-dpb="top">84.7%</dd></div>
+        <div><dt>Net revenue</dt><dd data-dpb="revenue">$4.9 M</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="dpb-say" data-dpb="say" aria-live="polite">Every First Class line took two days against a promise of one. That is a wrong promise, not a slow parcel.</p>
+  <script>
+  (() => {
+    const root = document.currentScript.closest('.dpb');
+    // days: order lines by actual shipping days (0 to 6); promise: scheduled days
+    const DATA = {
+      first: {promise: 1, days: [0, 0, 26513, 0, 0, 0, 0], margin: '12.7%', loss: '18.2%', top: '84.7%', revenue: '$4.9 M', say: 'Every First Class line took two days against a promise of one. That is a wrong promise, not a slow parcel.'},
+      second: {promise: 2, days: [0, 0, 6819, 6759, 6759, 6772, 6697], margin: '11.7%', loss: '18.5%', top: '85.0%', revenue: '$6.2 M', say: 'Second Class takes as long as Standard, four days on average, but promises two. Only the promise is faster.'},
+      same: {promise: 0, days: [4839, 4454, 0, 0, 0, 0, 0], margin: '11.7%', loss: '18.9%', top: '85.9%', revenue: '$1.7 M', say: 'Same Day is close to a coin toss: about half arrive the same day, the rest one day later.'},
+      standard: {promise: 4, days: [0, 0, 20873, 20719, 20538, 20231, 20792], margin: '12.0%', loss: '18.8%', top: '84.8%', revenue: '$19.0 M', say: 'Standard Class is late least often. It is not faster than Second Class, it just promises less.'}
+    };
+    const part = name => root.querySelector(`[data-dpb="${name}"]`);
+    const unit = n => n === 1 ? '1 day' : `${n} days`;
+    function show(mode) {
+      const d = DATA[mode], total = d.days.reduce((a, b) => a + b, 0);
+      const late = d.days.reduce((a, n, i) => a + (i > d.promise ? n : 0), 0);
+      part('promise').textContent = `Promised: ${d.promise ? unit(d.promise) : 'the same day'}. Days it really took:`;
+      const rows = part('rows');
+      if (!rows.children.length) rows.innerHTML = d.days.map((_, i) => `<div class="dpb-row"><span>${unit(i)}</span><span class="dpb-track"><i class="dpb-bar"></i></span><b></b></div>`).join('');
+      d.days.forEach((n, i) => {
+        const row = rows.children[i], share = Math.round(n / total * 100);
+        row.classList.toggle('is-late', i > d.promise);
+        row.classList.toggle('is-promise', i === d.promise);
+        row.querySelector('.dpb-bar').style.width = share + '%';
+        row.querySelector('b').textContent = n ? share + '%' : '–';
+        row.title = `${unit(i)}: ${n.toLocaleString('en-US')} order lines`;
+      });
+      part('late').textContent = Math.round(late / total * 100) + '%';
+      ['margin', 'loss', 'top', 'revenue', 'say'].forEach(k => { part(k).textContent = d[k]; });
+      root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+    }
+    root.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => show(b.dataset.mode)));
+    show('first');
+  })();
+  </script>
+</section>

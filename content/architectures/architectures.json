@@ -27,6 +27,7 @@
     }
   ],
   "featured_projects": [
+    "supply-chain-visual-analytics-dashboard",
     "econudge-sustainable-fashion-recommender",
     "forgemd-ai-document-pipeline",
     "resource-efficient-image-captioning-pipeline",
@@ -123,9 +124,52 @@
     "school-academic-operations": "2026",
     "multibranch-retail-pos-operations": "2026",
     "shiny-world-factbook-analytics-app": "2025",
-    "econudge-sustainable-fashion-recommender": "2026"
+    "econudge-sustainable-fashion-recommender": "2026",
+    "supply-chain-visual-analytics-dashboard": "2026"
   },
   "projects": [
+    {
+      "id": "supply-chain-visual-analytics-dashboard",
+      "title": "Supply Chain Dashboard: Where Does the Money Go, and Why Are Orders Late?",
+      "date": "2026-12-27",
+      "project_period": "2026",
+      "category": "decision-intelligence",
+      "summary": "An interactive TU Wien dashboard that answers five supply chain questions from 180,519 order lines on one screen, with linked charts, 143 automated tests and an offline Windows build.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "Python",
+        "Dash",
+        "Plotly",
+        "Pandas",
+        "NumPy",
+        "Pytest",
+        "PyInstaller",
+        "CSS"
+      ],
+      "capabilities": [
+        "Interactive Data Visualization",
+        "Visual Analytics",
+        "Linked Views",
+        "Exploratory Data Analysis",
+        "Data Quality Validation",
+        "Automated Testing",
+        "Offline Desktop Delivery"
+      ],
+      "industries": [
+        "Supply Chain",
+        "Logistics",
+        "E-Commerce",
+        "Retail Analytics",
+        "Data Visualization"
+      ],
+      "detail_url": "/architectures/decision-intelligence/supply-chain-visual-analytics-dashboard/",
+      "related_insights": [
+        "/insights/articles/designing-honest-dashboards-supply-chain/"
+      ],
+      "source_url": "https://github.com/TuWienProjects/supply-chain-dashboard",
+      "card_title": "Interactive Supply Chain Dashboard"
+    },
     {
       "id": "econudge-sustainable-fashion-recommender",
       "title": "EcoNudge Sustainable Fashion Recommender System with Multi-Objective Reranking",

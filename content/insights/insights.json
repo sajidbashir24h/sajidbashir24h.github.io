@@ -1,5 +1,24 @@
 [
   {
+    "title": "Correct but Unreadable: Rebuilding a Supply Chain Dashboard People Can Trust",
+    "date": "2026-12-27",
+    "source": "Local",
+    "summary": "A technical white paper on rebuilding a Python and Dash dashboard: design choices, linked-view architecture, a correct number that misled, and how it was tested.",
+    "tags": [
+      "Data Visualization",
+      "Dashboard Design",
+      "Python",
+      "Dash",
+      "Supply Chain Analytics",
+      "Software Testing"
+    ],
+    "read_more_url": "/insights/articles/designing-honest-dashboards-supply-chain/",
+    "featured": true,
+    "showHomePage": true,
+    "category": "Data Visualization",
+    "project_period": "2026"
+  },
+  {
     "title": "Multi-Objective Recommender Systems",
     "date": "2026-07-08",
     "source": "Local",

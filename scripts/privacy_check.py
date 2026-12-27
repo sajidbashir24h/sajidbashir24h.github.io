@@ -78,6 +78,7 @@ IDENTITY_URL = re.compile(
     r"github\.com/TuWienProjects/BI_2025_Assignment_1_Group_020|"
     r"github\.com/TuWienProjects/2025S_AKSTA_Case_Study_4|"
     r"github\.com/TuWienProjects/tuw-cdl-sustainable-recsys|"
+    r"github\.com/TuWienProjects/supply-chain-dashboard|"
     r"01976fae-9132-fc8d-d7e2-9ba878824856\.share\.connect\.posit\.cloud|"
     r"econudgelivedemo-sajidbashir24h\.streamlit\.app|"
     r"docs\.google\.com/presentation/d/1MJqFlrY_dlZc2Tc0mZhb4-Ouoled-7VcCiiYyPNKKgI/edit|"

@@ -1,0 +1,15 @@
+{{ $before := .Page.Resources.Get "media/dashboard-before.webp" }}{{ $after := .Page.Resources.Get "media/dashboard-after.webp" }}
+<figure class="dba" data-visual-scene="dashboard-before-after">
+  <style>
+    .insight-article .highlight{max-width:100%;overflow-x:auto}.prose>.dba{max-width:none;width:min(1120px,calc(100vw - 40px));margin:2.4rem 0 2.4rem 50%;transform:translateX(-50%)}
+    .dba-stage{position:relative;overflow:hidden;border:1px solid #cbd5e1;border-radius:6px;background:#fff}.prose .dba-stage img{display:block;width:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+    .prose .dba-stage img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}.dba-stage::after{content:"";position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;margin-left:-1.5px;background:#d9480f}
+    .dba-control{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;margin-top:.8rem;font-size:.9rem;font-weight:600;color:#1c2b3d}.dba input{width:100%;height:44px;accent-color:#d9480f;cursor:ew-resize}.dba figcaption{margin-top:.2rem;color:#4d6075;font-size:.88rem;line-height:1.55}
+  </style>
+  <div class="dba-stage">
+    <img src="{{ $before.RelPermalink }}" width="{{ $before.Width }}" height="{{ $before.Height }}" alt="First version: dark header, filter sidebar, stacked bars in five colors, a heatmap and long notes">
+    <img src="{{ $after.RelPermalink }}" width="{{ $after.Width }}" height="{{ $after.Height }}" alt="Final version: light layout, one chart per card and a short finding as each headline">
+  </div>
+  <label class="dba-control"><span>First version</span><input type="range" min="0" max="100" value="50" aria-label="Move the divider between the first and the final version" oninput="this.closest('.dba').style.setProperty('--cut', this.value + '%')"><span>Final version</span></label>
+  <figcaption>Drag the divider. Left of it is the first version, right of it the final one. Same data, same five questions. Open the <a href="{{ $before.RelPermalink }}">first</a> or <a href="{{ $after.RelPermalink }}">final</a> version in full size.</figcaption>
+</figure>
