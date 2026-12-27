@@ -1,0 +1,50 @@
+<figure class="irt" data-visual-scene="invoice-repair-trap" aria-labelledby="irt-title">
+  <style>
+    .prose>.irt{max-width:100%}.irt{margin:2.2rem 0;padding:1.4rem;border:1px solid #cfd6dd;border-radius:4px;background:#fff;color:#1b1d1f}.irt h3{margin:0 0 .9rem;font-size:1.25rem;line-height:1.3}
+    .irt-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.4rem}.irt button{min-height:44px;padding:.4rem 1rem;border:1px solid #1b1d1f;border-radius:4px;background:#fff;color:#1b1d1f;font:600 .9rem/1.2 inherit;font-family:inherit;cursor:pointer}.irt button[aria-pressed=true]{background:#1b1d1f;color:#fff}.irt button:focus-visible{outline:3px solid #2f6df6;outline-offset:2px}
+    .prose .irt table{margin:.6rem 0 1rem;box-shadow:none;font-variant-numeric:tabular-nums}.prose .irt th,.prose .irt td{border:0;border-bottom:1px solid #e3e7eb;padding:.5rem .4rem}.irt td:nth-child(n+2),.irt th:nth-child(n+2){text-align:right}
+    .irt td span{display:inline-block;padding:.05rem .4rem;border-radius:3px;transition:background .4s}.irt td .is-changed{background:#ffd9d6;font-weight:700}
+    .irt-checks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.irt-checks p{margin:0;padding:.7rem .8rem;border-radius:4px;background:#e4f8ee;line-height:1.45;font-size:.94rem;transition:opacity .4s}.irt-checks b{display:block}.irt-checks .is-pdf{background:#fff3b0}.irt-checks .is-blind{background:#e5e9ed}.irt-checks .is-off{opacity:0}
+    .irt-result{min-height:3em;margin:.9rem 0 0!important;font-size:1.05rem;font-weight:600;line-height:1.45}.irt figcaption{margin-top:.6rem;color:#4d6075;font-size:.88rem;line-height:1.55}
+    @media(max-width:560px){.irt{padding:1rem}.irt-checks{grid-template-columns:1fr}.prose .irt table{font-size:.88rem}}@media(prefers-reduced-motion:reduce){.irt *{transition:none!important}}
+  </style>
+  <h3 id="irt-title">Everything adds up, and it is still wrong</h3>
+  <div class="irt-tabs"><button type="button" data-mode="text" aria-pressed="true">PDF with text</button><button type="button" data-mode="scan" aria-pressed="false">Scan only</button></div>
+  <table><thead><tr><th>Value</th><th>On the page</th><th>In the data</th></tr></thead><tbody>
+    <tr><td>Backup service</td><td>150.24</td><td><span class="is-changed" data-old="150.24">151.24</span></td></tr>
+    <tr><td>Support agreement</td><td>774.11</td><td><span>774.11</span></td></tr>
+    <tr><td>Subtotal</td><td>924.35</td><td><span class="is-changed" data-old="924.35">925.35</span></td></tr>
+    <tr><td>VAT 25.5%</td><td>235.71</td><td><span class="is-changed" data-old="235.71">235.96</span></td></tr>
+    <tr><td>Total</td><td>1,160.06</td><td><span class="is-changed" data-old="1,160.06">1,161.31</span></td></tr>
+  </tbody></table>
+  <div class="irt-checks"><p><b>Arithmetic: passes</b>Lines, subtotal, VAT and total fit together.</p><p class="is-pdf"><b>PDF comparison: fails</b>151.24, 925.35 and 1,161.31 are not on the page.</p></div>
+  <p class="irt-result" aria-live="polite">Result: Human review. Only the comparison with the page noticed.</p>
+  <figcaption>A constructed example: I changed the numbers of test invoice DEV-001 and ran the project’s 13 rules on it. These are the real results.</figcaption>
+  <script>
+  (() => {
+    const root = document.currentScript.closest('.irt'), cells = [...root.querySelectorAll('[data-old]')].map(el => ({el, before: el.dataset.old, after: el.textContent}));
+    const [sum, pdf] = root.querySelectorAll('.irt-checks p'), result = root.querySelector('.irt-result'), tabs = [...root.querySelectorAll('[data-mode]')];
+    const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let timers = [], mode = 'text';
+    const change = (c, on) => { c.el.textContent = on ? c.after : c.before; c.el.classList.toggle('is-changed', on); };
+    function finish() {
+      const text = mode === 'text';
+      pdf.className = text ? 'is-pdf' : 'is-blind';
+      pdf.innerHTML = text ? '<b>PDF comparison: fails</b>151.24, 925.35 and 1,161.31 are not on the page.' : '<b>PDF comparison: could not check</b>A scan has no text to compare with.';
+      result.textContent = text ? 'Result: Human review. Only the comparison with the page noticed.' : 'Result: Pass. The mistake gets through, so the result is marked as not fully checked.';
+    }
+    function play() {
+      timers.forEach(clearTimeout); timers = [];
+      tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+      if (still) return finish();
+      cells.forEach(c => change(c, false)); sum.classList.add('is-off'); pdf.classList.add('is-off'); result.textContent = 'The page and the data match.';
+      const at = (ms, f) => timers.push(setTimeout(f, ms));
+      at(1500, () => { change(cells[0], true); result.textContent = 'One digit is read wrong …'; });
+      at(3200, () => { result.textContent = '… and the other numbers are changed to fit.'; });
+      cells.slice(1).forEach((c, i) => at(3500 + i * 450, () => change(c, true)));
+      at(5600, () => sum.classList.remove('is-off')); at(7200, finish);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; play(); }));
+    if (!still && 'IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); play(); } }, {threshold: .5}).observe(root.querySelector('table'));
+  })();
+  </script>
+</figure>

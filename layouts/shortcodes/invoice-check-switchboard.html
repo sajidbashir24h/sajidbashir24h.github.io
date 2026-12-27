@@ -1,0 +1,61 @@
+<section class="ics" aria-labelledby="ics-title" data-visual-scene="invoice-check-switchboard">
+  <style>
+    .case-layout>.case-content{min-width:0}.case-content .highlight{max-width:100%;overflow-x:auto}.prose>.ics{max-width:100%}
+    .ics{margin:2rem 0 2.6rem;padding:1.5rem;border:1px solid #cfd6dd;border-radius:4px;background:#fff;color:#1b1d1f;box-shadow:0 10px 30px rgba(16,32,51,.08)}
+    .ics h2{margin:0 0 .4rem;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.2;letter-spacing:-.02em}.ics p{margin:0;line-height:1.6}.ics-lead{color:#45525f}
+    .ics-bar{display:flex;height:64px;margin:1.2rem 0 .7rem}.ics-bar span{display:flex;align-items:center;overflow:hidden;white-space:nowrap;padding-left:.6rem;transition:width .35s ease;font-weight:700;font-variant-numeric:tabular-nums}.ics-bar .r{background:#ff4136}.ics-bar .y{background:#ffdc00}.ics-bar .g{background:#2ad183}
+    .ics-key{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.9rem}.ics-key i{display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem;vertical-align:-1px}
+    .ics .ics-say{min-height:3.2em;margin:.9rem 0;font-size:1.05rem;font-weight:600}
+    .ics-presets{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.ics button{min-height:44px;font:600 .9rem/1.25 inherit;font-family:inherit;cursor:pointer}.ics button:focus-visible{outline:3px solid #2f6df6;outline-offset:2px}
+    .ics-presets button{padding:.5rem .9rem;border:1px solid #1b1d1f;border-radius:4px;background:#fff;color:#1b1d1f}.ics-presets button:hover{background:#eef1f4}
+    .ics-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.4rem}.ics-rules button{display:grid;grid-template-columns:34px 1fr;gap:.6rem;align-items:center;padding:.45rem .6rem;border:1px solid #dbe1e7;border-radius:4px;background:#fff;color:#1b1d1f;text-align:left}
+    .ics-rules button::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 24px 10px,#fff 7px,transparent 7.6px) #1b1d1f}.ics-rules button[aria-checked=false]{color:#5a6672}.ics-rules button[aria-checked=false]::before{background:radial-gradient(circle at 10px 10px,#fff 7px,transparent 7.6px) #87929d}
+    .ics .ics-note{margin-top:1rem;color:#45525f;font-size:.86rem}
+    @media(max-width:560px){.ics{padding:1.1rem}.ics-rules{grid-template-columns:1fr 1fr}.ics-rules button{font-size:.82rem;padding:.45rem}}
+    @media(prefers-reduced-motion:reduce){.ics-bar span{transition:none}}
+  </style>
+  <h2 id="ics-title">Switch off a check. What slips through?</h2>
+  <p class="ics-lead">2,050 test invoices, 13 checks, three results. These are the real results from the project.</p>
+  <div class="ics-bar" aria-hidden="true"><span class="r" style="width:45.12%">925</span><span class="y" style="width:40.73%">835</span><span class="g" style="width:14.15%">290</span></div>
+  <div class="ics-key"><span><i style="background:#ff4136"></i>Invalid</span><span><i style="background:#ffdc00"></i>Human review</span><span><i style="background:#2ad183"></i>Pass</span></div>
+  <p class="ics-say" aria-live="polite">All 13 checks are on: 925 invoices are invalid, 835 need a person, and 290 pass.</p>
+  <div class="ics-presets">
+    <button type="button" data-off="3,9">Switch off two spare checks</button>
+    <button type="button" data-off="3,9,10">Then switch off the total too</button>
+    <button type="button" data-off="">All 13 on</button>
+  </div>
+  <div class="ics-rules" role="group" aria-label="The 13 checks"></div>
+  <p class="ics-note">The invoices are synthetic, with at most one planted mistake each. Real invoices would give other numbers.</p>
+  <script>
+  (() => {
+    const root = document.currentScript.closest('.ics');
+    const RULES = ['Required fields', 'Business ID', 'Known bank account', 'IBAN check digits', 'Reference number', 'Due date', 'Line totals', 'Subtotal', 'VAT rate', 'VAT amount', 'Grand total', 'Duplicate', 'Matches the PDF'];
+    const HARD = new Set([0, 6, 7, 9, 10]);
+    // [failed checks, number of invoices]: every combination that occurs in the benchmark
+    const GROUPS = [[[], 290], [[0], 105], [[1], 105], [[2], 104], [[2, 3], 105], [[4], 105], [[5], 104], [[6], 200], [[6, 7], 104], [[7], 100], [[7, 10], 105], [[8], 106], [[9, 10], 105], [[10], 206], [[11], 106], [[12], 100]];
+    const off = new Set(), number = n => n.toLocaleString('en-US');
+    const route = failed => failed.some(r => HARD.has(r)) ? 0 : failed.length ? 1 : 2;
+    const say = root.querySelector('.ics-say'), bars = root.querySelectorAll('.ics-bar span'), list = root.querySelector('.ics-rules');
+    RULES.forEach((name, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'switch'); b.textContent = name;
+      b.addEventListener('click', () => { off.has(i) ? off.delete(i) : off.add(i); draw(); });
+      list.append(b);
+    });
+    function draw() {
+      const counts = [0, 0, 0]; let changed = 0;
+      GROUPS.forEach(([failed, n]) => {
+        const now = route(failed.filter(r => !off.has(r)));
+        counts[now] += n;
+        if (now !== route(failed)) changed += n;
+      });
+      bars.forEach((bar, i) => { bar.style.width = counts[i] / 20.5 + '%'; bar.style.paddingLeft = counts[i] < 90 ? 0 : ''; bar.textContent = counts[i] < 90 ? '' : number(counts[i]); });
+      [...list.children].forEach((b, i) => b.setAttribute('aria-checked', !off.has(i)));
+      say.textContent = !off.size ? 'All 13 checks are on: 925 invoices are invalid, 835 need a person, and 290 pass.'
+        : `${off.size} ${off.size > 1 ? 'checks' : 'check'} off: ` + (changed ? `${number(changed)} faulty invoices now pass.` : 'no result changes. Another check finds the same mistakes.');
+    }
+    root.querySelectorAll('[data-off]').forEach(b => b.addEventListener('click', () => { off.clear(); b.dataset.off.split(',').filter(Boolean).forEach(r => off.add(+r)); draw(); }));
+    draw();
+  })();
+  </script>
+</section>

@@ -1,0 +1,19 @@
+{{ $still := .Page.Resources.GetMatch "media/rule-matrix.webp" }}{{ $film := .Page.Resources.GetMatch "media/invoices-flow.webp" }}
+<figure class="iff">
+  <style>.prose>.iff{max-width:100%}.iff{margin:2rem 0}.prose .iff img{display:block;width:100%;height:auto;margin:0;background:#fff}.iff figcaption{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;margin-top:.7rem;color:#4d6075;font-size:.9rem;line-height:1.5}.iff figcaption span{flex:1 1 20rem}.iff button{min-height:44px;padding:.4rem 1rem;border:1px solid #1b1d1f;border-radius:4px;background:#fff;color:#1b1d1f;font:600 .9rem/1.2 inherit;font-family:inherit;cursor:pointer}.iff button:focus-visible{outline:3px solid #2f6df6;outline-offset:2px}</style>
+  <img src="{{ $still.RelPermalink }}" data-film="{{ $film.RelPermalink }}" width="1200" height="901" loading="lazy" alt="Invoices stream down the left side past 13 rules and branch off at the first rule they fail. A matrix shows which of 15 fields each rule reads. Bars on the right show how often each rule fails.">
+  <figcaption><span>Recorded from the app: 2,050 invoices run through the 13 rules.</span><button type="button">Play the animation</button></figcaption>
+  <script>
+  (() => {
+    const root = document.currentScript.closest('.iff'), img = root.querySelector('img'), button = root.querySelector('button'); let data;
+    // A new object URL each time starts the film from the first picture.
+    async function play() {
+      try { data = data || await (await fetch(img.dataset.film)).blob(); } catch { return; }
+      const old = img.src; img.src = URL.createObjectURL(data); if (old.startsWith('blob:')) URL.revokeObjectURL(old);
+      button.textContent = 'Play again';
+    }
+    button.addEventListener('click', play);
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); play(); } }, {threshold: .4}).observe(img);
+  })();
+  </script>
+</figure>

@@ -1,5 +1,24 @@
 [
   {
+    "title": "Five Euros Too Much: Checking Invoices That AI Has Read",
+    "date": "2026-12-27",
+    "source": "Local",
+    "summary": "A technical white paper on what goes wrong when AI reads invoices, what research says about it, and how 13 fixed rules catch mistakes before money moves.",
+    "tags": [
+      "Document AI",
+      "Data Validation",
+      "Human in the Loop",
+      "Data Visualization",
+      "Python",
+      "D3.js"
+    ],
+    "read_more_url": "/insights/articles/checking-ai-extracted-invoices/",
+    "featured": true,
+    "showHomePage": true,
+    "category": "Data Visualization",
+    "project_period": "2026"
+  },
+  {
     "title": "Correct but Unreadable: Rebuilding a Supply Chain Dashboard People Can Trust",
     "date": "2026-12-27",
     "source": "Local",

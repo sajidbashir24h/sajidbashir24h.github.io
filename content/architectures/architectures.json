@@ -27,6 +27,7 @@
     }
   ],
   "featured_projects": [
+    "docrulematrix-invoice-verification",
     "supply-chain-visual-analytics-dashboard",
     "econudge-sustainable-fashion-recommender",
     "forgemd-ai-document-pipeline",
@@ -125,9 +126,52 @@
     "multibranch-retail-pos-operations": "2026",
     "shiny-world-factbook-analytics-app": "2025",
     "econudge-sustainable-fashion-recommender": "2026",
-    "supply-chain-visual-analytics-dashboard": "2026"
+    "supply-chain-visual-analytics-dashboard": "2026",
+    "docrulematrix-invoice-verification": "2026"
   },
   "projects": [
+    {
+      "id": "docrulematrix-invoice-verification",
+      "title": "DocRuleMatrix: Would You Pay This Invoice?",
+      "date": "2026-12-27",
+      "project_period": "2026",
+      "category": "decision-intelligence",
+      "summary": "Case study: AI misreads invoices and people trust the screen. 13 fixed rules and one research-based picture stop wrong data before money moves.",
+      "status": "published",
+      "featured": true,
+      "technologies": [
+        "Python",
+        "Flask",
+        "JavaScript",
+        "D3.js",
+        "SVG",
+        "REST API",
+        "GitHub Actions"
+      ],
+      "capabilities": [
+        "Document Data Validation",
+        "Interactive Data Visualization",
+        "Human-in-the-Loop Review",
+        "Explainable Rules",
+        "What-If Analysis",
+        "Automated Testing",
+        "Accessible Design"
+      ],
+      "industries": [
+        "Accounting",
+        "Accounts Payable",
+        "Document AI",
+        "Financial Operations",
+        "Data Visualization"
+      ],
+      "detail_url": "/architectures/decision-intelligence/docrulematrix-invoice-verification/",
+      "related_insights": [
+        "/insights/articles/checking-ai-extracted-invoices/",
+        "/insights/articles/explainable-rule-engines/"
+      ],
+      "source_url": "https://github.com/TuWienProjects/docrulematrix",
+      "card_title": "DocRuleMatrix: Would You Pay This Invoice?"
+    },
     {
       "id": "supply-chain-visual-analytics-dashboard",
       "title": "Supply Chain Dashboard: Where Does the Money Go, and Why Are Orders Late?",

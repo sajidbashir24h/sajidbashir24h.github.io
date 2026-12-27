@@ -1,0 +1,50 @@
+<figure class="isc" data-visual-scene="invoice-scan-check" aria-labelledby="isc-title">
+  <style>
+    .case-layout>.case-content{min-width:0}.case-content .highlight,.insight-article .highlight{max-width:100%;overflow-x:auto}.prose>.isc{max-width:100%}
+    .isc{margin:2rem 0 2.6rem;border:1px solid #cfd6dd;border-radius:4px;background:#fff;color:#1b1d1f;overflow:hidden;box-shadow:0 10px 30px rgba(16,32,51,.08)}
+    .isc-body{display:grid;grid-template-columns:1.3fr 1fr}.isc-page{position:relative;align-self:start;overflow:hidden;background:#dfe2e5}.prose .isc-page img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
+    .isc-mark{position:absolute;left:2.1%;width:95.6%;height:3.4%;background:rgba(255,220,0,.32);transition:opacity .4s}.isc-mark.is-vat{outline:3px solid #d92016;background:rgba(255,65,54,.16)}
+    .isc-scan{position:absolute;left:0;right:0;top:0;height:3px;background:#2f6df6;box-shadow:0 0 18px 6px rgba(47,109,246,.35);opacity:0}
+    .isc.is-reading .isc-scan{animation:isc-scan 1.7s linear 1}@keyframes isc-scan{0%{top:0;opacity:1}95%{opacity:1}100%{top:99%;opacity:0}}
+    .isc-stamp{position:absolute;left:26%;top:52%;padding:.1em .4em;border:5px solid #c81b11;border-radius:8px;color:#c81b11;font-size:clamp(1.4rem,3.6vw,2.4rem);font-weight:800;line-height:1.2;transform:rotate(-9deg);transition:opacity .15s,transform .25s}
+    .isc-side{padding:1.3rem 1.4rem}.isc-side h2{margin:0 0 .3rem;font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}.isc-side p{margin:0;line-height:1.5;color:#45525f}.isc-side ol{list-style:none;margin:1rem 0 0;padding:0}.prose .isc-side li{margin:0;padding:.65rem 0;border-top:1px solid #e3e7eb;line-height:1.5;font-size:.95rem;transition:opacity .35s,transform .35s}.isc-side b{display:block}.isc-side em{font-style:normal;color:#b3160d;font-weight:600}
+    .isc [data-step].is-off{opacity:0}.isc li.is-off{transform:translateY(8px)}.isc .isc-stamp.is-off{transform:rotate(-9deg) scale(1.5)}
+    .isc button{min-height:44px;margin-top:.7rem;padding:.4rem 1rem;border:1px solid #1b1d1f;border-radius:4px;background:#fff;color:#1b1d1f;font:600 .9rem/1.2 inherit;font-family:inherit;cursor:pointer}.isc button:hover{background:#eef1f4}.isc button:focus-visible{outline:3px solid #2f6df6;outline-offset:2px}
+    .isc figcaption{padding:.8rem 1.4rem;border-top:1px solid #e3e7eb;color:#45525f;font-size:.86rem;line-height:1.5}
+    @media(max-width:760px){.isc-body{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.isc *{animation:none!important;transition:none!important}}
+  </style>
+  <div class="isc-body">
+    <div class="isc-page">
+      <img src="{{ (.Page.Resources.GetMatch "media/scanned-invoice.webp").RelPermalink }}" width="1040" height="960" alt="Scanned Finnish test invoice: subtotal 590.30, VAT 25.5 percent 155.53, total 740.83 euros">
+      <span class="isc-mark" data-step="1" style="top:75.1%"></span><span class="isc-mark is-vat" data-step="2" style="top:78.4%"></span><span class="isc-mark" data-step="1" style="top:81.7%"></span>
+      <span class="isc-scan"></span><span class="isc-stamp" data-step="4" aria-hidden="true">INVALID</span>
+    </div>
+    <div class="isc-side">
+      <h2 id="isc-title">Would you pay this invoice?</h2>
+      <p>It looks normal. Look at the last three lines.</p>
+      <ol>
+        <li data-step="1"><b>The software reads</b>Subtotal 590.30, VAT 155.53, total 740.83</li>
+        <li data-step="2"><b>Check the VAT</b>25.5% of 590.30 is 150.53, <em>not 155.53</em></li>
+        <li data-step="3"><b>Check the total</b>590.30 + 155.53 is 745.83, <em>not 740.83</em></li>
+        <li data-step="4"><b>Stop</b>Two checks point to the VAT, before any money moves.</li>
+      </ol>
+      <button type="button" hidden>Play again</button>
+    </div>
+  </div>
+  <figcaption>A scanned test document from the project. The company and all data are fictional.</figcaption>
+  <script>
+  (() => {
+    const root = document.currentScript.closest('.isc'), parts = [...root.querySelectorAll('[data-step]')], button = root.querySelector('button');
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) return;
+    let timers = [];
+    const show = n => parts.forEach(p => p.classList.toggle('is-off', +p.dataset.step > n));
+    function play() {
+      timers.forEach(clearTimeout); root.classList.remove('is-reading'); void root.offsetWidth; root.classList.add('is-reading'); show(0);
+      timers = [1800, 3400, 5200, 7000].map((ms, i) => setTimeout(() => show(i + 1), ms));
+    }
+    show(0); button.hidden = false; button.addEventListener('click', play);
+    new IntersectionObserver((entries, o) => { if (entries.some(e => e.isIntersecting)) { o.disconnect(); play(); } }, {threshold: .35}).observe(root.querySelector('.isc-page'));
+  })();
+  </script>
+</figure>
